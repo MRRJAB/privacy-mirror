@@ -13,10 +13,10 @@ Version 0.1.0, 2026-12-16. Public Beta. Last audit: [../FINAL_AUDIT.md](../FINAL
 | Policies, analytics, settings, status | Working | |
 | Local LLM | Optional, working | Tested with qwen2.5:7b only. Not used for videos and live |
 | Languages | Partial | French, German and Arabic cover the main journey. They were not reviewed by native speakers |
-| Privacy Mirror Web | Ready, not published | Screenshots only. Finds less than the desktop edition. Tested with Edge and Chrome |
-| Windows package | Ready, not published | Unsigned: refused by Smart App Control. Not tested on a clean computer |
-| Static demo | Ready, part of the website | Replays recorded results |
-| CI | Written, **never executed** | It runs after the first push |
+| Privacy Mirror Web | Published, beta | Screenshots only. Finds less than the desktop edition. Tested with Edge and Chrome |
+| Windows package | Published, beta | Unsigned: refused by Smart App Control. Not tested on a clean computer |
+| Static demo | Published with the website | Replays recorded results |
+| CI | Runs on GitHub at each push | Linux runner. This does not make Linux a supported platform |
 | Linux, macOS | Scripts written, **not tested** | |
 
 ## Last complete check, on Windows 11 with Edge

@@ -41,6 +41,7 @@ jobs:
   frontend:
     name: Interface and browser tests
     runs-on: ubuntu-latest
+    env: { PM_E2E_CHANNEL: chrome } # installed on the runner. The headless shell of Playwright cannot capture a tab for Live Shield
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,7 +57,7 @@ jobs:
         working-directory: frontend
       - run: pip install --require-hashes -r backend/requirements.lock
       - run: python scripts/download_models.py --yes
-      - run: npx playwright install --with-deps chromium && npx playwright test
+      - run: npx playwright test
         working-directory: frontend
         env: { PM_E2E_PYTHON: python }
       - run: npm run site:build && npm run site:test

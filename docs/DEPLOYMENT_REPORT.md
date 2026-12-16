@@ -1,6 +1,10 @@
 # Deployment report
 
-Version 0.1.0, 2026-12-16. State: **built and tested on one Windows 11 computer, not published.**
+Version 0.1.0, 2026-12-16. State: **published as a Public Beta.**
+
+- Website: <https://mrrjab.github.io/privacy-mirror/>
+- Web edition: <https://mrrjab.github.io/privacy-mirror/app/>
+- Windows package: <https://github.com/MRRJAB/privacy-mirror/releases/tag/v0.1.0>
 
 ## What was added
 
@@ -46,6 +50,5 @@ The first analysis also loads the engine, about 7 MB. The misses are mostly name
 - The name model was copied for the package test instead of downloaded again. Its address and SHA-256 are those of the development setup.
 - Windows without Smart App Control, and the SmartScreen warning it can show.
 - Firefox, Safari, phones (only the layout was checked at 375 px), and real screenshots.
-- The GitHub workflows. They run for the first time after the publication.
 - GitHub Pages cannot send security headers: the policy is in the page, and framing by another site cannot be refused.
 - A publisher signature. [SignPath Foundation](https://signpath.org/) signs open source projects for free, on application.

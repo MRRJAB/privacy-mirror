@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" font-family="Geist, Segoe UI, system-ui, sans-serif" role="img" aria-label="Architecture: the browser talks to a local engine on 127.0.0.1, nothing leaves the computer">
+  <rect width="1120" height="470" rx="14" fill="#0b0e13"/>
+  <rect x="20" y="52" width="1080" height="398" rx="12" fill="none" stroke="#5b93ff" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="36" y="36" fill="#e8ecf2" font-size="17" font-weight="600">Your computer</text>
+  <text x="1084" y="36" fill="#9aa6b8" font-size="14" text-anchor="end">No connection crosses this line during an analysis</text>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#9aa6b8"/></marker></defs>
+  <g fill="#12161d" stroke="#28303d">
+    <rect x="44" y="80" width="220" height="346" rx="10"/><rect x="340" y="80" width="736" height="250" rx="10"/>
+  </g>
+  <text x="62" y="110" fill="#e8ecf2" font-size="16" font-weight="600">Browser page</text>
+  <text x="62" y="131" fill="#9aa6b8" font-size="13">React, served locally</text>
+  <text x="358" y="110" fill="#e8ecf2" font-size="16" font-weight="600">Local engine on 127.0.0.1</text>
+  <text x="1058" y="110" fill="#9aa6b8" font-size="13" text-anchor="end">FastAPI, token and origin checks</text>
+  <g fill="#1a202a" stroke="#28303d">
+    <rect x="62" y="150" width="184" height="42" rx="7"/><rect x="62" y="202" width="184" height="42" rx="7"/><rect x="62" y="254" width="184" height="42" rx="7"/><rect x="62" y="306" width="184" height="42" rx="7"/><rect x="62" y="364" width="184" height="42" rx="7" stroke="#2bb89f"/>
+    <rect x="358" y="132" width="132" height="180" rx="7"/><rect x="522" y="132" width="212" height="180" rx="7"/><rect x="766" y="132" width="128" height="180" rx="7"/><rect x="926" y="132" width="132" height="180" rx="7"/>
+    <rect x="340" y="360" width="222" height="66" rx="10"/><rect x="597" y="360" width="222" height="66" rx="10"/><rect x="854" y="360" width="222" height="66" rx="10" stroke-dasharray="4 4"/>
+  </g>
+  <g fill="#e8ecf2" font-size="14">
+    <text x="76" y="176">Smart Screenshot</text><text x="76" y="228">Video Protection</text><text x="76" y="280">Live Shield</text><text x="76" y="332">AI Firewall</text><text x="76" y="390">Your review and export</text>
+    <g font-weight="600"><text x="372" y="158">Read</text><text x="536" y="158">Detect</text><text x="780" y="158">Decide</text><text x="940" y="158">Protect</text><text x="356" y="388">Memory</text><text x="613" y="388">data folder</text><text x="870" y="388">Ollama, optional</text></g>
+  </g>
+  <g fill="#9aa6b8" font-size="13">
+    <text x="372" y="184">File checks</text><text x="372" y="206">RapidOCR</text><text x="372" y="228">Layout</text><text x="372" y="250">FFmpeg</text><text x="372" y="272">for videos</text>
+    <text x="536" y="184">Rules and checksums</text><text x="536" y="206">Context and columns</text><text x="536" y="228">Names: DistilBERT</text><text x="536" y="250">Faces: YuNet</text><text x="536" y="272">Codes: ZXing</text>
+    <text x="780" y="184">Fusion</text><text x="780" y="206">Policy</text><text x="780" y="228">Risk score</text>
+    <text x="940" y="184">Overwrite</text><text x="940" y="206">Encode again</text><text x="940" y="228">Verify the</text><text x="940" y="250">exported file</text>
+    <text x="356" y="410">Pictures and texts, never saved</text><text x="613" y="410">Temporary videos, counters</text><text x="870" y="410">Can only add findings</text>
+  </g>
+  <g stroke="#9aa6b8" stroke-width="1.5" fill="none" marker-end="url(#a)" marker-start="url(#a)"><path d="M268 205H336"/></g>
+  <g stroke="#9aa6b8" stroke-width="1.5" fill="none" marker-end="url(#a)"><path d="M494 222H518"/><path d="M738 222H762"/><path d="M898 222H922"/><path d="M965 356V345H628V316"/></g>
+</svg>

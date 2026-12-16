@@ -1,0 +1,29 @@
+# Builds the website with the browser edition, tests the production files, then publishes them. Started by hand only.
+# Enable Settings > Pages > Source: GitHub Actions first.
+name: Publish the website
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci --ignore-scripts
+      - run: npm run site:build # GITHUB_REPOSITORY gives the address of the links and of the social picture
+      - run: npx playwright install --with-deps chromium && npm run site:test
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: frontend/dist-site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

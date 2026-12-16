@@ -1,0 +1,544 @@
+{
+ "recorded": "2026-12-16",
+ "scenes": [
+  {
+   "type": "image",
+   "id": "developer",
+   "title": "The API key in the code",
+   "story": "A developer shares an editor window to ask for help.",
+   "policy": "Developer",
+   "width": 1200,
+   "height": 456,
+   "before": 89,
+   "after": 0,
+   "duration_ms": 2208,
+   "detections": [
+    {
+     "category": "API_KEY",
+     "severity": "CRITICAL",
+     "explanation": "Stripe-style API key",
+     "box": [
+      227,
+      148,
+      359,
+      26
+     ]
+    },
+    {
+     "category": "CONNECTION_STRING",
+     "severity": "CRITICAL",
+     "explanation": "Connection string containing a password",
+     "box": [
+      204,
+      181,
+      570,
+      24
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "LOW",
+     "explanation": "Common first name followed by a surname",
+     "box": [
+      104,
+      371,
+      150,
+      25
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "LOW",
+     "explanation": "E-mail address",
+     "box": [
+      257,
+      404,
+      274,
+      26
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "status": "pass",
+     "detail": "4 masked region(s) contain no original pixels."
+    },
+    {
+     "status": "pass",
+     "detail": "The detectors found nothing that should still be masked."
+    },
+    {
+     "status": "pass",
+     "detail": "No sensitive metadata, thumbnail or trailing data."
+    },
+    {
+     "status": "pass",
+     "detail": "Every requested detector ran."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "bank",
+   "title": "The customer behind the bug",
+   "story": "A bank employee reports a display problem with a screenshot.",
+   "policy": "Banking",
+   "width": 1200,
+   "height": 395,
+   "before": 98,
+   "after": 0,
+   "duration_ms": 1324,
+   "detections": [
+    {
+     "category": "IBAN",
+     "severity": "CRITICAL",
+     "explanation": "IBAN with a valid mod-97 checksum",
+     "box": [
+      164,
+      184,
+      343,
+      25
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Recognised as a person name by the local language model",
+     "box": [
+      135,
+      106,
+      141,
+      27
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Name in a person column",
+     "box": [
+      311,
+      257,
+      119,
+      33
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "severity": "HIGH",
+     "explanation": "Amount in a financial column",
+     "box": [
+      879,
+      259,
+      153,
+      26
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Name in a person column",
+     "box": [
+      312,
+      295,
+      128,
+      31
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "severity": "HIGH",
+     "explanation": "Amount in a financial column",
+     "box": [
+      881,
+      298,
+      139,
+      25
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Name in a person column",
+     "box": [
+      312,
+      332,
+      110,
+      33
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "severity": "HIGH",
+     "explanation": "Amount in a financial column",
+     "box": [
+      880,
+      335,
+      147,
+      26
+     ]
+    },
+    {
+     "category": "PHONE",
+     "severity": "MEDIUM",
+     "explanation": "Phone number format",
+     "box": [
+      104,
+      143,
+      174,
+      31
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "status": "pass",
+     "detail": "9 masked region(s) contain no original pixels."
+    },
+    {
+     "status": "pass",
+     "detail": "The detectors found nothing that should still be masked."
+    },
+    {
+     "status": "pass",
+     "detail": "No sensitive metadata, thumbnail or trailing data."
+    },
+    {
+     "status": "pass",
+     "detail": "Every requested detector ran."
+    }
+   ]
+  },
+  {
+   "type": "image",
+   "id": "payroll",
+   "title": "The salary table",
+   "story": "Human resources show a new spreadsheet layout.",
+   "policy": "Human resources",
+   "width": 1200,
+   "height": 319,
+   "before": 100,
+   "after": 0,
+   "duration_ms": 1583,
+   "detections": [
+    {
+     "category": "SALARY",
+     "severity": "CRITICAL",
+     "explanation": "Amount in a salary column",
+     "box": [
+      597,
+      146,
+      120,
+      26
+     ]
+    },
+    {
+     "category": "SALARY",
+     "severity": "CRITICAL",
+     "explanation": "Amount in a salary column",
+     "box": [
+      596,
+      184,
+      112,
+      25
+     ]
+    },
+    {
+     "category": "SALARY",
+     "severity": "CRITICAL",
+     "explanation": "Amount in a salary column",
+     "box": [
+      597,
+      222,
+      120,
+      26
+     ]
+    },
+    {
+     "category": "SALARY",
+     "severity": "CRITICAL",
+     "explanation": "Amount in a salary column",
+     "box": [
+      595,
+      259,
+      113,
+      27
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Name in a person column",
+     "box": [
+      28,
+      147,
+      137,
+      26
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "HIGH",
+     "explanation": "E-mail address",
+     "box": [
+      879,
+      147,
+      271,
+      26
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Common first name followed by a surname",
+     "box": [
+      27,
+      184,
+      133,
+      25
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "HIGH",
+     "explanation": "E-mail address",
+     "box": [
+      874,
+      184,
+      266,
+      27
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Name in a person column",
+     "box": [
+      29,
+      220,
+      116,
+      30
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "HIGH",
+     "explanation": "E-mail address",
+     "box": [
+      879,
+      220,
+      243,
+      31
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "HIGH",
+     "explanation": "E-mail address",
+     "box": [
+      876,
+      260,
+      284,
+      27
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "HIGH",
+     "explanation": "Common first name followed by a surname",
+     "box": [
+      26,
+      261,
+      147,
+      25
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "status": "pass",
+     "detail": "12 masked region(s) contain no original pixels."
+    },
+    {
+     "status": "pass",
+     "detail": "The detectors found nothing that should still be masked."
+    },
+    {
+     "status": "pass",
+     "detail": "No sensitive metadata, thumbnail or trailing data."
+    },
+    {
+     "status": "pass",
+     "detail": "Every requested detector ran."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "id": "recording",
+   "title": "The token typed on camera",
+   "story": "A tutorial is recorded in a terminal.",
+   "policy": "Developer",
+   "before": 66,
+   "frames": 75,
+   "detections": [
+    {
+     "category": "ACCESS_TOKEN",
+     "severity": "CRITICAL",
+     "explanation": "GitHub token",
+     "frames": [
+      13,
+      74
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "LOW",
+     "explanation": "E-mail address",
+     "frames": [
+      54,
+      74
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "status": "pass",
+     "detail": "Every masked area of every exported frame is free of original pixels."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "prompt",
+   "title": "The prompt for an AI assistant",
+   "story": "Support asks a chatbot to draft an answer.",
+   "policy": "Balanced",
+   "before": 87,
+   "after": 0,
+   "duration_ms": 20,
+   "text": "Write a polite answer to this customer.\n\nClient: Lukas Okafor\nIBAN: DE25 6926 7921 1821 1906 56\nPhone: (833) 555-0183\nPassword: demo-3348-Orchid\n\nLukas Okafor says that two invoices were charged twice in March.\nReply to lukas.okafor@example.com before Friday.",
+   "protected": "Write a polite answer to this customer.\n\nClient: [PERSON_001]\nIBAN: [BANK_ACCOUNT_001]\nPhone: [PHONE_001]\nPassword: [SECRET_001]\n\n[PERSON_001] says that two invoices were charged twice in March.\nReply to [EMAIL_001] before Friday.",
+   "detections": [
+    {
+     "category": "PERSON_NAME",
+     "severity": "MEDIUM",
+     "explanation": "Common first name followed by a surname",
+     "range": [
+      49,
+      61
+     ]
+    },
+    {
+     "category": "IBAN",
+     "severity": "HIGH",
+     "explanation": "IBAN with a valid mod-97 checksum",
+     "range": [
+      68,
+      95
+     ]
+    },
+    {
+     "category": "PHONE",
+     "severity": "MEDIUM",
+     "explanation": "Phone number format",
+     "range": [
+      103,
+      117
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "severity": "CRITICAL",
+     "explanation": "Value assigned to a password label",
+     "range": [
+      128,
+      144
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "severity": "MEDIUM",
+     "explanation": "Common first name followed by a surname",
+     "range": [
+      146,
+      158
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "severity": "MEDIUM",
+     "explanation": "E-mail address",
+     "range": [
+      220,
+      244
+     ]
+    }
+   ],
+   "checks": []
+  }
+ ],
+ "benchmark": {
+  "environment": {
+   "date": "2026-12-16",
+   "cpu": "Intel Core i7-13620H",
+   "os": "Windows 11 (10.0.26300)",
+   "split": "test"
+  },
+  "modes": {
+   "A": {
+    "label": "OCR + rules",
+    "images": 68,
+    "entities": 261,
+    "precision": 1.0,
+    "recall": 0.4828,
+    "f1": 0.6512,
+    "critical_recall": 1.0,
+    "critical_fully_hidden": 1.0,
+    "effective_coverage": 0.4856,
+    "negative_images": 16,
+    "negative_images_with_alert": 0,
+    "latency_ms": {
+     "mean": 1644,
+     "median": 1530,
+     "p95": 2988
+    }
+   },
+   "B": {
+    "label": "OCR + rules + NER",
+    "images": 68,
+    "entities": 261,
+    "precision": 1.0,
+    "recall": 0.6169,
+    "f1": 0.7631,
+    "critical_recall": 1.0,
+    "critical_fully_hidden": 1.0,
+    "effective_coverage": 0.6223,
+    "negative_images": 16,
+    "negative_images_with_alert": 0,
+    "latency_ms": {
+     "mean": 1572,
+     "median": 1472,
+     "p95": 2978
+    }
+   },
+   "C": {
+    "label": "OCR + rules + NER + vision + context",
+    "images": 68,
+    "entities": 261,
+    "precision": 0.9837,
+    "recall": 0.9272,
+    "f1": 0.9546,
+    "critical_recall": 1.0,
+    "critical_fully_hidden": 1.0,
+    "effective_coverage": 0.9298,
+    "negative_images": 16,
+    "negative_images_with_alert": 0,
+    "latency_ms": {
+     "mean": 1626,
+     "median": 1510,
+     "p95": 2967
+    }
+   }
+  }
+ }
+}

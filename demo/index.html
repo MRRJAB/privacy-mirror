@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Privacy Mirror finds and masks sensitive information in screenshots, recordings and AI prompts, on your own computer." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Privacy Mirror: think before you share</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top wrap">
+      <img src="favicon.svg" alt="" width="30" height="30" /><strong>Privacy Mirror</strong>
+      <a id="repo" class="button quiet" hidden>Source code</a>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1>Your screenshot knows more about you than you think.</h1>
+        <p>Privacy Mirror finds keys, accounts, names and faces in a screenshot, a recording or a prompt, then masks them before you share. Everything runs on your computer.</p>
+      </section>
+      <p class="notice"><strong>This page is a recording.</strong> The five scenes are synthetic. They were processed by the real engine on <span id="date"></span>, and this page replays the saved results. It cannot analyse your files: install the application for that.</p>
+      <div id="tabs" role="tablist" aria-label="Scenes"></div>
+      <section id="scene" role="tabpanel" aria-live="polite"></section>
+      <section>
+        <h2>Measured, not promised</h2>
+        <p id="bench-note" class="muted"></p>
+        <div class="scroll"><table id="bench"></table></div>
+      </section>
+      <section class="limits">
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not find everything. Look at the result before you share it.</li>
+          <li>It cannot know that an unlabelled code name is confidential, unless you add it to your policy.</li>
+          <li>It does not analyse sound, PDF or Word files.</li>
+          <li>Live screen protection is experimental: a new scene takes one to three seconds to appear.</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="wrap muted">Open source, Apache-2.0. Every person, account and key on this page is invented.</footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

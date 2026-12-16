@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, "Segoe UI", "Noto Sans Arabic", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-cyan: var(--cyan);
+  --color-ok: var(--ok);
+  --color-critical: var(--critical);
+  --color-high: var(--high);
+  --color-medium: var(--medium);
+  --color-low: var(--low);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0e13; --surface: #12161d; --raised: #1a202a; --line: #28303d; --ink: #e8ecf2; --muted: #9aa6b8;
+  --accent: #5b93ff; --on-accent: #071022; --cyan: #2bbfd6; --ok: #2bb89f;
+  --critical: #ff6470; --high: #f58a4b; --medium: #dba53a; --low: #2bbfd6;
+  --series-1: #4f8cff; --series-2: #12a594; --series-3: #d97706; --series-4: #9b7cf5;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6f9; --surface: #ffffff; --raised: #edf1f6; --line: #d7dee8; --ink: #151b25; --muted: #526073;
+  --accent: #2563eb; --on-accent: #ffffff; --cyan: #0b7285; --ok: #0b7a6b;
+  --critical: #c4283a; --high: #b3470f; --medium: #875a05; --low: #0b7285;
+  --series-1: #2563eb; --series-2: #0e9f8e; --series-3: #b45309; --series-4: #7c3aed;
+}
+
+@layer base {
+  body { @apply bg-bg text-ink font-sans text-[15px] leading-relaxed antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  /* Sentences that stay in English keep their punctuation in place in a right-to-left page. */
+  [dir="rtl"] body { text-align: right; }
+  [dir="rtl"] :is(p, li, dd, h1, p > span, li > span) { unicode-bidi: plaintext; }
+  button, select, summary, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+/* Shown only while the backend reports a detector at work. */
+@keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+.scan-sweep { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.scan-sweep::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 70%, color-mix(in oklab, var(--cyan) 22%, transparent));
+  border-bottom: 2px solid var(--cyan);
+  animation: sweep 1.5s ease-in-out infinite;
+}
+@keyframes box-in { from { opacity: 0; } to { opacity: 1; } }
+.box-in { animation: box-in 0.35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

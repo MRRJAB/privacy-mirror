@@ -1,0 +1,10 @@
+name: Missed or wrong detection
+description: A value was missed, or something harmless was reported
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: "Describe the format with an **invented** value. Never paste the real one, even if it is expired."
+  - { type: dropdown, id: kind, attributes: { label: Kind, options: [Missed, False alert, Wrong category, Mask too small] }, validations: { required: true } }
+  - { type: textarea, id: example, attributes: { label: Invented example, description: The line or table around the value matters }, validations: { required: true } }
+  - { type: input, id: policy, attributes: { label: Policy and analysis mode } }

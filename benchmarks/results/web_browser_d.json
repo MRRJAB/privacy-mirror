@@ -1,0 +1,104 @@
+{
+ "edition": "web",
+ "set": "browser_d",
+ "date": "2026-12-16",
+ "browser": "msedge 159.0.4402.55",
+ "os": "Windows-11-10.0.26300-SP0",
+ "pictures": 14,
+ "entities": 40,
+ "detected": 33,
+ "missed": 7,
+ "false_positives": 0,
+ "precision": 1.0,
+ "recall": 0.825,
+ "f1": 0.9041,
+ "miss_rate": 0.175,
+ "critical_entities": 9,
+ "critical_recall": 1.0,
+ "critical_fully_hidden": 1.0,
+ "mean_iou": 0.8036,
+ "effective_coverage": 0.8295,
+ "fully_hidden": 0.825,
+ "negative_images": 4,
+ "negative_images_with_alert": 0,
+ "false_positive_rate": 0.0,
+ "recall_by_category": {
+  "ACCESS_TOKEN": {
+   "n": 3,
+   "recall": 1.0
+  },
+  "ADDRESS": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "API_KEY": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "BIC": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "CONNECTION_STRING": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "CREDIT_CARD": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "DATE_OF_BIRTH": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "EMAIL": {
+   "n": 2,
+   "recall": 1.0
+  },
+  "IBAN": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "ID_NUMBER": {
+   "n": 2,
+   "recall": 1.0
+  },
+  "MEDICAL": {
+   "n": 2,
+   "recall": 1.0
+  },
+  "PASSWORD": {
+   "n": 2,
+   "recall": 1.0
+  },
+  "PERSON_NAME": {
+   "n": 13,
+   "recall": 0.4615
+  },
+  "PHONE": {
+   "n": 3,
+   "recall": 1.0
+  },
+  "SALARY": {
+   "n": 5,
+   "recall": 1.0
+  },
+  "SESSION_ID": {
+   "n": 1,
+   "recall": 1.0
+  }
+ },
+ "recall_by_difficulty": {
+  "browser": {
+   "n": 40,
+   "recall": 0.825
+  }
+ },
+ "false_positives_by_category": {},
+ "values_visible_after_export": 7,
+ "critical_values_visible_after_export": 0,
+ "latency_ms": {
+  "median": 1142,
+  "max": 2178
+ }
+}

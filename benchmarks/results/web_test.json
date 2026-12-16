@@ -1,0 +1,157 @@
+{
+ "edition": "web",
+ "set": "test",
+ "date": "2026-12-16",
+ "browser": "msedge 159.0.4402.55",
+ "os": "Windows-11-10.0.26300-SP0",
+ "pictures": 68,
+ "entities": 261,
+ "detected": 226,
+ "missed": 35,
+ "false_positives": 6,
+ "precision": 0.9741,
+ "recall": 0.8659,
+ "f1": 0.9168,
+ "miss_rate": 0.1341,
+ "critical_entities": 44,
+ "critical_recall": 0.9318,
+ "critical_fully_hidden": 0.9545,
+ "mean_iou": 0.5724,
+ "effective_coverage": 0.8825,
+ "fully_hidden": 0.8736,
+ "negative_images": 16,
+ "negative_images_with_alert": 0,
+ "false_positive_rate": 0.0,
+ "recall_by_category": {
+  "ACCESS_TOKEN": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "ADDRESS": {
+   "n": 12,
+   "recall": 1.0
+  },
+  "API_KEY": {
+   "n": 24,
+   "recall": 1.0
+  },
+  "BIC": {
+   "n": 4,
+   "recall": 0.0
+  },
+  "CLIENT_NAME": {
+   "n": 24,
+   "recall": 1.0
+  },
+  "CONNECTION_STRING": {
+   "n": 4,
+   "recall": 0.75
+  },
+  "CREDIT_CARD": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "DATE_OF_BIRTH": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "EMAIL": {
+   "n": 27,
+   "recall": 0.9259
+  },
+  "FACE": {
+   "n": 3,
+   "recall": 0.0
+  },
+  "FINANCIAL_AMOUNT": {
+   "n": 16,
+   "recall": 1.0
+  },
+  "IBAN": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "ID_NUMBER": {
+   "n": 8,
+   "recall": 0.5
+  },
+  "INTERNAL_HOST": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "LICENSE_PLATE": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "MEDICAL": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "PASSWORD": {
+   "n": 8,
+   "recall": 0.75
+  },
+  "PERSON_NAME": {
+   "n": 59,
+   "recall": 0.7119
+  },
+  "PHONE": {
+   "n": 21,
+   "recall": 0.9048
+  },
+  "PROJECT_NAME": {
+   "n": 3,
+   "recall": 1.0
+  },
+  "SALARY": {
+   "n": 8,
+   "recall": 1.0
+  }
+ },
+ "recall_by_difficulty": {
+  "cropped": {
+   "n": 26,
+   "recall": 0.9231
+  },
+  "dark": {
+   "n": 34,
+   "recall": 0.8824
+  },
+  "hidpi": {
+   "n": 34,
+   "recall": 0.8824
+  },
+  "jpeg": {
+   "n": 34,
+   "recall": 0.9118
+  },
+  "low_contrast": {
+   "n": 33,
+   "recall": 0.9091
+  },
+  "normal": {
+   "n": 34,
+   "recall": 0.8824
+  },
+  "small": {
+   "n": 33,
+   "recall": 0.8485
+  },
+  "tilted": {
+   "n": 33,
+   "recall": 0.697
+  }
+ },
+ "false_positives_by_category": {
+  "CONFIDENTIAL_MARKING": 3,
+  "PASSWORD": 1,
+  "PHONE": 1,
+  "PROJECT_NAME": 1
+ },
+ "values_visible_after_export": 33,
+ "critical_values_visible_after_export": 2,
+ "latency_ms": {
+  "median": 1115,
+  "max": 2926
+ }
+}

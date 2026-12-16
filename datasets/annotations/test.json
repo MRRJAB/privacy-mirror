@@ -1,0 +1,3158 @@
+{
+ "version": 1,
+ "seed": 2026,
+ "split": "test",
+ "variants": 4,
+ "note": "Synthetic data. Boxes are [x, y, width, height]. Values are deliberately not stored.",
+ "examples": [
+  {
+   "id": "test_banking_dashboard_0",
+   "file": "datasets/synthetic/test/test_banking_dashboard_0.png",
+   "scenario": "banking_dashboard",
+   "layout": "form",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      115,
+      12
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      29,
+      184,
+      201,
+      12
+     ]
+    },
+    {
+     "category": "BIC",
+     "bounding_box": [
+      29,
+      244,
+      91,
+      12
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      29,
+      304,
+      128,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_banking_dashboard_1",
+   "file": "datasets/synthetic/test/test_banking_dashboard_1.png",
+   "scenario": "banking_dashboard",
+   "layout": "form",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 444,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      27,
+      117,
+      99,
+      11
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      27,
+      173,
+      196,
+      11
+     ]
+    },
+    {
+     "category": "BIC",
+     "bounding_box": [
+      27,
+      229,
+      81,
+      13
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      27,
+      285,
+      125,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_banking_dashboard_2",
+   "file": "datasets/synthetic/test/test_banking_dashboard_2.jpg",
+   "scenario": "banking_dashboard",
+   "layout": "form",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      124,
+      12
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      29,
+      184,
+      265,
+      12
+     ]
+    },
+    {
+     "category": "BIC",
+     "bounding_box": [
+      29,
+      244,
+      84,
+      12
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      29,
+      304,
+      128,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_banking_dashboard_3",
+   "file": "datasets/synthetic/test/test_banking_dashboard_3.png",
+   "scenario": "banking_dashboard",
+   "layout": "form",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 818,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      49,
+      216,
+      161,
+      21
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      50,
+      320,
+      477,
+      20
+     ]
+    },
+    {
+     "category": "BIC",
+     "bounding_box": [
+      50,
+      423,
+      140,
+      20
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      50,
+      526,
+      229,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_inbox_0",
+   "file": "datasets/synthetic/test/test_inbox_0.png",
+   "scenario": "inbox",
+   "layout": "chat",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 285,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      27,
+      48,
+      92,
+      11
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      137,
+      48,
+      196,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      888,
+      93,
+      112,
+      14
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      155,
+      138,
+      122,
+      13
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      992,
+      183,
+      166,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_inbox_1",
+   "file": "datasets/synthetic/test/test_inbox_1.png",
+   "scenario": "inbox",
+   "layout": "chat",
+   "difficulty": "tilted",
+   "width": 1212,
+   "height": 379,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      42,
+      58,
+      102,
+      18
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      164,
+      63,
+      227,
+      26
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      855,
+      141,
+      117,
+      21
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      191,
+      170,
+      137,
+      21
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      955,
+      249,
+      199,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_inbox_2",
+   "file": "datasets/synthetic/test/test_inbox_2.png",
+   "scenario": "inbox",
+   "layout": "chat",
+   "difficulty": "cropped",
+   "width": 339,
+   "height": 304,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      51,
+      120,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      167,
+      51,
+      172,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      164,
+      147,
+      123,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_inbox_3",
+   "file": "datasets/synthetic/test/test_inbox_3.png",
+   "scenario": "inbox",
+   "layout": "chat",
+   "difficulty": "small",
+   "width": 900,
+   "height": 204,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      35,
+      87,
+      9
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      120,
+      35,
+      168,
+      11
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      648,
+      67,
+      102,
+      9
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      117,
+      100,
+      105,
+      8
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      766,
+      131,
+      104,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_ide_0",
+   "file": "datasets/synthetic/test/test_ide_0.png",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 553,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      441,
+      285,
+      714,
+      27
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      407,
+      334,
+      544,
+      28
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      373,
+      383,
+      680,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_ide_1",
+   "file": "datasets/synthetic/test/test_ide_1.png",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 360,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      285,
+      185,
+      462,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      263,
+      217,
+      352,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      241,
+      249,
+      440,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_ide_2",
+   "file": "datasets/synthetic/test/test_ide_2.png",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 360,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      285,
+      185,
+      462,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      263,
+      217,
+      352,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      241,
+      249,
+      440,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_ide_3",
+   "file": "datasets/synthetic/test/test_ide_3.jpg",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 360,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      285,
+      185,
+      462,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      263,
+      217,
+      352,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      241,
+      249,
+      440,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_terminal_0",
+   "file": "datasets/synthetic/test/test_terminal_0.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "small",
+   "width": 900,
+   "height": 177,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      202,
+      55,
+      140,
+      8
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      230,
+      73,
+      280,
+      11
+     ]
+    },
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      160,
+      111,
+      364,
+      11
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      195,
+      130,
+      147,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_terminal_1",
+   "file": "datasets/synthetic/test/test_terminal_1.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 242,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      261,
+      74,
+      180,
+      11
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      297,
+      100,
+      360,
+      14
+     ]
+    },
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      207,
+      152,
+      441,
+      14
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      252,
+      178,
+      171,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_terminal_2",
+   "file": "datasets/synthetic/test/test_terminal_2.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "tilted",
+   "width": 1370,
+   "height": 344,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      321,
+      119,
+      220,
+      23
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      366,
+      141,
+      440,
+      33
+     ]
+    },
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      259,
+      205,
+      539,
+      37
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      315,
+      246,
+      231,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_terminal_3",
+   "file": "datasets/synthetic/test/test_terminal_3.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "cropped",
+   "width": 596,
+   "height": 260,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      289,
+      79,
+      200,
+      14
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      329,
+      107,
+      267,
+      15
+     ]
+    },
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      229,
+      163,
+      367,
+      15
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      279,
+      191,
+      210,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_env_file_0",
+   "file": "datasets/synthetic/test/test_env_file_0.jpg",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 288,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      179,
+      107,
+      480,
+      15
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      169,
+      163,
+      120,
+      12
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      179,
+      191,
+      400,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_env_file_1",
+   "file": "datasets/synthetic/test/test_env_file_1.png",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 504,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      305,
+      187,
+      816,
+      27
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      288,
+      285,
+      187,
+      21
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      305,
+      334,
+      680,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_env_file_2",
+   "file": "datasets/synthetic/test/test_env_file_2.png",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 328,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      197,
+      121,
+      528,
+      18
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      186,
+      185,
+      121,
+      14
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      197,
+      217,
+      440,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_env_file_3",
+   "file": "datasets/synthetic/test/test_env_file_3.png",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 328,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      197,
+      121,
+      528,
+      18
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      186,
+      186,
+      121,
+      17
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      197,
+      217,
+      440,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_spreadsheet_0",
+   "file": "datasets/synthetic/test/test_spreadsheet_0.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "cropped",
+   "width": 845,
+   "height": 251,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      136,
+      128,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      136,
+      98,
+      12
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      680,
+      136,
+      165,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      170,
+      128,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      170,
+      111,
+      12
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      680,
+      170,
+      165,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      204,
+      135,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      204,
+      87,
+      12
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      680,
+      204,
+      165,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_spreadsheet_1",
+   "file": "datasets/synthetic/test/test_spreadsheet_1.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "small",
+   "width": 900,
+   "height": 170,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      20,
+      92,
+      96,
+      9
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      235,
+      92,
+      64,
+      9
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      450,
+      92,
+      142,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      665,
+      93,
+      106,
+      8
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      20,
+      115,
+      91,
+      11
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      235,
+      116,
+      63,
+      8
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      450,
+      115,
+      144,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      665,
+      116,
+      106,
+      8
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      20,
+      138,
+      93,
+      9
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      235,
+      138,
+      89,
+      9
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      450,
+      138,
+      171,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      665,
+      139,
+      106,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_spreadsheet_2",
+   "file": "datasets/synthetic/test/test_spreadsheet_2.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 251,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      136,
+      131,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      136,
+      125,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      680,
+      136,
+      246,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1006,
+      136,
+      148,
+      12
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      170,
+      123,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      170,
+      121,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      680,
+      170,
+      232,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1006,
+      170,
+      123,
+      14
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      204,
+      128,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      204,
+      112,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      680,
+      204,
+      228,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1006,
+      204,
+      148,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_spreadsheet_3",
+   "file": "datasets/synthetic/test/test_spreadsheet_3.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "tilted",
+   "width": 1374,
+   "height": 353,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      38,
+      154,
+      146,
+      26
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      362,
+      171,
+      126,
+      25
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      685,
+      188,
+      259,
+      31
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1009,
+      206,
+      166,
+      22
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      37,
+      192,
+      147,
+      22
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      360,
+      209,
+      98,
+      23
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      683,
+      226,
+      233,
+      30
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1007,
+      243,
+      138,
+      23
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      35,
+      230,
+      139,
+      21
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      358,
+      247,
+      94,
+      19
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      681,
+      264,
+      221,
+      29
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1005,
+      282,
+      165,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_medical_record_0",
+   "file": "datasets/synthetic/test/test_medical_record_0.png",
+   "scenario": "medical_record",
+   "layout": "doc",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 300,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      95,
+      96,
+      96,
+      11
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      182,
+      128,
+      90,
+      12
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      122,
+      160,
+      164,
+      14
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      125,
+      192,
+      159,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      193,
+      256,
+      86,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_medical_record_1",
+   "file": "datasets/synthetic/test/test_medical_record_1.jpg",
+   "scenario": "medical_record",
+   "layout": "doc",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      113,
+      114,
+      148,
+      18
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      215,
+      153,
+      100,
+      15
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      144,
+      190,
+      190,
+      18
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      149,
+      228,
+      142,
+      18
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      229,
+      304,
+      121,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_medical_record_2",
+   "file": "datasets/synthetic/test/test_medical_record_2.png",
+   "scenario": "medical_record",
+   "layout": "doc",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 554,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      176,
+      177,
+      153,
+      21
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      337,
+      237,
+      162,
+      23
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      226,
+      295,
+      247,
+      21
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      232,
+      354,
+      291,
+      27
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      360,
+      472,
+      237,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_medical_record_3",
+   "file": "datasets/synthetic/test/test_medical_record_3.png",
+   "scenario": "medical_record",
+   "layout": "doc",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 300,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      94,
+      96,
+      108,
+      11
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      182,
+      128,
+      90,
+      12
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      122,
+      160,
+      156,
+      14
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      125,
+      192,
+      128,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      192,
+      256,
+      114,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_hr_dashboard_0",
+   "file": "datasets/synthetic/test/test_hr_dashboard_0.png",
+   "scenario": "hr_dashboard",
+   "layout": "form",
+   "difficulty": "tilted",
+   "width": 1216,
+   "height": 486,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      39,
+      118,
+      71,
+      16
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      35,
+      230,
+      90,
+      16
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      33,
+      286,
+      100,
+      16
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      31,
+      342,
+      100,
+      14
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      398,
+      230,
+      21
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      1086,
+      107,
+      63,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_hr_dashboard_1",
+   "file": "datasets/synthetic/test/test_hr_dashboard_1.png",
+   "scenario": "hr_dashboard",
+   "layout": "form",
+   "difficulty": "cropped",
+   "width": 228,
+   "height": 444,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      27,
+      117,
+      96,
+      11
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      27,
+      229,
+      100,
+      13
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      27,
+      285,
+      100,
+      13
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      27,
+      341,
+      100,
+      11
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      27,
+      397,
+      201,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_hr_dashboard_2",
+   "file": "datasets/synthetic/test/test_hr_dashboard_2.png",
+   "scenario": "hr_dashboard",
+   "layout": "form",
+   "difficulty": "small",
+   "width": 900,
+   "height": 318,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      84,
+      58,
+      11
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      20,
+      165,
+      66,
+      9
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      20,
+      205,
+      66,
+      9
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      20,
+      245,
+      71,
+      8
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      20,
+      284,
+      200,
+      10
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      808,
+      51,
+      44,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_hr_dashboard_3",
+   "file": "datasets/synthetic/test/test_hr_dashboard_3.png",
+   "scenario": "hr_dashboard",
+   "layout": "form",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      90,
+      12
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      29,
+      244,
+      103,
+      14
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      29,
+      304,
+      93,
+      14
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      29,
+      364,
+      102,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      424,
+      238,
+      14
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      1067,
+      74,
+      64,
+      87
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_crm_0",
+   "file": "datasets/synthetic/test/test_crm_0.png",
+   "scenario": "crm",
+   "layout": "table",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 281,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      152,
+      138,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      152,
+      115,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      153,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      190,
+      153,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      191,
+      103,
+      17
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      191,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      228,
+      146,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      228,
+      92,
+      18
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      229,
+      143,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_crm_1",
+   "file": "datasets/synthetic/test/test_crm_1.png",
+   "scenario": "crm",
+   "layout": "table",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 281,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      152,
+      138,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      152,
+      122,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      153,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      190,
+      153,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      190,
+      109,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      191,
+      132,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      228,
+      153,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      228,
+      104,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      229,
+      143,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_crm_2",
+   "file": "datasets/synthetic/test/test_crm_2.jpg",
+   "scenario": "crm",
+   "layout": "table",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 281,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      152,
+      145,
+      18
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      152,
+      138,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      153,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      190,
+      138,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      190,
+      162,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      191,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      228,
+      145,
+      18
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      228,
+      145,
+      18
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      680,
+      229,
+      143,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_crm_3",
+   "file": "datasets/synthetic/test/test_crm_3.png",
+   "scenario": "crm",
+   "layout": "table",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 436,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      50,
+      236,
+      241,
+      21
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      625,
+      236,
+      182,
+      21
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1200,
+      237,
+      229,
+      24
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      50,
+      295,
+      217,
+      21
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      625,
+      295,
+      233,
+      27
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1200,
+      296,
+      229,
+      24
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      50,
+      354,
+      241,
+      21
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      625,
+      354,
+      162,
+      27
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1200,
+      355,
+      211,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_support_ticket_0",
+   "file": "datasets/synthetic/test/test_support_ticket_0.png",
+   "scenario": "support_ticket",
+   "layout": "chat",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 352,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      249,
+      51,
+      110,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      932,
+      99,
+      223,
+      15
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      885,
+      195,
+      115,
+      12
+     ]
+    },
+    {
+     "category": "PROJECT_NAME",
+     "bounding_box": [
+      1083,
+      291,
+      72,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_support_ticket_1",
+   "file": "datasets/synthetic/test/test_support_ticket_1.png",
+   "scenario": "support_ticket",
+   "layout": "chat",
+   "difficulty": "tilted",
+   "width": 1220,
+   "height": 454,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      282,
+      98,
+      149,
+      26
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      873,
+      113,
+      283,
+      33
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      880,
+      229,
+      107,
+      19
+     ]
+    },
+    {
+     "category": "PROJECT_NAME",
+     "bounding_box": [
+      1090,
+      325,
+      78,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_support_ticket_2",
+   "file": "datasets/synthetic/test/test_support_ticket_2.png",
+   "scenario": "support_ticket",
+   "layout": "chat",
+   "difficulty": "cropped",
+   "width": 1108,
+   "height": 330,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      241,
+      48,
+      86,
+      11
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      959,
+      93,
+      149,
+      14
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      893,
+      183,
+      115,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_support_ticket_3",
+   "file": "datasets/synthetic/test/test_support_ticket_3.png",
+   "scenario": "support_ticket",
+   "layout": "chat",
+   "difficulty": "small",
+   "width": 900,
+   "height": 236,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      176,
+      35,
+      63,
+      9
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      728,
+      67,
+      141,
+      11
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      682,
+      132,
+      75,
+      8
+     ]
+    },
+    {
+     "category": "PROJECT_NAME",
+     "bounding_box": [
+      821,
+      195,
+      48,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_payment_page_0",
+   "file": "datasets/synthetic/test/test_payment_page_0.png",
+   "scenario": "payment_page",
+   "layout": "doc",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 554,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      163,
+      177,
+      143,
+      27
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      216,
+      237,
+      315,
+      20
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      313,
+      295,
+      504,
+      25
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      215,
+      472,
+      315,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_payment_page_1",
+   "file": "datasets/synthetic/test/test_payment_page_1.png",
+   "scenario": "payment_page",
+   "layout": "doc",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 319,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      92,
+      102,
+      105,
+      12
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      123,
+      136,
+      175,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      175,
+      170,
+      279,
+      14
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      122,
+      272,
+      150,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_payment_page_2",
+   "file": "datasets/synthetic/test/test_payment_page_2.png",
+   "scenario": "payment_page",
+   "layout": "doc",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      104,
+      114,
+      126,
+      14
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      137,
+      153,
+      194,
+      13
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      195,
+      190,
+      316,
+      16
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      136,
+      304,
+      198,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_payment_page_3",
+   "file": "datasets/synthetic/test/test_payment_page_3.jpg",
+   "scenario": "payment_page",
+   "layout": "doc",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 300,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      88,
+      96,
+      115,
+      11
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      115,
+      128,
+      175,
+      11
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      170,
+      160,
+      272,
+      13
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      116,
+      256,
+      169,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_conversation_0",
+   "file": "datasets/synthetic/test/test_conversation_0.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "small",
+   "width": 900,
+   "height": 204,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      797,
+      68,
+      72,
+      10
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      764,
+      132,
+      105,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_conversation_1",
+   "file": "datasets/synthetic/test/test_conversation_1.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 304,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      1043,
+      99,
+      112,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1032,
+      195,
+      123,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_conversation_2",
+   "file": "datasets/synthetic/test/test_conversation_2.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "tilted",
+   "width": 1210,
+   "height": 327,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      1068,
+      130,
+      96,
+      14
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1039,
+      219,
+      122,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_conversation_3",
+   "file": "datasets/synthetic/test/test_conversation_3.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "cropped",
+   "width": 1118,
+   "height": 304,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      1050,
+      99,
+      68,
+      12
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1007,
+      195,
+      111,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_admin_document_0",
+   "file": "datasets/synthetic/test/test_admin_document_0.jpg",
+   "scenario": "admin_document",
+   "layout": "form",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      93,
+      15
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      29,
+      184,
+      90,
+      13
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      244,
+      239,
+      15
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      29,
+      304,
+      91,
+      12
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      29,
+      364,
+      148,
+      12
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      29,
+      424,
+      91,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_admin_document_1",
+   "file": "datasets/synthetic/test/test_admin_document_1.png",
+   "scenario": "admin_document",
+   "layout": "form",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 818,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      50,
+      216,
+      164,
+      27
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      50,
+      320,
+      162,
+      23
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      50,
+      422,
+      429,
+      27
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      50,
+      526,
+      161,
+      20
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      50,
+      629,
+      266,
+      20
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      48,
+      732,
+      143,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_admin_document_2",
+   "file": "datasets/synthetic/test/test_admin_document_2.png",
+   "scenario": "admin_document",
+   "layout": "form",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      80,
+      15
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      29,
+      184,
+      90,
+      13
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      244,
+      227,
+      14
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      29,
+      304,
+      93,
+      12
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      29,
+      364,
+      123,
+      14
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      29,
+      424,
+      90,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_admin_document_3",
+   "file": "datasets/synthetic/test/test_admin_document_3.png",
+   "scenario": "admin_document",
+   "layout": "form",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 444,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      27,
+      117,
+      109,
+      14
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      27,
+      173,
+      90,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      27,
+      229,
+      223,
+      13
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      27,
+      285,
+      91,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      27,
+      341,
+      122,
+      13
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      27,
+      397,
+      83,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test_negative_recipe_0",
+   "file": "datasets/synthetic/test/test_negative_recipe_0.png",
+   "scenario": "negative_recipe",
+   "layout": "doc",
+   "difficulty": "cropped",
+   "width": 1200,
+   "height": 236,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_recipe_1",
+   "file": "datasets/synthetic/test/test_negative_recipe_1.png",
+   "scenario": "negative_recipe",
+   "layout": "doc",
+   "difficulty": "small",
+   "width": 900,
+   "height": 170,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_recipe_2",
+   "file": "datasets/synthetic/test/test_negative_recipe_2.png",
+   "scenario": "negative_recipe",
+   "layout": "doc",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_recipe_3",
+   "file": "datasets/synthetic/test/test_negative_recipe_3.png",
+   "scenario": "negative_recipe",
+   "layout": "doc",
+   "difficulty": "tilted",
+   "width": 1210,
+   "height": 323,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_logs_0",
+   "file": "datasets/synthetic/test/test_negative_logs_0.png",
+   "scenario": "negative_logs",
+   "layout": "mono",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 204,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_logs_1",
+   "file": "datasets/synthetic/test/test_negative_logs_1.jpg",
+   "scenario": "negative_logs",
+   "layout": "mono",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 232,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_logs_2",
+   "file": "datasets/synthetic/test/test_negative_logs_2.png",
+   "scenario": "negative_logs",
+   "layout": "mono",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 357,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_logs_3",
+   "file": "datasets/synthetic/test/test_negative_logs_3.png",
+   "scenario": "negative_logs",
+   "layout": "mono",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 232,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_schedule_0",
+   "file": "datasets/synthetic/test/test_negative_schedule_0.png",
+   "scenario": "negative_schedule",
+   "layout": "table",
+   "difficulty": "tilted",
+   "width": 1368,
+   "height": 299,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_schedule_1",
+   "file": "datasets/synthetic/test/test_negative_schedule_1.png",
+   "scenario": "negative_schedule",
+   "layout": "table",
+   "difficulty": "cropped",
+   "width": 1360,
+   "height": 281,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_schedule_2",
+   "file": "datasets/synthetic/test/test_negative_schedule_2.png",
+   "scenario": "negative_schedule",
+   "layout": "table",
+   "difficulty": "small",
+   "width": 900,
+   "height": 170,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_schedule_3",
+   "file": "datasets/synthetic/test/test_negative_schedule_3.png",
+   "scenario": "negative_schedule",
+   "layout": "table",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_news_0",
+   "file": "datasets/synthetic/test/test_negative_news_0.png",
+   "scenario": "negative_news",
+   "layout": "doc",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_news_1",
+   "file": "datasets/synthetic/test/test_negative_news_1.png",
+   "scenario": "negative_news",
+   "layout": "doc",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 281,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_news_2",
+   "file": "datasets/synthetic/test/test_negative_news_2.jpg",
+   "scenario": "negative_news",
+   "layout": "doc",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 281,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "test_negative_news_3",
+   "file": "datasets/synthetic/test/test_negative_news_3.png",
+   "scenario": "negative_news",
+   "layout": "doc",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 436,
+   "negative": true,
+   "entities": []
+  }
+ ]
+}

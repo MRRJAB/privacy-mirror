@@ -1,0 +1,806 @@
+{
+ "environment": {
+  "date": "2026-12-16",
+  "os": "Windows 11 (10.0.26300)",
+  "cpu": "Intel Core i7-13620H",
+  "logical_cores": 16,
+  "ram_gb": 32,
+  "gpu_used": false,
+  "python": "3.12.10",
+  "seed": 2026,
+  "split": "test",
+  "models": {
+   "ocr": "PP-OCRv6 small (rapidocr 3.10.1)",
+   "ner": "distilbert-base-multilingual-cased-ner-hrl, int8",
+   "faces": "YuNet 2023mar",
+   "codes": "zxing-cpp 3.2.2",
+   "llm": "qwen2.5:7b"
+  },
+  "onnxruntime": "1.32.0",
+  "opencv": "5.1.0.95"
+ },
+ "model_loading_ms": 1112,
+ "modes": {
+  "A": {
+   "label": "OCR + rules",
+   "images": 68,
+   "entities": 261,
+   "detected": 126,
+   "missed": 135,
+   "false_positives": 0,
+   "precision": 1.0,
+   "recall": 0.4828,
+   "f1": 0.6512,
+   "miss_rate": 0.5172,
+   "critical_entities": 44,
+   "critical_recall": 1.0,
+   "critical_fully_hidden": 1.0,
+   "mean_iou": 0.5936,
+   "effective_coverage": 0.4856,
+   "fully_hidden": 0.4828,
+   "negative_images": 16,
+   "negative_images_with_alert": 0,
+   "false_positive_rate": 0.0,
+   "recall_by_category": {
+    "ACCESS_TOKEN": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "ADDRESS": {
+     "n": 12,
+     "recall": 0.9167
+    },
+    "API_KEY": {
+     "n": 24,
+     "recall": 1.0
+    },
+    "BIC": {
+     "n": 4,
+     "recall": 0.0
+    },
+    "CLIENT_NAME": {
+     "n": 24,
+     "recall": 0.0
+    },
+    "CONNECTION_STRING": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "CREDIT_CARD": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "DATE_OF_BIRTH": {
+     "n": 8,
+     "recall": 0.5
+    },
+    "EMAIL": {
+     "n": 27,
+     "recall": 1.0
+    },
+    "FACE": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "FINANCIAL_AMOUNT": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "IBAN": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "ID_NUMBER": {
+     "n": 8,
+     "recall": 0.5
+    },
+    "INTERNAL_HOST": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "LICENSE_PLATE": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "MEDICAL": {
+     "n": 8,
+     "recall": 0.0
+    },
+    "PASSWORD": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "PERSON_NAME": {
+     "n": 59,
+     "recall": 0.0
+    },
+    "PHONE": {
+     "n": 21,
+     "recall": 0.9524
+    },
+    "PROJECT_NAME": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "SALARY": {
+     "n": 8,
+     "recall": 0.0
+    }
+   },
+   "recall_by_difficulty": {
+    "cropped": {
+     "n": 26,
+     "recall": 0.5
+    },
+    "dark": {
+     "n": 34,
+     "recall": 0.4118
+    },
+    "hidpi": {
+     "n": 34,
+     "recall": 0.4118
+    },
+    "jpeg": {
+     "n": 34,
+     "recall": 0.4118
+    },
+    "low_contrast": {
+     "n": 33,
+     "recall": 0.5758
+    },
+    "normal": {
+     "n": 34,
+     "recall": 0.4118
+    },
+    "small": {
+     "n": 33,
+     "recall": 0.5758
+    },
+    "tilted": {
+     "n": 33,
+     "recall": 0.5758
+    }
+   },
+   "false_positives_by_category": {},
+   "engine_failures": [],
+   "latency_ms": {
+    "mean": 1644,
+    "median": 1530,
+    "p95": 2988
+   },
+   "peak_rss_mb": 906
+  },
+  "B": {
+   "label": "OCR + rules + NER",
+   "images": 68,
+   "entities": 261,
+   "detected": 161,
+   "missed": 100,
+   "false_positives": 0,
+   "precision": 1.0,
+   "recall": 0.6169,
+   "f1": 0.7631,
+   "miss_rate": 0.3831,
+   "critical_entities": 44,
+   "critical_recall": 1.0,
+   "critical_fully_hidden": 1.0,
+   "mean_iou": 0.583,
+   "effective_coverage": 0.6223,
+   "fully_hidden": 0.6169,
+   "negative_images": 16,
+   "negative_images_with_alert": 0,
+   "false_positive_rate": 0.0,
+   "recall_by_category": {
+    "ACCESS_TOKEN": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "ADDRESS": {
+     "n": 12,
+     "recall": 0.9167
+    },
+    "API_KEY": {
+     "n": 24,
+     "recall": 1.0
+    },
+    "BIC": {
+     "n": 4,
+     "recall": 0.0
+    },
+    "CLIENT_NAME": {
+     "n": 24,
+     "recall": 0.0
+    },
+    "CONNECTION_STRING": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "CREDIT_CARD": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "DATE_OF_BIRTH": {
+     "n": 8,
+     "recall": 0.5
+    },
+    "EMAIL": {
+     "n": 27,
+     "recall": 1.0
+    },
+    "FACE": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "FINANCIAL_AMOUNT": {
+     "n": 16,
+     "recall": 0.0
+    },
+    "IBAN": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "ID_NUMBER": {
+     "n": 8,
+     "recall": 0.5
+    },
+    "INTERNAL_HOST": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "LICENSE_PLATE": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "MEDICAL": {
+     "n": 8,
+     "recall": 0.0
+    },
+    "PASSWORD": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "PERSON_NAME": {
+     "n": 59,
+     "recall": 0.5932
+    },
+    "PHONE": {
+     "n": 21,
+     "recall": 0.9524
+    },
+    "PROJECT_NAME": {
+     "n": 3,
+     "recall": 0.0
+    },
+    "SALARY": {
+     "n": 8,
+     "recall": 0.0
+    }
+   },
+   "recall_by_difficulty": {
+    "cropped": {
+     "n": 26,
+     "recall": 0.6538
+    },
+    "dark": {
+     "n": 34,
+     "recall": 0.5588
+    },
+    "hidpi": {
+     "n": 34,
+     "recall": 0.5294
+    },
+    "jpeg": {
+     "n": 34,
+     "recall": 0.5882
+    },
+    "low_contrast": {
+     "n": 33,
+     "recall": 0.7576
+    },
+    "normal": {
+     "n": 34,
+     "recall": 0.4706
+    },
+    "small": {
+     "n": 33,
+     "recall": 0.697
+    },
+    "tilted": {
+     "n": 33,
+     "recall": 0.697
+    }
+   },
+   "false_positives_by_category": {},
+   "engine_failures": [],
+   "latency_ms": {
+    "mean": 1572,
+    "median": 1472,
+    "p95": 2978
+   },
+   "peak_rss_mb": 995
+  },
+  "C": {
+   "label": "OCR + rules + NER + vision + context",
+   "images": 68,
+   "entities": 261,
+   "detected": 242,
+   "missed": 19,
+   "false_positives": 4,
+   "precision": 0.9837,
+   "recall": 0.9272,
+   "f1": 0.9546,
+   "miss_rate": 0.0728,
+   "critical_entities": 44,
+   "critical_recall": 1.0,
+   "critical_fully_hidden": 1.0,
+   "mean_iou": 0.5781,
+   "effective_coverage": 0.9298,
+   "fully_hidden": 0.9272,
+   "negative_images": 16,
+   "negative_images_with_alert": 0,
+   "false_positive_rate": 0.0,
+   "recall_by_category": {
+    "ACCESS_TOKEN": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "ADDRESS": {
+     "n": 12,
+     "recall": 1.0
+    },
+    "API_KEY": {
+     "n": 24,
+     "recall": 1.0
+    },
+    "BIC": {
+     "n": 4,
+     "recall": 0.0
+    },
+    "CLIENT_NAME": {
+     "n": 24,
+     "recall": 1.0
+    },
+    "CONNECTION_STRING": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "CREDIT_CARD": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "DATE_OF_BIRTH": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "EMAIL": {
+     "n": 27,
+     "recall": 1.0
+    },
+    "FACE": {
+     "n": 3,
+     "recall": 1.0
+    },
+    "FINANCIAL_AMOUNT": {
+     "n": 16,
+     "recall": 1.0
+    },
+    "IBAN": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "ID_NUMBER": {
+     "n": 8,
+     "recall": 0.5
+    },
+    "INTERNAL_HOST": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "LICENSE_PLATE": {
+     "n": 4,
+     "recall": 1.0
+    },
+    "MEDICAL": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "PASSWORD": {
+     "n": 8,
+     "recall": 1.0
+    },
+    "PERSON_NAME": {
+     "n": 59,
+     "recall": 0.8305
+    },
+    "PHONE": {
+     "n": 21,
+     "recall": 0.9524
+    },
+    "PROJECT_NAME": {
+     "n": 3,
+     "recall": 1.0
+    },
+    "SALARY": {
+     "n": 8,
+     "recall": 1.0
+    }
+   },
+   "recall_by_difficulty": {
+    "cropped": {
+     "n": 26,
+     "recall": 0.9231
+    },
+    "dark": {
+     "n": 34,
+     "recall": 0.9118
+    },
+    "hidpi": {
+     "n": 34,
+     "recall": 0.8824
+    },
+    "jpeg": {
+     "n": 34,
+     "recall": 0.9118
+    },
+    "low_contrast": {
+     "n": 33,
+     "recall": 1.0
+    },
+    "normal": {
+     "n": 34,
+     "recall": 0.8529
+    },
+    "small": {
+     "n": 33,
+     "recall": 0.9697
+    },
+    "tilted": {
+     "n": 33,
+     "recall": 0.9697
+    }
+   },
+   "false_positives_by_category": {
+    "CONFIDENTIAL_MARKING": 3,
+    "PROJECT_NAME": 1
+   },
+   "engine_failures": [],
+   "latency_ms": {
+    "mean": 1626,
+    "median": 1510,
+    "p95": 2967
+   },
+   "peak_rss_mb": 957
+  }
+ },
+ "llm_subset": {
+  "images": 17,
+  "note": "Modes C and D measured on the same subset, because mode D is slow.",
+  "modes": {
+   "C": {
+    "label": "OCR + rules + NER + vision + context",
+    "images": 17,
+    "entities": 64,
+    "detected": 58,
+    "missed": 6,
+    "false_positives": 1,
+    "precision": 0.9831,
+    "recall": 0.9062,
+    "f1": 0.9431,
+    "miss_rate": 0.0938,
+    "critical_entities": 11,
+    "critical_recall": 1.0,
+    "critical_fully_hidden": 1.0,
+    "mean_iou": 0.5788,
+    "effective_coverage": 0.9168,
+    "fully_hidden": 0.9062,
+    "negative_images": 4,
+    "negative_images_with_alert": 0,
+    "false_positive_rate": 0.0,
+    "recall_by_category": {
+     "ACCESS_TOKEN": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "ADDRESS": {
+      "n": 3,
+      "recall": 1.0
+     },
+     "API_KEY": {
+      "n": 6,
+      "recall": 1.0
+     },
+     "BIC": {
+      "n": 1,
+      "recall": 0.0
+     },
+     "CLIENT_NAME": {
+      "n": 6,
+      "recall": 1.0
+     },
+     "CONNECTION_STRING": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "CREDIT_CARD": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "DATE_OF_BIRTH": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "EMAIL": {
+      "n": 7,
+      "recall": 1.0
+     },
+     "FACE": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "FINANCIAL_AMOUNT": {
+      "n": 4,
+      "recall": 1.0
+     },
+     "IBAN": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "ID_NUMBER": {
+      "n": 2,
+      "recall": 0.5
+     },
+     "INTERNAL_HOST": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "LICENSE_PLATE": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "MEDICAL": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "PASSWORD": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "PERSON_NAME": {
+      "n": 15,
+      "recall": 0.7333
+     },
+     "PHONE": {
+      "n": 3,
+      "recall": 1.0
+     },
+     "PROJECT_NAME": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "SALARY": {
+      "n": 2,
+      "recall": 1.0
+     }
+    },
+    "recall_by_difficulty": {
+     "cropped": {
+      "n": 9,
+      "recall": 1.0
+     },
+     "dark": {
+      "n": 5,
+      "recall": 0.8
+     },
+     "hidpi": {
+      "n": 7,
+      "recall": 0.8571
+     },
+     "jpeg": {
+      "n": 9,
+      "recall": 0.8889
+     },
+     "low_contrast": {
+      "n": 9,
+      "recall": 1.0
+     },
+     "normal": {
+      "n": 13,
+      "recall": 0.8462
+     },
+     "small": {
+      "n": 6,
+      "recall": 1.0
+     },
+     "tilted": {
+      "n": 6,
+      "recall": 0.8333
+     }
+    },
+    "false_positives_by_category": {
+     "CONFIDENTIAL_MARKING": 1
+    },
+    "engine_failures": [],
+    "latency_ms": {
+     "mean": 1510,
+     "median": 1484,
+     "p95": 2714
+    },
+    "peak_rss_mb": 937
+   },
+   "D": {
+    "label": "Mode C + local LLM",
+    "images": 17,
+    "entities": 64,
+    "detected": 57,
+    "missed": 7,
+    "false_positives": 3,
+    "precision": 0.95,
+    "recall": 0.8906,
+    "f1": 0.9193,
+    "miss_rate": 0.1094,
+    "critical_entities": 11,
+    "critical_recall": 0.9091,
+    "critical_fully_hidden": 1.0,
+    "mean_iou": 0.5795,
+    "effective_coverage": 0.948,
+    "fully_hidden": 0.9375,
+    "negative_images": 4,
+    "negative_images_with_alert": 0,
+    "false_positive_rate": 0.0,
+    "recall_by_category": {
+     "ACCESS_TOKEN": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "ADDRESS": {
+      "n": 3,
+      "recall": 1.0
+     },
+     "API_KEY": {
+      "n": 6,
+      "recall": 1.0
+     },
+     "BIC": {
+      "n": 1,
+      "recall": 0.0
+     },
+     "CLIENT_NAME": {
+      "n": 6,
+      "recall": 1.0
+     },
+     "CONNECTION_STRING": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "CREDIT_CARD": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "DATE_OF_BIRTH": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "EMAIL": {
+      "n": 7,
+      "recall": 1.0
+     },
+     "FACE": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "FINANCIAL_AMOUNT": {
+      "n": 4,
+      "recall": 1.0
+     },
+     "IBAN": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "ID_NUMBER": {
+      "n": 2,
+      "recall": 0.5
+     },
+     "INTERNAL_HOST": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "LICENSE_PLATE": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "MEDICAL": {
+      "n": 2,
+      "recall": 1.0
+     },
+     "PASSWORD": {
+      "n": 2,
+      "recall": 0.5
+     },
+     "PERSON_NAME": {
+      "n": 15,
+      "recall": 0.7333
+     },
+     "PHONE": {
+      "n": 3,
+      "recall": 1.0
+     },
+     "PROJECT_NAME": {
+      "n": 1,
+      "recall": 1.0
+     },
+     "SALARY": {
+      "n": 2,
+      "recall": 1.0
+     }
+    },
+    "recall_by_difficulty": {
+     "cropped": {
+      "n": 9,
+      "recall": 1.0
+     },
+     "dark": {
+      "n": 5,
+      "recall": 0.8
+     },
+     "hidpi": {
+      "n": 7,
+      "recall": 0.8571
+     },
+     "jpeg": {
+      "n": 9,
+      "recall": 0.8889
+     },
+     "low_contrast": {
+      "n": 9,
+      "recall": 1.0
+     },
+     "normal": {
+      "n": 13,
+      "recall": 0.8462
+     },
+     "small": {
+      "n": 6,
+      "recall": 0.8333
+     },
+     "tilted": {
+      "n": 6,
+      "recall": 0.8333
+     }
+    },
+    "false_positives_by_category": {
+     "CLIENT_NAME": 1,
+     "CONFIDENTIAL_MARKING": 1,
+     "PASSWORD": 1
+    },
+    "engine_failures": [],
+    "latency_ms": {
+     "mean": 3585,
+     "median": 2765,
+     "p95": 6279
+    },
+    "peak_rss_mb": 940
+   }
+  }
+ },
+ "video": {
+  "resolution": "1280x720",
+  "frames": 90,
+  "frames_read_again": 61,
+  "frames_identical": 29,
+  "frames_with_secret": 60,
+  "frames_with_secret_not_tracked": 0,
+  "exported_frames_with_readable_secret": 0,
+  "masked_area_failures": 0,
+  "analysis_fps": 3.62,
+  "export_fps": 112.23
+ },
+ "live": {
+  "frames": 51,
+  "blocked": 0,
+  "new_scene_ms_median": 1317,
+  "new_scene_ms_max": 2502,
+  "still_frame_ms_median": 12.5,
+  "fps_mixed": 2.08,
+  "fps_worst_case": 0.76
+ }
+}

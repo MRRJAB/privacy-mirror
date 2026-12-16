@@ -1,0 +1,50 @@
+[project]
+name = "privacy-mirror"
+version = "0.1.0"
+description = "Local-first privacy firewall for screenshots, videos and AI prompts"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.34",
+  "websockets>=14",
+  "pydantic>=2.10",
+  "python-multipart>=0.0.20",
+  "pillow>=11",
+  "numpy>=2.0",
+  "opencv-python-headless>=4.10",
+  "onnxruntime>=1.20",
+  "rapidocr>=3.4",
+  "zxing-cpp>=2.2",
+  "httpx>=0.28",
+  "psutil>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.9", "matplotlib>=3.9", "pip-audit>=2.7"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+  "models: needs the real OCR / NER / face models",
+  "video: needs ffmpeg and real OCR (slow)",
+  "llm: needs a local Ollama model",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003", "E501"]
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests", "datasets", "benchmarks"]
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S108", "S310", "S603", "S607"]
+
+[tool.coverage.run]
+source = ["app"]

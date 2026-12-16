@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Privacy Mirror: hide secrets in a screenshot before you share it</title>
+    <meta name="description" content="Find and mask API keys, e-mails, phone numbers, IBANs and card numbers in a screenshot. Free, open source, and processed on your own device: in the browser, or with the Windows application." />
+    <link rel="canonical" href="%SITE%" />
+    <meta name="theme-color" content="#0b0e13" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Privacy Mirror" />
+    <meta property="og:title" content="Privacy Mirror: think before you share" />
+    <meta property="og:description" content="Find and mask keys, accounts and personal data in a screenshot. Free, open source, processed on your own device." />
+    <meta property="og:url" content="%SITE%" />
+    <meta property="og:image" content="%SITE%social.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1254" />
+    <meta property="og:image:alt" content="Privacy Mirror: think before you share" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Privacy Mirror", "applicationCategory": "SecurityApplication",
+       "operatingSystem": "Web, Windows 11", "softwareVersion": "%VERSION%", "url": "%SITE%", "license": "https://www.apache.org/licenses/LICENSE-2.0",
+       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    </script>
+    <link rel="stylesheet" href="../src/web/index.css" />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Skip to the content</a>
+    <header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
+        <a href="./" class="flex items-center gap-2.5 font-semibold tracking-tight"><img src="./favicon.svg" alt="" class="size-7" />Privacy Mirror</a>
+        <nav aria-label="Sections" class="ms-auto hidden items-center gap-6 text-sm text-muted md:flex">
+          <a class="hover:text-ink" href="#editions">Web or desktop</a>
+          <a class="hover:text-ink" href="#results">Results</a>
+          <a class="hover:text-ink" href="#privacy">Privacy and limits</a>
+          <a class="hover:text-ink" href="#install">Install</a>
+          <a class="hover:text-ink" href="%REPO%">GitHub</a>
+        </nav>
+        <a href="./app/" class="ms-auto inline-flex min-h-9 items-center rounded-lg bg-accent px-4 text-sm font-medium text-on-accent hover:brightness-110 md:ms-0">Try online</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="outline-none">
+      <section class="mx-auto grid max-w-6xl items-center gap-x-14 gap-y-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pt-20">
+        <div>
+          <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Think before you share.</h1>
+          <p class="mt-5 max-w-xl text-lg text-muted">A screenshot often shows more than you meant: an API key, a client's phone number, an IBAN. Privacy Mirror finds them, covers them for good, and gives you a clean copy.</p>
+          <p class="mt-3 max-w-xl text-lg text-muted">Your picture never leaves your device.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="./app/" class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-medium text-on-accent hover:brightness-110">Try it in your browser</a>
+            <a href="#install" class="inline-flex min-h-11 items-center rounded-lg border border-line bg-raised px-5 font-medium hover:border-muted">Download for Windows</a>
+          </div>
+          <p class="mt-4 text-sm text-muted">Public Beta %VERSION%. Free, open source, no account.</p>
+        </div>
+        <figure>
+          <div id="compare" class="relative overflow-hidden rounded-xl border border-line bg-surface" style="--at: 42%">
+            <img src="./demo/media/developer-after.png" alt="The same screen with the keys, the connection string and the private data covered by opaque masks" class="block w-full select-none" draggable="false" />
+            <img src="./demo/media/developer-before.png" alt="An invented developer screen that shows keys and a connection string" class="absolute inset-0 size-full select-none" style="clip-path: inset(0 calc(100% - var(--at)) 0 0)" draggable="false" />
+            <span class="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-accent" style="left: var(--at)">
+              <svg viewBox="0 0 36 36" class="absolute top-1/2 left-1/2 size-9 -translate-1/2" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--accent)" /><path d="m14 12-6 6 6 6m8-12 6 6-6 6" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <span class="pointer-events-none absolute bottom-2 left-2 rounded-md bg-surface/90 px-2 py-0.5 text-xs">Before</span>
+            <span class="pointer-events-none absolute right-2 bottom-2 rounded-md bg-surface/90 px-2 py-0.5 text-xs">After</span>
+            <input id="compare-at" type="range" min="0" max="100" value="42" aria-label="Compare the screen before and after protection" class="absolute inset-0 size-full cursor-ew-resize opacity-0" />
+          </div>
+          <figcaption class="mt-3 text-sm text-muted">Drag to compare. A real result of the desktop application on an invented screen: none of these values exists.</figcaption>
+        </figure>
+      </section>
+
+      <section class="border-y border-line bg-surface">
+        <ol class="mx-auto grid max-w-6xl gap-x-12 gap-y-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+          <li><h2 class="font-semibold">1. Drop a picture</h2><p class="mt-1.5 text-muted">Or paste it. The text is read on your device, and each finding says why it was flagged.</p></li>
+          <li><h2 class="font-semibold">2. Check the masks</h2><p class="mt-1.5 text-muted">Move them, remove them, draw your own. You decide what stays visible.</p></li>
+          <li><h2 class="font-semibold">3. Export a clean copy</h2><p class="mt-1.5 text-muted">The pixels are replaced, not covered by a layer. The new file has no metadata, and you can have it checked again.</p></li>
+        </ol>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <h2 class="text-3xl font-semibold tracking-tight">What it looks for</h2>
+        <dl class="mt-8 grid gap-x-14 gap-y-6 md:grid-cols-2">
+          <div class="border-t border-line pt-4"><dt class="font-medium">Credentials</dt><dd class="mt-1 text-muted">API keys and tokens of common services, JSON Web Tokens, private keys, connection strings, passwords next to a label or in a command.</dd></div>
+          <div class="border-t border-line pt-4"><dt class="font-medium">Money</dt><dd class="mt-1 text-muted">IBANs and payment cards, verified with their checksum. Balances and salaries when a label or a column says so.</dd></div>
+          <div class="border-t border-line pt-4"><dt class="font-medium">People</dt><dd class="mt-1 text-muted">E-mail addresses, phone numbers, postal addresses, birth dates, identity numbers, and names when something around them helps.</dd></div>
+          <div class="border-t border-line pt-4"><dt class="font-medium">Work</dt><dd class="mt-1 text-muted">Internal host names, private IP addresses, confidentiality markings, client and project names next to their label.</dd></div>
+        </dl>
+      </section>
+
+      <section id="editions" class="scroll-mt-16 border-t border-line bg-surface">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 class="text-3xl font-semibold tracking-tight">Two editions</h2>
+          <p class="mt-3 max-w-2xl text-muted">Privacy Mirror Web opens at once and needs nothing. Privacy Mirror Desktop is the complete application: better text recognition, more detectors, and videos.</p>
+          <div class="mt-8 overflow-x-auto" tabindex="0" role="region" aria-label="Comparison of the two editions">
+            <table class="w-full min-w-[620px] border-collapse text-left text-[15px] [&_td]:border-t [&_td]:border-line [&_td]:py-3 [&_td]:pe-6 [&_td]:align-top [&_tbody_th]:border-t [&_tbody_th]:border-line [&_tbody_th]:py-3 [&_tbody_th]:pe-6 [&_tbody_th]:align-top [&_tbody_th]:font-normal [&_tbody_th]:text-muted">
+              <thead><tr><th scope="col"><span class="sr-only">Function</span></th><th scope="col" class="pb-3 font-semibold">Web</th><th scope="col" class="pb-3 font-semibold">Desktop</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Runs on</th><td>A recent browser. Tested with Edge and Chrome on Windows 11</td><td>Windows 11, 64 bits</td></tr>
+                <tr><th scope="row">To start</th><td>7 MB loaded by the page</td><td>128 MB ZIP file, no installation</td></tr>
+                <tr><th scope="row">Screenshots: detect, edit, mask, compare, verify</th><td>Yes</td><td>Yes</td></tr>
+                <tr><th scope="row">Text recognition</th><td>Tesseract, English model</td><td>PP-OCRv6, better on small and accented text</td></tr>
+                <tr><th scope="row">Names of people</th><td>Common first names, titles and labels</td><td>Also a multilingual language model (optional download)</td></tr>
+                <tr><th scope="row">Faces, QR codes and barcodes</th><td>No. Draw a mask</td><td>Yes</td></tr>
+                <tr><th scope="row">Screen recordings</th><td>No</td><td>Yes, slowly (FFmpeg, optional download)</td></tr>
+                <tr><th scope="row">AI prompts: replace values by placeholders</th><td>No</td><td>Yes</td></tr>
+                <tr><th scope="row">Protected copy of a live window</th><td>No</td><td>Experimental</td></tr>
+                <tr><th scope="row">Your own words and priorities</th><td>Six built-in policies</td><td>Six built-in policies and your own</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-16 sm:px-6">
+        <h2 class="text-3xl font-semibold tracking-tight">Measured, with its limits</h2>
+        <p class="mt-3 max-w-2xl text-muted">Both editions were measured on the same invented pictures, which were never used to adjust them. <strong class="font-medium text-ink">Precision</strong> is the share of alerts that were right. <strong class="font-medium text-ink">Recall</strong> is the share of sensitive values that were found.</p>
+        <div class="mt-8 overflow-x-auto" tabindex="0" role="region" aria-label="Measured results">
+          <table class="w-full min-w-[640px] border-collapse text-left text-[15px] tabular-nums [&_td]:border-t [&_td]:border-line [&_td]:py-3 [&_td]:pe-6 [&_tbody_th]:border-t [&_tbody_th]:border-line [&_tbody_th]:py-3 [&_tbody_th]:pe-6 [&_tbody_th]:font-normal">
+            <thead class="text-sm text-muted"><tr><th scope="col" class="pb-3 font-medium">Pictures</th><th scope="col" class="pb-3 font-medium">Edition</th><th scope="col" class="pb-3 font-medium">Precision</th><th scope="col" class="pb-3 font-medium">Recall</th><th scope="col" class="pb-3 font-medium">Credentials fully hidden</th><th scope="col" class="pb-3 font-medium">Median time</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" rowspan="2" class="align-top">%T_PICTURES% generated pictures,<br />%T_VALUES% values</th><td>Desktop</td><td>%TD_PRECISION%</td><td>%TD_RECALL%</td><td>%TD_CREDENTIALS%</td><td>%TD_TIME%</td></tr>
+              <tr><td>Web</td><td>%TW_PRECISION%</td><td>%TW_RECALL%</td><td>%TW_CREDENTIALS%</td><td>%TW_TIME%</td></tr>
+              <tr><th scope="row" rowspan="2" class="align-top">%D_PICTURES% web pages,<br />%D_VALUES% values</th><td>Desktop</td><td>%DD_PRECISION%</td><td>%DD_RECALL%</td><td>%DD_CREDENTIALS%</td><td>not measured</td></tr>
+              <tr><td>Web</td><td>%DW_PRECISION%</td><td>%DW_RECALL%</td><td>%DW_CREDENTIALS%</td><td>%DW_TIME%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 max-w-2xl text-sm text-muted">One laptop, Intel Core i7-13620H, no graphics card, Edge for the web edition, 16 December 2026. The pictures are clean, few, and drawn by the author of the detectors. Real screenshots are more varied: expect lower results. <a class="text-accent underline underline-offset-2" href="%REPO%/blob/main/benchmarks/BENCHMARK_REPORT.md">Method and details</a></p>
+      </section>
+
+      <section id="privacy" class="scroll-mt-16 border-y border-line bg-surface">
+        <div class="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">What happens to your data</h2>
+            <ul class="mt-6 space-y-4 text-muted">
+              <li><strong class="font-medium text-ink">Nothing is uploaded.</strong> The page has no server to send a picture to, and its security policy refuses connections to any other site. After a first analysis you can go offline: it still works.</li>
+              <li><strong class="font-medium text-ink">Nothing is stored.</strong> Closing the tab forgets the picture, the text and the findings. Only your display settings are remembered.</li>
+              <li><strong class="font-medium text-ink">No tracking.</strong> No cookie, no analytics, no advertising, no font or script from another site. GitHub hosts these pages and sees ordinary visits, like any web host.</li>
+              <li><strong class="font-medium text-ink">Desktop stays on your computer.</strong> Its engine listens on 127.0.0.1 only. It goes online when you press a download button in its settings, and at no other time.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">What it cannot do</h2>
+            <ul class="mt-6 space-y-4 text-muted">
+              <li><strong class="font-medium text-ink">It does not find everything.</strong> Look at the result before you share it. A score of 0 means that the checks found nothing, not that the file is safe.</li>
+              <li><strong class="font-medium text-ink">It needs context.</strong> A name or a code word alone, without any label, is easily missed.</li>
+              <li><strong class="font-medium text-ink">It depends on reading.</strong> Tiny, blurred, handwritten or tilted text can be missed. The web edition reads Latin letters only.</li>
+              <li><strong class="font-medium text-ink">It is not a certificate.</strong> It does not make a document compliant with the GDPR or any other rule.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-16 sm:px-6">
+        <div class="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div>
+            <h2 class="text-3xl font-semibold tracking-tight">Install on Windows 11</h2>
+            <ol class="mt-6 list-decimal space-y-3 ps-5 text-muted marker:text-ink">
+              <li>Download the ZIP file and extract it into a folder of your choice.</li>
+              <li>Double-click <span class="font-mono text-[13px] text-ink">Start Privacy Mirror.cmd</span>. Your browser opens the application.</li>
+              <li>In Settings, add name recognition (136 MB) and video tools (119 MB) if you need them.</li>
+              <li>To stop it, press Quit in Settings. To remove it, delete the folder.</li>
+            </ol>
+            <p class="mt-5 text-muted">No administrator right, and no Python or Node.js to install.</p>
+            <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href="%DOWNLOAD%" class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-medium text-on-accent hover:brightness-110">Download for Windows, 128 MB</a>
+              <a class="text-sm text-accent underline underline-offset-2" href="%CHECKSUMS%">SHA-256</a>
+              <a class="text-sm text-accent underline underline-offset-2" href="%REPO%/releases">All versions</a>
+            </div>
+          </div>
+          <div class="rounded-xl border border-medium/50 p-5 text-[15px]">
+            <h3 class="font-semibold">Windows may show a warning</h3>
+            <p class="mt-2 text-muted">A publisher signature costs money every year, and this project has none. Windows can warn you about the start file. Compare the SHA-256 of your download before you decide.</p>
+            <p class="mt-3 text-muted">When Smart App Control is on, Windows 11 refuses the start file. Do not turn this protection off for Privacy Mirror: use the web edition.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-line">
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 class="text-2xl font-semibold tracking-tight">Documentation</h2>
+          <ul class="mt-6 grid gap-x-12 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 [&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_span]:block [&_span]:text-sm [&_span]:text-muted">
+            <li><a href="%REPO%#readme">User guide</a><span>Functions, installation, limits</span></li>
+            <li><a href="%REPO%/blob/main/docs/ARCHITECTURE.md">Architecture</a><span>How both editions are built</span></li>
+            <li><a href="%REPO%/blob/main/docs/THREAT_MODEL.md">Threat model</a><span>What is protected, and what is not</span></li>
+            <li><a href="./demo/">Recorded examples</a><span>Five invented scenes, video and AI prompt included</span></li>
+            <li><a href="%REPO%/blob/main/SECURITY.md">Report a vulnerability</a><span>Privately, on GitHub</span></li>
+            <li><a href="%REPO%/issues">Report a problem</a><span>Never attach a real screenshot</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-8 text-sm text-muted sm:px-6">
+        <span>Privacy Mirror %VERSION%, Apache-2.0</span>
+        <a class="hover:text-ink" href="%REPO%">Source code</a>
+        <a class="hover:text-ink" href="%REPO%/blob/main/THIRD_PARTY_NOTICES.md">Third-party components</a>
+      </div>
+    </footer>
+    <script type="module" src="./landing.ts"></script>
+  </body>
+</html>

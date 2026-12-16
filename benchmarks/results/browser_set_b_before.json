@@ -1,0 +1,101 @@
+{
+ "entities": 44,
+ "detected": 37,
+ "missed": 7,
+ "false_positives": 3,
+ "precision": 0.925,
+ "recall": 0.8409,
+ "f1": 0.8809,
+ "miss_rate": 0.1591,
+ "critical_entities": 11,
+ "critical_recall": 0.5455,
+ "critical_fully_hidden": 0.9091,
+ "mean_iou": 0.8245,
+ "effective_coverage": 0.9318,
+ "fully_hidden": 0.9318,
+ "negative_images": 3,
+ "negative_images_with_alert": 1,
+ "false_positive_rate": 0.3333,
+ "recall_by_category": {
+  "ACCESS_TOKEN": {
+   "n": 2,
+   "recall": 1.0
+  },
+  "ADDRESS": {
+   "n": 3,
+   "recall": 1.0
+  },
+  "API_KEY": {
+   "n": 5,
+   "recall": 0.2
+  },
+  "BIC": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "CONNECTION_STRING": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "CREDIT_CARD": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "DATE_OF_BIRTH": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "EMAIL": {
+   "n": 3,
+   "recall": 1.0
+  },
+  "IBAN": {
+   "n": 1,
+   "recall": 1.0
+  },
+  "ID_NUMBER": {
+   "n": 2,
+   "recall": 0.5
+  },
+  "INTERNAL_HOST": {
+   "n": 2,
+   "recall": 1.0
+  },
+  "MEDICAL": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "PASSWORD": {
+   "n": 2,
+   "recall": 0.5
+  },
+  "PERSON_NAME": {
+   "n": 8,
+   "recall": 0.875
+  },
+  "PHONE": {
+   "n": 3,
+   "recall": 1.0
+  },
+  "SALARY": {
+   "n": 2,
+   "recall": 1.0
+  }
+ },
+ "recall_by_difficulty": {
+  "browser": {
+   "n": 44,
+   "recall": 0.8409
+  }
+ },
+ "false_positives_by_category": {
+  "API_KEY": 1,
+  "PASSWORD": 1,
+  "PERSON_NAME": 1
+ },
+ "set": "b",
+ "seed": 7,
+ "pictures": 12,
+ "values": 44,
+ "values_visible_after_export": 3
+}

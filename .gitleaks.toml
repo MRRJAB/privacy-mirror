@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Package integrity hashes and synthetic data"
+paths = ['''frontend/package-lock\.json''', '''backend/requirements\.lock''', '''demo/demo\.json''', '''datasets/annotations/.*\.json''']

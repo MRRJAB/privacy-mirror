@@ -1,0 +1,18 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never attach a real screenshot, video or text that contains private data.** Reproduce the problem with invented values."
+  - { type: textarea, id: what, attributes: { label: What happened, description: What you did and what you expected }, validations: { required: true } }
+  - { type: textarea, id: steps, attributes: { label: Steps to reproduce, description: With invented values only }, validations: { required: true } }
+  - { type: input, id: system, attributes: { label: System, placeholder: "Windows 11, Python 3.12, Edge" }, validations: { required: true } }
+  - type: textarea
+    id: status
+    attributes: { label: Detectors, description: The list shown in About and status }
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options: [{ label: This report contains no real personal data or credential, required: true }]

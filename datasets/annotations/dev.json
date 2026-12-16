@@ -1,0 +1,3050 @@
+{
+ "version": 1,
+ "seed": 2026,
+ "split": "dev",
+ "variants": 4,
+ "note": "Synthetic data. Boxes are [x, y, width, height]. Values are deliberately not stored.",
+ "examples": [
+  {
+   "id": "dev_banking_dashboard_0",
+   "file": "datasets/synthetic/dev/dev_banking_dashboard_0.png",
+   "scenario": "banking_dashboard",
+   "layout": "table",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 300,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      201,
+      49,
+      160,
+      19
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      143,
+      96,
+      299,
+      11
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      169,
+      128,
+      125,
+      13
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      352,
+      192,
+      100,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1006,
+      192,
+      125,
+      13
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      354,
+      224,
+      91,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1006,
+      224,
+      115,
+      13
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1006,
+      256,
+      125,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_banking_dashboard_1",
+   "file": "datasets/synthetic/dev/dev_banking_dashboard_1.png",
+   "scenario": "banking_dashboard",
+   "layout": "table",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      238,
+      59,
+      209,
+      23
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      170,
+      115,
+      275,
+      13
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      202,
+      153,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      228,
+      125,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1004,
+      229,
+      132,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      266,
+      108,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1004,
+      267,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1004,
+      305,
+      143,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_banking_dashboard_2",
+   "file": "datasets/synthetic/dev/dev_banking_dashboard_2.jpg",
+   "scenario": "banking_dashboard",
+   "layout": "table",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      238,
+      58,
+      158,
+      24
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      170,
+      115,
+      275,
+      13
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      202,
+      153,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      228,
+      138,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1004,
+      229,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      356,
+      266,
+      131,
+      14
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1004,
+      267,
+      143,
+      15
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1004,
+      305,
+      143,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_banking_dashboard_3",
+   "file": "datasets/synthetic/dev/dev_banking_dashboard_3.png",
+   "scenario": "banking_dashboard",
+   "layout": "table",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 554,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      379,
+      91,
+      262,
+      29
+     ]
+    },
+    {
+     "category": "IBAN",
+     "bounding_box": [
+      264,
+      178,
+      445,
+      20
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      316,
+      237,
+      229,
+      24
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      623,
+      353,
+      175,
+      28
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1775,
+      355,
+      229,
+      24
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      625,
+      413,
+      214,
+      21
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1775,
+      414,
+      229,
+      24
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      1775,
+      473,
+      229,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_inbox_0",
+   "file": "datasets/synthetic/dev/dev_inbox_0.png",
+   "scenario": "inbox",
+   "layout": "doc",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 300,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      76,
+      95,
+      110,
+      12
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      204,
+      96,
+      215,
+      14
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      252,
+      160,
+      108,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      192,
+      192,
+      148,
+      11
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      76,
+      224,
+      145,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_inbox_1",
+   "file": "datasets/synthetic/dev/dev_inbox_1.png",
+   "scenario": "inbox",
+   "layout": "doc",
+   "difficulty": "tilted",
+   "width": 1216,
+   "height": 364,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      87,
+      101,
+      94,
+      19
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      198,
+      106,
+      211,
+      25
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      259,
+      174,
+      119,
+      17
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      198,
+      203,
+      123,
+      19
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      80,
+      228,
+      173,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_inbox_2",
+   "file": "datasets/synthetic/dev/dev_inbox_2.png",
+   "scenario": "inbox",
+   "layout": "doc",
+   "difficulty": "cropped",
+   "width": 403,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      89,
+      114,
+      109,
+      18
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      218,
+      114,
+      185,
+      18
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      299,
+      190,
+      104,
+      14
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      228,
+      229,
+      165,
+      13
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      90,
+      266,
+      208,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_inbox_3",
+   "file": "datasets/synthetic/dev/dev_inbox_3.png",
+   "scenario": "inbox",
+   "layout": "doc",
+   "difficulty": "small",
+   "width": 900,
+   "height": 216,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      57,
+      69,
+      80,
+      9
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      150,
+      69,
+      160,
+      11
+     ]
+    },
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      189,
+      115,
+      89,
+      9
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      145,
+      139,
+      106,
+      8
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      57,
+      161,
+      109,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_ide_0",
+   "file": "datasets/synthetic/dev/dev_ide_0.png",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 553,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      356,
+      236,
+      544,
+      28
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      475,
+      285,
+      816,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_ide_1",
+   "file": "datasets/synthetic/dev/dev_ide_1.png",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 294,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      189,
+      126,
+      288,
+      15
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      252,
+      152,
+      432,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_ide_2",
+   "file": "datasets/synthetic/dev/dev_ide_2.png",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 294,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      189,
+      126,
+      288,
+      15
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      252,
+      152,
+      432,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_ide_3",
+   "file": "datasets/synthetic/dev/dev_ide_3.jpg",
+   "scenario": "ide",
+   "layout": "mono",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 294,
+   "negative": false,
+   "entities": [
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      189,
+      126,
+      288,
+      15
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      252,
+      152,
+      433,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_terminal_0",
+   "file": "datasets/synthetic/dev/dev_terminal_0.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "small",
+   "width": 900,
+   "height": 158,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      174,
+      73,
+      280,
+      12
+     ]
+    },
+    {
+     "category": "JWT",
+     "bounding_box": [
+      251,
+      92,
+      574,
+      11
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      111,
+      112,
+      84,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_terminal_1",
+   "file": "datasets/synthetic/dev/dev_terminal_1.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 216,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      225,
+      100,
+      360,
+      15
+     ]
+    },
+    {
+     "category": "JWT",
+     "bounding_box": [
+      324,
+      126,
+      738,
+      14
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      144,
+      152,
+      99,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_terminal_2",
+   "file": "datasets/synthetic/dev/dev_terminal_2.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "tilted",
+   "width": 1370,
+   "height": 312,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      279,
+      144,
+      440,
+      33
+     ]
+    },
+    {
+     "category": "JWT",
+     "bounding_box": [
+      401,
+      155,
+      902,
+      49
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      182,
+      223,
+      143,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_terminal_3",
+   "file": "datasets/synthetic/dev/dev_terminal_3.png",
+   "scenario": "terminal",
+   "layout": "mono",
+   "difficulty": "cropped",
+   "width": 1071,
+   "height": 264,
+   "negative": false,
+   "entities": [
+    {
+     "category": "ACCESS_TOKEN",
+     "bounding_box": [
+      274,
+      121,
+      440,
+      18
+     ]
+    },
+    {
+     "category": "JWT",
+     "bounding_box": [
+      395,
+      153,
+      676,
+      18
+     ]
+    },
+    {
+     "category": "INTERNAL_HOST",
+     "bounding_box": [
+      175,
+      186,
+      143,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_env_file_0",
+   "file": "datasets/synthetic/dev/dev_env_file_0.jpg",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 316,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      159,
+      135,
+      490,
+      15
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      209,
+      163,
+      200,
+      12
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      249,
+      191,
+      400,
+      15
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      179,
+      219,
+      110,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_env_file_1",
+   "file": "datasets/synthetic/dev/dev_env_file_1.png",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 553,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      271,
+      236,
+      833,
+      27
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      356,
+      286,
+      340,
+      20
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      424,
+      334,
+      680,
+      27
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      305,
+      383,
+      187,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_env_file_2",
+   "file": "datasets/synthetic/dev/dev_env_file_2.png",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 360,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      175,
+      153,
+      539,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      230,
+      186,
+      220,
+      13
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      274,
+      217,
+      440,
+      18
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      197,
+      249,
+      132,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_env_file_3",
+   "file": "datasets/synthetic/dev/dev_env_file_3.png",
+   "scenario": "env_file",
+   "layout": "mono",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 360,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONNECTION_STRING",
+     "bounding_box": [
+      175,
+      153,
+      561,
+      18
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      230,
+      186,
+      220,
+      13
+     ]
+    },
+    {
+     "category": "API_KEY",
+     "bounding_box": [
+      274,
+      217,
+      440,
+      18
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      197,
+      249,
+      121,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_spreadsheet_0",
+   "file": "datasets/synthetic/dev/dev_spreadsheet_0.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "cropped",
+   "width": 480,
+   "height": 281,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      152,
+      108,
+      18
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      356,
+      153,
+      124,
+      13
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      190,
+      114,
+      18
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      356,
+      190,
+      124,
+      16
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      228,
+      109,
+      18
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      356,
+      229,
+      124,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_spreadsheet_1",
+   "file": "datasets/synthetic/dev/dev_spreadsheet_1.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "small",
+   "width": 900,
+   "height": 170,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      92,
+      81,
+      9
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      235,
+      92,
+      86,
+      10
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      450,
+      93,
+      70,
+      8
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      116,
+      82,
+      8
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      235,
+      116,
+      105,
+      8
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      450,
+      116,
+      70,
+      8
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      138,
+      76,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      235,
+      138,
+      86,
+      10
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      450,
+      139,
+      70,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_spreadsheet_2",
+   "file": "datasets/synthetic/dev/dev_spreadsheet_2.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 251,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      136,
+      107,
+      12
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      354,
+      136,
+      148,
+      12
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      680,
+      136,
+      100,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      170,
+      122,
+      12
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      354,
+      170,
+      148,
+      12
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      680,
+      170,
+      100,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      204,
+      114,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      354,
+      204,
+      123,
+      14
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      680,
+      204,
+      100,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_spreadsheet_3",
+   "file": "datasets/synthetic/dev/dev_spreadsheet_3.png",
+   "scenario": "spreadsheet",
+   "layout": "table",
+   "difficulty": "tilted",
+   "width": 1372,
+   "height": 308,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      33,
+      192,
+      112,
+      17
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      360,
+      173,
+      148,
+      19
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      687,
+      159,
+      100,
+      16
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      35,
+      224,
+      123,
+      17
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      362,
+      205,
+      148,
+      19
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      688,
+      191,
+      100,
+      16
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      38,
+      256,
+      113,
+      20
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      364,
+      237,
+      148,
+      19
+     ]
+    },
+    {
+     "category": "BANK_ACCOUNT",
+     "bounding_box": [
+      690,
+      223,
+      100,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_medical_record_0",
+   "file": "datasets/synthetic/dev/dev_medical_record_0.png",
+   "scenario": "medical_record",
+   "layout": "form",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 525,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      139,
+      134,
+      18
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      32,
+      206,
+      100,
+      15
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      32,
+      272,
+      84,
+      13
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      32,
+      337,
+      204,
+      18
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      32,
+      403,
+      206,
+      18
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      32,
+      470,
+      166,
+      13
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      1051,
+      84,
+      72,
+      98
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_medical_record_1",
+   "file": "datasets/synthetic/dev/dev_medical_record_1.jpg",
+   "scenario": "medical_record",
+   "layout": "form",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      125,
+      15
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      29,
+      184,
+      90,
+      13
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      29,
+      244,
+      76,
+      12
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      28,
+      304,
+      128,
+      15
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      29,
+      364,
+      155,
+      15
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      29,
+      424,
+      123,
+      14
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      1067,
+      74,
+      64,
+      87
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_medical_record_2",
+   "file": "datasets/synthetic/dev/dev_medical_record_2.png",
+   "scenario": "medical_record",
+   "layout": "form",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 818,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      50,
+      216,
+      199,
+      21
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      50,
+      320,
+      162,
+      23
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      50,
+      423,
+      135,
+      20
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      50,
+      525,
+      320,
+      27
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      50,
+      628,
+      261,
+      27
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      50,
+      731,
+      221,
+      25
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      2168,
+      130,
+      112,
+      153
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_medical_record_3",
+   "file": "datasets/synthetic/dev/dev_medical_record_3.png",
+   "scenario": "medical_record",
+   "layout": "form",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 525,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      31,
+      139,
+      136,
+      14
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      32,
+      206,
+      100,
+      15
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      32,
+      272,
+      84,
+      13
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      32,
+      337,
+      153,
+      18
+     ]
+    },
+    {
+     "category": "MEDICAL",
+     "bounding_box": [
+      32,
+      403,
+      166,
+      18
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      32,
+      470,
+      166,
+      13
+     ]
+    },
+    {
+     "category": "FACE",
+     "bounding_box": [
+      1051,
+      84,
+      72,
+      98
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_hr_dashboard_0",
+   "file": "datasets/synthetic/dev/dev_hr_dashboard_0.png",
+   "scenario": "hr_dashboard",
+   "layout": "table",
+   "difficulty": "tilted",
+   "width": 1370,
+   "height": 316,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONFIDENTIAL_MARKING",
+     "bounding_box": [
+      31,
+      139,
+      110,
+      15
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      33,
+      203,
+      120,
+      18
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      1012,
+      169,
+      100,
+      16
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      34,
+      235,
+      95,
+      17
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      1013,
+      201,
+      90,
+      16
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      35,
+      267,
+      112,
+      18
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      1014,
+      233,
+      90,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_hr_dashboard_1",
+   "file": "datasets/synthetic/dev/dev_hr_dashboard_1.png",
+   "scenario": "hr_dashboard",
+   "layout": "table",
+   "difficulty": "cropped",
+   "width": 170,
+   "height": 319,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONFIDENTIAL_MARKING",
+     "bounding_box": [
+      32,
+      115,
+      138,
+      13
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      190,
+      129,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      228,
+      120,
+      18
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      266,
+      122,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_hr_dashboard_2",
+   "file": "datasets/synthetic/dev/dev_hr_dashboard_2.png",
+   "scenario": "hr_dashboard",
+   "layout": "table",
+   "difficulty": "small",
+   "width": 900,
+   "height": 193,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONFIDENTIAL_MARKING",
+     "bounding_box": [
+      20,
+      70,
+      82,
+      8
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      115,
+      89,
+      11
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      665,
+      116,
+      73,
+      9
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      138,
+      71,
+      11
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      665,
+      139,
+      66,
+      9
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      20,
+      162,
+      73,
+      10
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      665,
+      162,
+      66,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_hr_dashboard_3",
+   "file": "datasets/synthetic/dev/dev_hr_dashboard_3.png",
+   "scenario": "hr_dashboard",
+   "layout": "table",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 268,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CONFIDENTIAL_MARKING",
+     "bounding_box": [
+      27,
+      96,
+      110,
+      11
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      26,
+      160,
+      129,
+      11
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      1006,
+      160,
+      90,
+      13
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      27,
+      192,
+      114,
+      14
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      1006,
+      192,
+      100,
+      13
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      27,
+      223,
+      105,
+      12
+     ]
+    },
+    {
+     "category": "SALARY",
+     "bounding_box": [
+      1006,
+      224,
+      100,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_crm_0",
+   "file": "datasets/synthetic/dev/dev_crm_0.png",
+   "scenario": "crm",
+   "layout": "form",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      124,
+      114,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      184,
+      106,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      29,
+      244,
+      219,
+      15
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      29,
+      304,
+      128,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_crm_1",
+   "file": "datasets/synthetic/dev/dev_crm_1.png",
+   "scenario": "crm",
+   "layout": "form",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 525,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      32,
+      139,
+      126,
+      14
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      32,
+      205,
+      115,
+      18
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      32,
+      271,
+      250,
+      18
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      32,
+      338,
+      143,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_crm_2",
+   "file": "datasets/synthetic/dev/dev_crm_2.jpg",
+   "scenario": "crm",
+   "layout": "form",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 475,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      29,
+      124,
+      127,
+      12
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      184,
+      102,
+      15
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      29,
+      244,
+      223,
+      15
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      29,
+      304,
+      128,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_crm_3",
+   "file": "datasets/synthetic/dev/dev_crm_3.png",
+   "scenario": "crm",
+   "layout": "form",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 818,
+   "negative": false,
+   "entities": [
+    {
+     "category": "CLIENT_NAME",
+     "bounding_box": [
+      50,
+      216,
+      239,
+      27
+     ]
+    },
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      50,
+      318,
+      201,
+      22
+     ]
+    },
+    {
+     "category": "EMAIL",
+     "bounding_box": [
+      50,
+      422,
+      410,
+      27
+     ]
+    },
+    {
+     "category": "FINANCIAL_AMOUNT",
+     "bounding_box": [
+      50,
+      526,
+      229,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_support_ticket_0",
+   "file": "datasets/synthetic/dev/dev_support_ticket_0.png",
+   "scenario": "support_ticket",
+   "layout": "doc",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      122,
+      152,
+      139,
+      18
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      232,
+      229,
+      123,
+      17
+     ]
+    },
+    {
+     "category": "SESSION_ID",
+     "bounding_box": [
+      136,
+      266,
+      274,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_support_ticket_1",
+   "file": "datasets/synthetic/dev/dev_support_ticket_1.png",
+   "scenario": "support_ticket",
+   "layout": "doc",
+   "difficulty": "tilted",
+   "width": 1212,
+   "height": 361,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      115,
+      170,
+      112,
+      16
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      217,
+      235,
+      110,
+      19
+     ]
+    },
+    {
+     "category": "SESSION_ID",
+     "bounding_box": [
+      130,
+      268,
+      229,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_support_ticket_2",
+   "file": "datasets/synthetic/dev/dev_support_ticket_2.png",
+   "scenario": "support_ticket",
+   "layout": "doc",
+   "difficulty": "cropped",
+   "width": 340,
+   "height": 357,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      122,
+      152,
+      119,
+      14
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      232,
+      229,
+      108,
+      17
+     ]
+    },
+    {
+     "category": "SESSION_ID",
+     "bounding_box": [
+      136,
+      266,
+      204,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_support_ticket_3",
+   "file": "datasets/synthetic/dev/dev_support_ticket_3.png",
+   "scenario": "support_ticket",
+   "layout": "doc",
+   "difficulty": "small",
+   "width": 900,
+   "height": 216,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      78,
+      92,
+      91,
+      9
+     ]
+    },
+    {
+     "category": "PASSWORD",
+     "bounding_box": [
+      149,
+      138,
+      73,
+      9
+     ]
+    },
+    {
+     "category": "SESSION_ID",
+     "bounding_box": [
+      86,
+      161,
+      177,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_payment_page_0",
+   "file": "datasets/synthetic/dev/dev_payment_page_0.png",
+   "scenario": "payment_page",
+   "layout": "form",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 715,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      50,
+      215,
+      179,
+      28
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      50,
+      320,
+      315,
+      20
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      50,
+      423,
+      54,
+      20
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      50,
+      525,
+      525,
+      25
+     ]
+    },
+    {
+     "category": "QR_CODE",
+     "bounding_box": [
+      2208,
+      107,
+      119,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_payment_page_1",
+   "file": "datasets/synthetic/dev/dev_payment_page_1.png",
+   "scenario": "payment_page",
+   "layout": "form",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 415,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      123,
+      112,
+      13
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      29,
+      184,
+      175,
+      12
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      29,
+      244,
+      30,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      304,
+      277,
+      15
+     ]
+    },
+    {
+     "category": "QR_CODE",
+     "bounding_box": [
+      1029,
+      71,
+      119,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_payment_page_2",
+   "file": "datasets/synthetic/dev/dev_payment_page_2.png",
+   "scenario": "payment_page",
+   "layout": "form",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 415,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      121,
+      15
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      29,
+      184,
+      175,
+      12
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      29,
+      244,
+      30,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      304,
+      287,
+      15
+     ]
+    },
+    {
+     "category": "QR_CODE",
+     "bounding_box": [
+      1029,
+      71,
+      119,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_payment_page_3",
+   "file": "datasets/synthetic/dev/dev_payment_page_3.jpg",
+   "scenario": "payment_page",
+   "layout": "form",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 415,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      29,
+      124,
+      97,
+      15
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      29,
+      184,
+      175,
+      12
+     ]
+    },
+    {
+     "category": "CREDIT_CARD",
+     "bounding_box": [
+      29,
+      244,
+      30,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      29,
+      304,
+      298,
+      15
+     ]
+    },
+    {
+     "category": "QR_CODE",
+     "bounding_box": [
+      1029,
+      71,
+      119,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_conversation_0",
+   "file": "datasets/synthetic/dev/dev_conversation_0.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "small",
+   "width": 900,
+   "height": 204,
+   "negative": false,
+   "entities": [
+    {
+     "category": "SECRET_URL",
+     "bounding_box": [
+      127,
+      99,
+      402,
+      11
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      763,
+      132,
+      106,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_conversation_1",
+   "file": "datasets/synthetic/dev/dev_conversation_1.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 337,
+   "negative": false,
+   "entities": [
+    {
+     "category": "SECRET_URL",
+     "bounding_box": [
+      200,
+      163,
+      622,
+      18
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      984,
+      217,
+      166,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_conversation_2",
+   "file": "datasets/synthetic/dev/dev_conversation_2.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "tilted",
+   "width": 1216,
+   "height": 368,
+   "negative": false,
+   "entities": [
+    {
+     "category": "SECRET_URL",
+     "bounding_box": [
+      184,
+      157,
+      547,
+      44
+     ]
+    },
+    {
+     "category": "PHONE",
+     "bounding_box": [
+      1012,
+      248,
+      148,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_conversation_3",
+   "file": "datasets/synthetic/dev/dev_conversation_3.png",
+   "scenario": "conversation",
+   "layout": "chat",
+   "difficulty": "cropped",
+   "width": 684,
+   "height": 337,
+   "negative": false,
+   "entities": [
+    {
+     "category": "SECRET_URL",
+     "bounding_box": [
+      200,
+      163,
+      484,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_admin_document_0",
+   "file": "datasets/synthetic/dev/dev_admin_document_0.jpg",
+   "scenario": "admin_document",
+   "layout": "doc",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 319,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      158,
+      114,
+      105,
+      18
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      336,
+      115,
+      100,
+      15
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      164,
+      152,
+      339,
+      16
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      151,
+      191,
+      100,
+      13
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      126,
+      267,
+      89,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_admin_document_1",
+   "file": "datasets/synthetic/dev/dev_admin_document_1.png",
+   "scenario": "admin_document",
+   "layout": "doc",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 495,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      251,
+      177,
+      181,
+      21
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      545,
+      178,
+      162,
+      23
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      258,
+      236,
+      538,
+      25
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      239,
+      296,
+      165,
+      20
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      197,
+      414,
+      162,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_admin_document_2",
+   "file": "datasets/synthetic/dev/dev_admin_document_2.png",
+   "scenario": "admin_document",
+   "layout": "doc",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 268,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      134,
+      96,
+      103,
+      14
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      298,
+      96,
+      90,
+      12
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      140,
+      128,
+      265,
+      14
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      129,
+      160,
+      89,
+      11
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      106,
+      224,
+      79,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_admin_document_3",
+   "file": "datasets/synthetic/dev/dev_admin_document_3.png",
+   "scenario": "admin_document",
+   "layout": "doc",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 319,
+   "negative": false,
+   "entities": [
+    {
+     "category": "PERSON_NAME",
+     "bounding_box": [
+      158,
+      114,
+      114,
+      14
+     ]
+    },
+    {
+     "category": "DATE_OF_BIRTH",
+     "bounding_box": [
+      345,
+      115,
+      100,
+      15
+     ]
+    },
+    {
+     "category": "ADDRESS",
+     "bounding_box": [
+      164,
+      152,
+      256,
+      18
+     ]
+    },
+    {
+     "category": "ID_NUMBER",
+     "bounding_box": [
+      151,
+      191,
+      102,
+      13
+     ]
+    },
+    {
+     "category": "LICENSE_PLATE",
+     "bounding_box": [
+      126,
+      267,
+      101,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev_negative_weather_0",
+   "file": "datasets/synthetic/dev/dev_negative_weather_0.png",
+   "scenario": "negative_weather",
+   "layout": "doc",
+   "difficulty": "cropped",
+   "width": 1200,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_weather_1",
+   "file": "datasets/synthetic/dev/dev_negative_weather_1.png",
+   "scenario": "negative_weather",
+   "layout": "doc",
+   "difficulty": "small",
+   "width": 900,
+   "height": 170,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_weather_2",
+   "file": "datasets/synthetic/dev/dev_negative_weather_2.png",
+   "scenario": "negative_weather",
+   "layout": "doc",
+   "difficulty": "low_contrast",
+   "width": 1200,
+   "height": 281,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_weather_3",
+   "file": "datasets/synthetic/dev/dev_negative_weather_3.png",
+   "scenario": "negative_weather",
+   "layout": "doc",
+   "difficulty": "tilted",
+   "width": 1208,
+   "height": 278,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_code_0",
+   "file": "datasets/synthetic/dev/dev_negative_code_0.png",
+   "scenario": "negative_code",
+   "layout": "mono",
+   "difficulty": "dark",
+   "width": 1360,
+   "height": 242,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_code_1",
+   "file": "datasets/synthetic/dev/dev_negative_code_1.jpg",
+   "scenario": "negative_code",
+   "layout": "mono",
+   "difficulty": "jpeg",
+   "width": 1360,
+   "height": 260,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_code_2",
+   "file": "datasets/synthetic/dev/dev_negative_code_2.png",
+   "scenario": "negative_code",
+   "layout": "mono",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 455,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_code_3",
+   "file": "datasets/synthetic/dev/dev_negative_code_3.png",
+   "scenario": "negative_code",
+   "layout": "mono",
+   "difficulty": "normal",
+   "width": 1360,
+   "height": 296,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_table_0",
+   "file": "datasets/synthetic/dev/dev_negative_table_0.png",
+   "scenario": "negative_table",
+   "layout": "table",
+   "difficulty": "tilted",
+   "width": 1372,
+   "height": 308,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_table_1",
+   "file": "datasets/synthetic/dev/dev_negative_table_1.png",
+   "scenario": "negative_table",
+   "layout": "table",
+   "difficulty": "cropped",
+   "width": 1360,
+   "height": 236,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_table_2",
+   "file": "datasets/synthetic/dev/dev_negative_table_2.png",
+   "scenario": "negative_table",
+   "layout": "table",
+   "difficulty": "small",
+   "width": 900,
+   "height": 170,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_table_3",
+   "file": "datasets/synthetic/dev/dev_negative_table_3.png",
+   "scenario": "negative_table",
+   "layout": "table",
+   "difficulty": "low_contrast",
+   "width": 1360,
+   "height": 281,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_docs_0",
+   "file": "datasets/synthetic/dev/dev_negative_docs_0.png",
+   "scenario": "negative_docs",
+   "layout": "doc",
+   "difficulty": "normal",
+   "width": 1200,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_docs_1",
+   "file": "datasets/synthetic/dev/dev_negative_docs_1.png",
+   "scenario": "negative_docs",
+   "layout": "doc",
+   "difficulty": "dark",
+   "width": 1200,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_docs_2",
+   "file": "datasets/synthetic/dev/dev_negative_docs_2.jpg",
+   "scenario": "negative_docs",
+   "layout": "doc",
+   "difficulty": "jpeg",
+   "width": 1200,
+   "height": 251,
+   "negative": true,
+   "entities": []
+  },
+  {
+   "id": "dev_negative_docs_3",
+   "file": "datasets/synthetic/dev/dev_negative_docs_3.png",
+   "scenario": "negative_docs",
+   "layout": "doc",
+   "difficulty": "hidpi",
+   "width": 2400,
+   "height": 436,
+   "negative": true,
+   "entities": []
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+# environments & builds
+.venv/
+node_modules/
+dist/
+dist-site/
+frontend/site/public/
+/release/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# secrets & personal files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# runtime data: never commit what users analyse
+data/
+uploads/
+exports/
+tmp/
+*.log
+
+# downloaded models (scripts/download_models.py)
+backend/models/
+
+# generated dataset images (scripts/generate_dataset.py, reproducible from the seed)
+datasets/synthetic/*/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

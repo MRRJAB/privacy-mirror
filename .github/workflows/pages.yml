@@ -17,7 +17,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run site:build # GITHUB_REPOSITORY gives the address of the links and of the social picture
       - run: npx playwright install --with-deps chromium && npm run site:test
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: frontend/dist-site }
   deploy:
     needs: build

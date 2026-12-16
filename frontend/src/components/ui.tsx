@@ -107,7 +107,7 @@ const NAMES: Partial<Record<Category, string>> = {
   IBAN: "IBAN", BIC: "BIC / SWIFT", JWT: "JSON Web Token", API_KEY: "API key", QR_CODE: "QR code", ID_NUMBER: "ID number",
   SECRET_URL: "URL with a secret", EMAIL: "E-mail address", PHONE: "Phone number", CREDIT_CARD: "Payment card", MANUAL: "Your mask",
   MEDICAL: "Medical information", ADDRESS: "Postal address", FINANCIAL_AMOUNT: "Financial amount", LICENSE_PLATE: "Vehicle plate",
-  CUSTOM_KEYWORD: "Your keyword", SESSION_ID: "Session ID",
+  CUSTOM_KEYWORD: "Your keyword", REFERENCE: "Reference number", PERSONAL_DETAIL: "Personal detail", BANK_ACCOUNT: "Bank account", SESSION_ID: "Session ID",
 };
 export const categoryName = (c: string) => {
   const plain = c.toLowerCase().replaceAll("_", " ");

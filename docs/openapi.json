@@ -3,7 +3,7 @@
  "info": {
   "title": "Privacy Mirror",
   "description": "Local-first privacy firewall. Every endpoint runs on this machine.",
-  "version": "0.1.0"
+  "version": "0.2.0"
  },
  "paths": {
   "/api/v1/health": {
@@ -467,7 +467,7 @@
      "images"
     ],
     "summary": "Images Extract Text",
-    "description": "Local OCR only: used to bring a screenshot into the AI firewall.",
+    "description": "Local OCR only: for the text inspection panel, and to bring a screenshot into the AI firewall. Nothing is kept.",
     "operationId": "images_extract_text_api_v1_images_extract_text_post",
     "requestBody": {
      "content": {
@@ -1216,6 +1216,12 @@
      "mode": {
       "$ref": "#/components/schemas/Mode",
       "default": "intelligent"
+     },
+     "options": {
+      "type": "string",
+      "title": "Options",
+      "description": "DetectionOptions as JSON",
+      "default": "{}"
      }
     },
     "type": "object",
@@ -1241,6 +1247,12 @@
      "mode": {
       "$ref": "#/components/schemas/Mode",
       "default": "intelligent"
+     },
+     "options": {
+      "type": "string",
+      "title": "Options",
+      "description": "DetectionOptions as JSON",
+      "default": "{}"
      }
     },
     "type": "object",
@@ -1257,6 +1269,16 @@
       "contentMediaType": "application/octet-stream",
       "title": "File",
       "description": "PNG, JPEG or WebP image"
+     },
+     "script": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "latin",
+       "arabic"
+      ],
+      "title": "Script",
+      "default": "auto"
      }
     },
     "type": "object",
@@ -1442,6 +1464,8 @@
      "MEDICAL",
      "CLIENT_NAME",
      "PROJECT_NAME",
+     "PERSONAL_DETAIL",
+     "REFERENCE",
      "CONFIDENTIAL_MARKING",
      "CUSTOM_KEYWORD",
      "MANUAL"
@@ -1567,6 +1591,12 @@
      },
      "bounding_box": {
       "$ref": "#/components/schemas/BoundingBox"
+     },
+     "entity": {
+      "type": "string",
+      "title": "Entity",
+      "description": "Precise type when the rules know it, such as Tunisian RIB.",
+      "default": ""
      }
     },
     "type": "object",
@@ -1675,6 +1705,15 @@
      "lines": {
       "type": "integer",
       "title": "Lines"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ReadLine"
+      },
+      "type": "array",
+      "title": "Items",
+      "description": "The same text line by line, with the confidence of the recognition.",
+      "default": []
      }
     },
     "type": "object",
@@ -1767,6 +1806,31 @@
       },
       "type": "array",
       "title": "Warnings",
+      "default": []
+     },
+     "reading": {
+      "$ref": "#/components/schemas/Reading",
+      "default": {
+       "lines": 0,
+       "confidence": 0.0,
+       "unread": 0,
+       "scripts": []
+      }
+     },
+     "limits": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "no_text",
+        "low_confidence",
+        "unsupported_language",
+        "incomplete",
+        "detector_unavailable"
+       ]
+      },
+      "type": "array",
+      "title": "Limits",
+      "description": "Reasons not to trust an empty result. Shown next to the findings.",
       "default": []
      }
     },
@@ -1980,6 +2044,45 @@
       "minimum": 0.0,
       "title": "Min Confidence",
       "default": 0.4
+     },
+     "countries": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "TN",
+        "FR",
+        "DE",
+        "US"
+       ]
+      },
+      "type": "array",
+      "maxItems": 10,
+      "title": "Countries",
+      "description": "Formats of these countries only. Empty: every country.",
+      "default": []
+     },
+     "labels": {
+      "items": {
+       "type": "string",
+       "maxLength": 80,
+       "minLength": 2
+      },
+      "type": "array",
+      "maxItems": 100,
+      "title": "Labels",
+      "default": []
+     },
+     "identifiers": {
+      "items": {
+       "type": "string",
+       "maxLength": 40,
+       "minLength": 3,
+       "pattern": "^[^\\s].*[#@*]|^[#@*]"
+      },
+      "type": "array",
+      "maxItems": 100,
+      "title": "Identifiers",
+      "default": []
      }
     },
     "additionalProperties": false,
@@ -1989,6 +2092,68 @@
      "name"
     ],
     "title": "Policy"
+   },
+   "ReadLine": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "confidence": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence"
+     },
+     "bounding_box": {
+      "$ref": "#/components/schemas/BoundingBox"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "confidence",
+     "bounding_box"
+    ],
+    "title": "ReadLine"
+   },
+   "Reading": {
+    "properties": {
+     "lines": {
+      "type": "integer",
+      "title": "Lines",
+      "default": 0
+     },
+     "confidence": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "default": 0
+     },
+     "unread": {
+      "type": "integer",
+      "title": "Unread",
+      "description": "Areas that look like text and could not be read.",
+      "default": 0
+     },
+     "scripts": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "latin",
+        "arabic",
+        "other"
+       ]
+      },
+      "type": "array",
+      "title": "Scripts",
+      "default": []
+     }
+    },
+    "type": "object",
+    "title": "Reading",
+    "description": "How well the text was read. The text itself is only given by /images/extract-text, when the user asks to see it."
    },
    "RedactionStyle": {
     "enum": [
@@ -2043,6 +2208,21 @@
       },
       "type": "array",
       "title": "Metadata",
+      "default": []
+     },
+     "limits": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "no_text",
+        "low_confidence",
+        "unsupported_language",
+        "incomplete",
+        "detector_unavailable"
+       ]
+      },
+      "type": "array",
+      "title": "Limits",
       "default": []
      }
     },
@@ -2423,7 +2603,8 @@
        "masked_regions",
        "readable_content",
        "metadata",
-       "engines"
+       "engines",
+       "reading"
       ],
       "title": "Name"
      },
@@ -2864,6 +3045,77 @@
     "title": "ImageRedactionRequest",
     "type": "object"
    },
+   "DetectionOptions": {
+    "additionalProperties": false,
+    "description": "What the user adds to the policy for one analysis. Never stored.",
+    "properties": {
+     "script": {
+      "default": "auto",
+      "description": "Alphabet of the picture. auto: Latin first, then Arabic where Latin fails.",
+      "enum": [
+       "auto",
+       "latin",
+       "arabic"
+      ],
+      "title": "Script",
+      "type": "string"
+     },
+     "countries": {
+      "default": [],
+      "description": "Formats of these countries only. Empty: every country.",
+      "items": {
+       "enum": [
+        "TN",
+        "FR",
+        "DE",
+        "US"
+       ],
+       "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Countries",
+      "type": "array"
+     },
+     "keywords": {
+      "default": [],
+      "items": {
+       "maxLength": 80,
+       "minLength": 2,
+       "type": "string"
+      },
+      "maxItems": 200,
+      "title": "Keywords",
+      "type": "array"
+     },
+     "labels": {
+      "default": [],
+      "description": "Labels of your organisation: the value next to them is reported.",
+      "items": {
+       "maxLength": 80,
+       "minLength": 2,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Labels",
+      "type": "array"
+     },
+     "identifiers": {
+      "default": [],
+      "description": "Formats such as EMP-####. # is a digit, @ a letter, * either.",
+      "items": {
+       "maxLength": 40,
+       "minLength": 3,
+       "pattern": "^[^\\s].*[#@*]|^[#@*]",
+       "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Identifiers",
+      "type": "array"
+     }
+    },
+    "title": "DetectionOptions",
+    "type": "object"
+   },
    "VerificationRequest": {
     "properties": {
      "regions": {
@@ -2887,6 +3139,16 @@
      "mode": {
       "$ref": "#/components/schemas/Mode",
       "default": "intelligent"
+     },
+     "detection": {
+      "$ref": "#/components/schemas/DetectionOptions",
+      "default": {
+       "script": "auto",
+       "countries": [],
+       "keywords": [],
+       "labels": [],
+       "identifiers": []
+      }
      }
     },
     "title": "VerificationRequest",

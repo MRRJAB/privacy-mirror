@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useApp } from "../../hooks/app";
 import { api, message } from "../../services/api";
 import type { Detection, ImageAnalysis, RiskScore, VerificationReport } from "../../types";
+import { NO_OPTIONS, type Options } from "./DetectionPanels";
 import { EMPTY, fromDetections, historyReducer, stillVisible, toRequest, type Region } from "./regions";
 
 export type Format = "png" | "jpeg" | "webp";
@@ -28,6 +29,8 @@ export function useStudio() {
   const [busy, setBusy] = useState<"protect" | "verify" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [format, setFormat] = useState<Format>("png");
+  const [options, setOptions] = useState<Options>(NO_OPTIONS);
+  const [used, setUsed] = useState<Options>(NO_OPTIONS); // by the analysis on the screen
   const [history, dispatch] = useReducer(historyReducer, EMPTY);
   const abort = useRef<AbortController | null>(null);
   const urls = useRef<string[]>([]);
@@ -67,9 +70,10 @@ export function useStudio() {
     const controller = new AbortController();
     abort.current = controller;
     setSource({ file, url: keepUrl(file), name });
+    setUsed(options);
     setLive({ stage: "start", textBoxes: [], detections: [] });
     try {
-      await api.analyzeImage(file, prefs.policy, prefs.mode, (e) => {
+      await api.analyzeImage(file, prefs.policy, prefs.mode, options, (e) => {
         if (controller.signal.aborted) return;
         if (e.type === "stage" && e.status === "running") setLive((l) => l && { ...l, stage: e.stage });
         else if (e.type === "text_regions") setLive((l) => l && { ...l, textBoxes: e.boxes });
@@ -85,7 +89,7 @@ export function useStudio() {
       void refresh();
     }
     if (!controller.signal.aborted) setLive(null);
-  }, [prefs.policy, prefs.mode, refresh, reset]);
+  }, [prefs.policy, prefs.mode, options, refresh, reset]);
 
   const settings = `${prefs.style}/${prefs.padding}/${format}`;
 
@@ -97,7 +101,7 @@ export function useStudio() {
     try {
       const [blob, risk] = await Promise.all([
         api.redactImage(source.file, { regions: toRequest(regions), style: prefs.style, padding: prefs.padding, format }),
-        api.risk({ remaining: stillVisible(regions, analysis.detections, prefs.style, prefs.padding), engines: analysis.engines, metadata: [] }),
+        api.risk({ remaining: stillVisible(regions, analysis.detections, prefs.style, prefs.padding), engines: analysis.engines, metadata: [], limits: analysis.limits ?? [] }),
       ]);
       if (mine !== current.current) return;
       setOutput({ blob, url: keepUrl(blob), regions, risk, settings });
@@ -122,7 +126,7 @@ export function useStudio() {
     setError(null);
     try {
       const result = await api.verifyImage(output.blob, {
-        regions: toRequest(output.regions), style: prefs.style, policy_id: prefs.policy, mode: prefs.mode,
+        regions: toRequest(output.regions), style: prefs.style, policy_id: prefs.policy, mode: prefs.mode, detection: used,
       });
       if (mine === current.current) setReport(result);
     } catch (e) {
@@ -130,16 +134,16 @@ export function useStudio() {
     } finally {
       if (mine === current.current) setBusy(null);
     }
-  }, [output, prefs.style, prefs.policy, prefs.mode]);
+  }, [output, prefs.style, prefs.policy, prefs.mode, used]);
 
   return {
     source, live, analysis, output, report, busy, error, format, setFormat, reset, analyze, protect, protectAll, verify,
-    regions: history.present,
+    options, setOptions, regions: history.present,
     commit: (regions: Region[]) => dispatch({ type: "commit", regions }),
     undo: () => dispatch({ type: "undo" }), redo: () => dispatch({ type: "redo" }),
     canUndo: history.past.length > 0, canRedo: history.future.length > 0,
-    /** The findings come from another policy or analysis mode than the ones selected now. */
-    outdated: analysis !== null && (analysis.policy_id !== prefs.policy || analysis.mode !== prefs.mode),
+    /** The findings come from other settings than the ones selected now. */
+    outdated: analysis !== null && (JSON.stringify(options) !== JSON.stringify(used) || analysis.policy_id !== prefs.policy || analysis.mode !== prefs.mode),
     /** The masks or the settings changed since the protected file was written. */
     stale: output !== null && (output.regions !== history.present && JSON.stringify(output.regions) !== JSON.stringify(history.present)
       || output.settings !== settings),

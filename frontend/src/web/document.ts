@@ -2,16 +2,22 @@
 import rules from "./rules.json";
 
 export type Box = [number, number, number, number]; // x0, y0, x1, y1
-export interface Segment { start: number; end: number; x0: number; x1: number; row: number; y: number }
+export interface Segment { start: number; end: number; x0: number; x1: number; row: number; y: number; height?: number; rtl?: boolean }
 export interface Doc { text: string; shadow: string; segments: Segment[]; rows: Segment[][]; chars: (Box | null)[] | null }
-export interface Word { text: string; box: Box }
+export interface Word { text: string; box: Box; confidence: number }
 export interface Line { words: Word[]; box: Box }
 
 const GAP = "   ";
+const ARABIC = /[\u0620-\u064A]/;
 const GLUE = 0.35; // of a character
 const SHADOW = rules.shadow as Record<string, string>;
 
-function doc(text: string, segments: Segment[], chars: Doc["chars"]): Doc {
+const DIGITS = rules.fields.digits as Record<string, string>;
+/** More Arabic letters than Latin ones. */
+export const rightToLeft = (text: string) => 2 * (text.match(/[\u0600-\u06FF]/g)?.length ?? 0) > (text.match(/\p{L}/gu)?.length ?? 0);
+
+function doc(read: string, segments: Segment[], chars: Doc["chars"]): Doc {
+  const text = read.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (c) => DIGITS[c] ?? c);
   const rows: Segment[][] = [];
   for (const s of segments) (rows[s.row] ??= []).push(s);
   return {
@@ -42,7 +48,14 @@ export function fromText(text: string): Doc {
  * One box per character inside a word. The font is unknown: each box covers the place of the character in a proportional
  * font and in a fixed-width one, so that a mask starting inside a word is a little too wide rather than too short.
  */
-export function spread({ text, box }: Word): Box[] {
+export function spread(word: Pick<Word, "text" | "box">): Box[] {
+  const { box } = word;
+  const boxes = leftToRight(word);
+  // In Arabic, the first letter is the rightmost one.
+  return /[\u0600-\u06FF]/.test(word.text) ? boxes.map((b): Box => [box[0] + box[2] - b[2], b[1], box[0] + box[2] - b[0], b[3]]) : boxes;
+}
+
+function leftToRight({ text, box }: Pick<Word, "text" | "box">): Box[] {
   const weights = Array.from({ length: text.length }, (_, i) => {
     const c = text[i] ?? "";
     return "iIl1.,:;'|!()[]{}jtfr ".includes(c) ? 0.6 : "mwMW@%".includes(c) ? 1.4 : 1;
@@ -65,6 +78,27 @@ export const union = (boxes: Box[]): Box => [
   Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3])),
 ];
 
+/** Words in the order of reading: from right to left for Arabic, except numbers and Latin words inside it. */
+function inOrder(words: Word[]): Word[] {
+  const sorted = [...words].sort((a, b) => a.box[0] - b.box[0]);
+  if (!rightToLeft(words.map((w) => w.text).join(" "))) return sorted;
+  const out: Word[] = [];
+  let run: Word[] = [];
+  const flush = () => {
+    const first = run.findIndex((w) => /[\p{L}\p{N}]/u.test(w.text)); // the colon before a value stays before it
+    out.push(...run.slice(0, Math.max(0, first)), ...run.slice(Math.max(0, first)).reverse());
+    run = [];
+  };
+  for (const w of sorted.reverse()) {
+    if (/[\u0620-\u064A]/.test(w.text)) {
+      flush();
+      out.push(w);
+    } else run.push(w);
+  }
+  flush();
+  return out;
+}
+
 /** Tesseract reads a table row as one line: a wide blank starts a new cell. */
 export function cells(lines: Line[]): Line[] {
   return lines.flatMap((line) => {
@@ -72,10 +106,13 @@ export function cells(lines: Line[]): Line[] {
     const groups: Word[][] = [];
     for (const w of [...line.words].sort((a, b) => a.box[0] - b.box[0])) {
       const last = groups.at(-1)?.at(-1);
-      if (last && w.box[0] - last.box[2] < 2.2 * size) groups.at(-1)?.push(w);
+      // Arabic letters are narrow: a normal blank looks wide next to them.
+      const arabic = last ? [w, last].filter((x) => ARABIC.test(x.text)).length : 0;
+      const blank = Math.max((arabic ? 3.2 : 2.2) * size, arabic === 2 ? 1.4 * height(line.box) : 0);
+      if (last && w.box[0] - last.box[2] < blank) groups.at(-1)?.push(w);
       else groups.push([w]);
     }
-    return groups.map((words) => ({ words, box: union(words.map((w) => w.box)) }));
+    return groups.map((words) => ({ words: inOrder(words), box: union(words.map((w) => w.box)) }));
   });
 }
 
@@ -106,10 +143,11 @@ export function fromOcr(read: Line[]): Doc {
         // Tesseract sometimes cuts a key at a hyphen: without a visible blank, it is one word.
         const previous = line.words[n - 1];
         const key = /^-(?=\S*\d)\S{11,}$/.test(w.text);
-        if (previous && !key && w.box[0] - previous.box[2] > GLUE * size) add(" ", [null]);
+        const gap = previous ? Math.max(w.box[0] - previous.box[2], previous.box[0] - w.box[2]) : 0;
+        if (previous && !key && gap > GLUE * size) add(" ", [null]);
         add(w.text, spread(w));
       });
-      segments.push({ start, end: text.length, x0: line.box[0], x1: line.box[2], row: r, y: middle(line.box) });
+      segments.push({ start, end: text.length, x0: line.box[0], x1: line.box[2], row: r, y: middle(line.box), height: height(line.box), rtl: rightToLeft(line.words.map((w) => w.text).join(" ")) });
     });
   });
   return doc(text, segments, chars);

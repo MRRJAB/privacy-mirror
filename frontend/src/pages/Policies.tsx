@@ -7,22 +7,24 @@ import { SEVERITIES, severityRank, type Category, type Policy, type Severity } f
 
 const CATEGORIES: Category[] = [
   "PASSWORD", "API_KEY", "ACCESS_TOKEN", "JWT", "PRIVATE_KEY", "CONNECTION_STRING", "SECRET_URL", "SESSION_ID", "INTERNAL_HOST", "CREDIT_CARD", "IBAN", "BANK_ACCOUNT", "BIC",
-  "SALARY", "FINANCIAL_AMOUNT", "PERSON_NAME", "EMAIL", "PHONE", "ADDRESS", "DATE_OF_BIRTH", "ID_NUMBER", "MEDICAL", "CLIENT_NAME", "PROJECT_NAME", "CONFIDENTIAL_MARKING",
+  "SALARY", "FINANCIAL_AMOUNT", "PERSON_NAME", "EMAIL", "PHONE", "ADDRESS", "DATE_OF_BIRTH", "ID_NUMBER", "PERSONAL_DETAIL", "MEDICAL", "REFERENCE", "CLIENT_NAME", "PROJECT_NAME", "CONFIDENTIAL_MARKING",
   "CUSTOM_KEYWORD", "FACE", "LICENSE_PLATE", "QR_CODE", "BARCODE",
 ];
+const COUNTRIES = ["TN", "FR", "DE", "US"] as const;
 const FIELD = "mt-1 block w-full rounded-lg border border-line bg-raised px-3 py-2 placeholder:text-muted";
 const slug = (name: string) => name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "policy";
 const lines = (text: string) => [...new Set(text.split("\n").map((l) => l.trim()).filter(Boolean))];
 
 export function Policies() {
   const { t, policies, prefs, setPrefs, refresh } = useApp();
-  const [draft, setDraft] = useState<{ policy: Policy; keywords: string; domains: string } | null>(null);
+  const [draft, setDraft] = useState<{ policy: Policy; keywords: string; domains: string; labels: string; identifiers: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null);
 
   const edit = (p: Policy, copy: boolean) => setDraft({
     policy: copy ? { ...p, id: "", name: `${p.name} (custom)`.slice(0, 60), builtin: false } : p,
     keywords: (p.keywords ?? []).join("\n"), domains: (p.internal_domains ?? []).join("\n"),
+    labels: (p.labels ?? []).join("\n"), identifiers: (p.identifiers ?? []).join("\n"),
   });
   const attempt = async (work: () => Promise<unknown>) => {
     setError(null);
@@ -40,7 +42,8 @@ export function Policies() {
   };
   const save = () => draft && attempt(async () => {
     const id = draft.policy.id || freeId(slug(draft.policy.name));
-    const saved = await api.savePolicy({ ...draft.policy, id, keywords: lines(draft.keywords), internal_domains: lines(draft.domains) });
+    const saved = await api.savePolicy({ ...draft.policy, id, keywords: lines(draft.keywords), internal_domains: lines(draft.domains),
+      labels: lines(draft.labels), identifiers: lines(draft.identifiers) });
     setPrefs({ policy: saved.id });
     setDraft(null);
   });
@@ -95,6 +98,23 @@ export function Policies() {
                   <textarea rows={4} value={draft.keywords} onChange={(e) => setDraft({ ...draft, keywords: e.target.value })} placeholder="Project Bluebird" className={FIELD} /></label>
                 <label className="block text-sm">Internal domains, one per line
                   <textarea rows={4} value={draft.domains} onChange={(e) => setDraft({ ...draft, domains: e.target.value })} placeholder="intranet.example.com" className={FIELD} /></label>
+                <label className="block text-sm">{t("options.labels")}, one per line
+                  <textarea rows={3} value={draft.labels} onChange={(e) => setDraft({ ...draft, labels: e.target.value })} placeholder="Badge no." className={FIELD} />
+                  <span className="text-xs text-muted">{t("options.labels_hint")}</span></label>
+                <label className="block text-sm">{t("options.identifiers")}, one per line
+                  <textarea rows={3} value={draft.identifiers} onChange={(e) => setDraft({ ...draft, identifiers: e.target.value })} placeholder="EMP-####" className={FIELD} />
+                  <span className="text-xs text-muted">{t("options.identifiers_hint")}</span></label>
+                <fieldset className="text-sm sm:col-span-2">
+                  <legend>{t("options.countries")}</legend>
+                  <div className="mt-1 flex flex-wrap gap-4">{COUNTRIES.map((c) => {
+                    const chosen = draft.policy.countries ?? [];
+                    return <label key={c} className="flex items-center gap-2"><input type="checkbox" className="size-4 accent-(--accent)" checked={!chosen.length || chosen.includes(c)}
+                      onChange={(e) => {
+                        const next = e.target.checked ? [...chosen, c] : (chosen.length ? chosen : COUNTRIES).filter((x) => x !== c);
+                        set({ countries: next.length === COUNTRIES.length ? [] : next });
+                      }} />{t(`country.${c}`)}</label>;
+                  })}</div>
+                </fieldset>
               </div>
               <fieldset>
                 <legend className="mb-2 text-sm">Priority of each category</legend>

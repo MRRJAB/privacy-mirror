@@ -10,7 +10,7 @@ from collections import Counter
 from collections.abc import Iterator
 from dataclasses import replace
 
-from app.detectors.document import Segment, Span, TextDocument
+from app.detectors.document import Span, TextDocument
 from app.models.schemas import Category as C
 from app.models.schemas import ConfidenceKind as K
 
@@ -37,33 +37,13 @@ _TOKENS_RAW: list[tuple[C, str, float, str]] = [
     (C.CONNECTION_STRING,
      r"(?i)\b(?:server|data source|host)=[^;\n]{1,200};[^\n]{0,300}?(?:password|pwd)=[^;\n]{1,200};?",
      0.97, "Connection string containing a password"),
-    (C.SECRET_URL,
-     r"https?://[^\s\"'<>]{1,2000}?[?&](?:(?:access|auth|api|refresh|id)?[_\-]?(?:token|key|secret|signature|sig|password|pwd)"
+    (C.SECRET_URL,  # 7 and |: how OCR reads the question mark
+     r"https?://[^\s\"'<>]{1,2000}?[?&7|](?:(?:access|auth|api|refresh|id)?[_\-]?(?:token|key|secret|signature|sig|password|pwd)"
      r"|code|X-Amz-Signature)=[^\s\"'<>&]{6,}[^\s\"'<>]*",
      0.95, "URL carrying a credential in its query string"),
     (C.SECRET_URL, r"https://hooks\.slack\.com/services/[A-Za-z0-9/]{20,}", 0.97, "Slack webhook URL"),
 ]
 _TOKENS = [(c, re.compile(p), conf, why) for c, p, conf, why in _TOKENS_RAW]
-
-# Labels are matched on the shadow text, where "_" and "-" read as spaces and 0/1 read as O/I.
-_LABEL_TAIL = r"[\"'`]?(?P<sep>[ \t]{0,2}(?::=|=>|[:=])[ \t]{0,24}|[ \t]{2,24})"
-_LABELS_RAW: list[tuple[C, str, float, str]] = [
-    (C.PASSWORD,
-     r"(?:password|passwd|passphrase|passcode|pwd|mot de passe|passwort|kennwort|contrase[ñn]a|كلمة المرور|كلمة السر"
-     r"|\bpin(?: code)?)",
-     0.92, "Value assigned to a password label"),
-    # "pass" and "pw" are also ordinary words: _labelled asks for a separator and a mixed value.
-    (C.PASSWORD, r"(?<![a-z])(?:pass|pw)", 0.85, "Value assigned to a password label"),
-    (C.API_KEY,
-     r"(?:api ?key|secret ?access ?key|secret ?key|access ?key(?: id)?|encryption ?key|signing ?key|private ?key"
-     r"|app ?key|license ?key|secret)",
-     0.9, "Value assigned to an API key or secret label"),
-    (C.SESSION_ID, r"(?:session ?id|sess ?id|jsessionid|phpsessid|connect\.sid|session ?token|\bsession)",
-     0.85, "Session identifier"),
-    (C.ACCESS_TOKEN, r"(?:token|auth ?key|credentials?)", 0.88, "Value assigned to a token label"),
-]
-_LABELS = [(c, re.compile(p + _LABEL_TAIL, re.I), conf, why) for c, p, conf, why in _LABELS_RAW]
-_SHORT_LABEL = re.compile(r"(?:pass|pw)\W", re.I)
 
 # Credentials given to a command: only the group "v" is reported.
 _COMMANDS: list[tuple[C, re.Pattern[str], str]] = [
@@ -109,47 +89,6 @@ def entropy(value: str) -> float:
 def looks_random(value: str) -> bool:
     mixed = any(c.islower() for c in value) and any(c.isupper() for c in value)
     return mixed and sum(c.isdigit() for c in value) >= 3 and value.count("/") <= 2 and entropy(value) > 3.9
-
-
-def _value_end(doc: TextDocument, seg: Segment, start: int) -> int:
-    """A credential may contain spaces once read by OCR: quoted values end at the quote, others at a clear break."""
-    text = doc.text[start : seg.end]
-    if text[:1] and text[0] in "\"'`":
-        close = text.find(text[0], 1)
-        return start + (close if close > 0 else len(text))
-    stop = re.search(r"\s{2,}|[;,]\s|\s#\s|\s(?=[A-Z][A-Z0-9_]{3,}=)|\s-{1,2}[a-z]", text)
-    return start + (stop.start() if stop else len(text))
-
-
-def _labelled(doc: TextDocument) -> Iterator[Span]:
-    for category, rx, conf, why in _LABELS:
-        for m in rx.finditer(doc.shadow):
-            start = m.end()
-            seg = doc.segment_at(start)
-            if seg is None:
-                continue
-            end = _value_end(doc, seg, start)
-            if doc.text[start] in "\"'`":
-                start += 1
-            value = doc.text[start:end].strip()
-            if len(value) < 4 or _NOT_A_VALUE.match(value):
-                continue
-            compact = value.replace(" ", "")
-            credential_like = any(c.isdigit() or not c.isalnum() for c in compact)
-            explicit = bool(m.group("sep").strip())
-            if not explicit and "-" in doc.text[m.start("sep") : m.end("sep")]:
-                continue  # "--token $TOKEN --password ...": the dashes start the next option
-            # Prose ("token: expires every hour") is not a credential; a short passphrase after "password:" may be.
-            if len(value.split()) > (4 if category is C.PASSWORD else 2) and not looks_random(compact):
-                continue
-            if _SHORT_LABEL.match(doc.shadow, m.start()) and not (
-                    explicit and len(value) >= 6 and " " not in value and any(c.isdigit() for c in compact) and any(c.isalpha() for c in compact)):
-                continue
-            if not explicit and not credential_like:
-                continue
-            if category is not C.PASSWORD and not (credential_like and len(value) >= 8):
-                continue
-            yield Span(start, start + len(value), category, conf if explicit else conf - 0.2, K.CONTEXT, SOURCE, why)
 
 
 def _pem(doc: TextDocument) -> Iterator[Span]:
@@ -210,9 +149,13 @@ def _commands(doc: TextDocument) -> Iterator[Span]:
                 yield Span(m.start("v"), m.end("v"), category, 0.9, K.CONTEXT, SOURCE, why)
 
 
+# The end of a value, on its own line: no blank, no assignment, and a sign or a digit that a word would not have.
+_REST = re.compile(r"(?=[^\s\"'`=]{0,200}[\d./:@\-_])[^\s\"'`=]{2,200}(?=[\"'`][;,]?(?:\s|$)|$)(?<![:.])")
+
+
 def _follow_wrap(doc: TextDocument, span: Span, starts: frozenset[int]) -> Span:
     """Extend a token that wraps at the edge of a terminal or chat bubble."""
-    end = span.end
+    end, edge = span.end, max((s.x1 for s in doc.segments), default=0)
     while (seg := doc.segment_at(end - 1)) is not None and end >= seg.end:
         width = seg.x1 - seg.x0
         below = next((s for s in doc.row(seg.row + 1) if abs(s.x0 - seg.x0) < width), None)
@@ -221,6 +164,10 @@ def _follow_wrap(doc: TextDocument, span: Span, starts: frozenset[int]) -> Span:
             break
         body = doc.segment_text(below)
         # "=" is only base64 padding at the very end; anywhere else the line is a new assignment.
+        rest = _REST.match(body)
+        if rest and seg.x1 >= 0.92 * edge and (below.x1 - below.x0) < 0.6 * width and (rest.end() > 1):
+            end = below.start + rest.end()  # the line was full: "...@db.exampl" goes on with "e.net:3306/shop"
+            break
         if not _BLOB_LINE.fullmatch(body) or not any(c.isdigit() for c in body) or "=" in body.rstrip("="):
             break
         end = below.end
@@ -231,7 +178,6 @@ def detect(doc: TextDocument) -> list[Span]:
     out = list(_pem(doc))
     for category, rx, conf, why in _TOKENS:
         out.extend(Span(m.start(), m.end(), category, conf, K.PATTERN, SOURCE, why) for m in rx.finditer(doc.text))
-    out.extend(_labelled(doc))
     out.extend(_commands(doc))
     out.extend(_in_sentences(doc))
     for m in GENERIC.finditer(doc.text):

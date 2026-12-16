@@ -24,7 +24,7 @@ git add . ; git status              # no data, no .env, no model, nothing from r
 ## 3. Repository and website
 
 ```powershell
-git commit -m "Privacy Mirror 0.1.0"
+git commit -m "Privacy Mirror 0.2.0"
 git branch -M main
 gh repo create privacy-mirror --public --source . --push --description "Find and mask secrets in a screenshot before you share it. In the browser or on Windows, processed on your own device."
 $repo = gh repo view --json nameWithOwner --jq .nameWithOwner
@@ -38,10 +38,10 @@ The address is `https://<account>.github.io/privacy-mirror/`. The links of the p
 ## 4. Release
 
 ```powershell
-gh release create v0.1.0 release\PrivacyMirror-0.1.0-Windows-x64.zip release\SHA256SUMS.txt --title "Privacy Mirror 0.1.0" --notes-file docs\RELEASE_NOTES.md
+gh release create v0.2.0 release\PrivacyMirror-0.2.0-Windows-x64.zip release\SHA256SUMS.txt --title "Privacy Mirror 0.2.0" --notes-file docs\RELEASE_NOTES.md
 ```
 
-The download button of the website needs this release: its address contains the version of `frontend/package.json`.
+Then put the new version and size in `desktopPackage` (`frontend/vite.site.config.ts`) and run the Pages workflow: the download button points to that release.
 
 ## 5. Settings
 

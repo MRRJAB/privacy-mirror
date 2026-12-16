@@ -25,6 +25,7 @@ playwright-report/
 
 # runtime data: never commit what users analyse
 data/
+!backend/tests/data/
 uploads/
 exports/
 tmp/

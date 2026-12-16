@@ -4,8 +4,8 @@
  */
 import type { api as desktop } from "../services/api";
 import type { BoundingBox, Capabilities, Category, Detection, EngineStatus, ImageAnalysis, Policy, RedactionStyle, Schemas, VerificationReport } from "../types";
-import { actionFor, detect, POLICIES, score } from "./detect";
-import { fromOcr, spanBoxes, union, type Box } from "./document";
+import { actionFor, detect, extended, POLICIES, score } from "./detect";
+import { fromOcr, spanBoxes, union, type Box, type Line } from "./document";
 import { hiddenData, typeOf } from "./metadata";
 import * as ocr from "./ocr";
 import rules from "./rules.json";
@@ -49,9 +49,28 @@ const toBox = ([x0, y0, x1, y1]: Box, width: number, height: number): BoundingBo
   return { x, y, width: Math.max(1, Math.min(width, Math.ceil(x1)) - x), height: Math.max(1, Math.min(height, Math.ceil(y1)) - y) };
 };
 
-const analyzeImage: typeof desktop.analyzeImage = async (file, policyId, mode, onEvent, signal) => {
+const LOW = 0.7; // Tesseract is less sure of itself than the desktop engine
+/** Reasons not to trust an empty result. Same meaning as backend/app/engines/detection/reading.py. */
+function limitsOf(lines: Line[]): NonNullable<ImageAnalysis["limits"]> {
+  const words = lines.flatMap((l) => l.words).filter((w) => w.text.length > 2);
+  if (!lines.length) return ["no_text"];
+  const length = words.reduce((n, w) => n + w.text.length, 0);
+  const doubtful = words.filter((w) => w.confidence < LOW).reduce((n, w) => n + w.text.length, 0);
+  return length > 0 && doubtful <= 0.25 * length ? [] : ["low_confidence"];
+}
+const readingOf = (lines: Line[]): ImageAnalysis["reading"] => {
+  const words = lines.flatMap((l) => l.words);
+  const text = words.map((w) => w.text).join("");
+  const size = Math.max(1, text.length);
+  return {
+    lines: lines.length, unread: 0, confidence: words.reduce((sum, w) => sum + w.confidence * w.text.length, 0) / size,
+    scripts: [...(/[A-Za-z]{2}/.test(text) ? ["latin" as const] : []), ...(/[\u0620-\u064A]{2}/.test(text) ? ["arabic" as const] : [])],
+  };
+};
+
+const analyzeImage: typeof desktop.analyzeImage = async (file, policyId, mode, options, onEvent, signal) => {
   const started = performance.now();
-  const policy = POLICIES.find((p) => p.id === policyId) ?? (POLICIES[0] as Policy);
+  const policy = extended(POLICIES.find((p) => p.id === policyId) ?? (POLICIES[0] as Policy), options);
   const cancel = () => void ocr.stop();
   signal.addEventListener("abort", cancel);
   try {
@@ -61,10 +80,10 @@ const analyzeImage: typeof desktop.analyzeImage = async (file, policyId, mode, o
     const stage = (name: string) => onEvent({ type: "stage", stage: name, status: "running" });
     if (!ocr.ready()) stage("load");
     let mark = performance.now();
-    const lines = await ocr.read(canvas, () => {
+    const { lines, partial } = await ocr.read(canvas, () => {
       mark = performance.now();
       stage("ocr");
-    });
+    }, options.script);
     signal.throwIfAborted();
     const engines: EngineStatus[] = [{ name: "ocr", status: "ok", duration_ms: Math.round(performance.now() - mark) }];
     onEvent({ type: "text_regions", boxes: lines.map((l) => l.box) });
@@ -79,7 +98,7 @@ const analyzeImage: typeof desktop.analyzeImage = async (file, policyId, mode, o
       const [x0, y0, x1, y1] = union(boxes);
       return [{
         id: "", category: s.category, confidence: s.confidence, confidence_kind: s.kind, severity: s.severity, source: s.source,
-        explanation: s.explanation, recommended_action: actionFor(s.severity),
+        explanation: s.explanation, entity: s.entity ?? "", recommended_action: actionFor(s.severity),
         // Character positions are estimates and Tesseract draws tight boxes: the mask has to be a little larger.
         bounding_box: toBox([x0 - 0.25 * line, y0 - 0.3 * line, x1 + 0.25 * line, y1 + 0.3 * line], width, height),
       }];
@@ -93,16 +112,36 @@ const analyzeImage: typeof desktop.analyzeImage = async (file, policyId, mode, o
     engines.push({ name: "rules", status: "ok", duration_ms: Math.round(performance.now() - mark) });
     onEvent({ type: "detections", items: detections });
     const metadata = hiddenData(bytes, type);
-    const risk = score([...detections, ...metadata.map((m) => ({ severity: m.severity, confidence: 1 }))]);
+    const limits = [...limitsOf(lines), ...(partial ? ["incomplete" as const] : [])];
+    const reading = readingOf(lines);
+    const risk = score([...detections, ...metadata.map((m) => ({ severity: m.severity, confidence: 1 }))], limits);
     const result: ImageAnalysis = {
       width, height, format: NAMES[type] ?? type, mode, policy_id: policy.id, detections, metadata, engines, context,
       risk: { ...risk, remaining: detections.length }, duration_ms: Math.round(performance.now() - started),
-      warnings: lines.length ? [] : ["No text was read in this picture. Check it yourself."],
+      warnings: reading?.scripts?.includes("arabic") ? ["Arabic is read less reliably in this edition. Check every Arabic line yourself."] : [], limits, reading,
     };
     onEvent({ type: "result", result });
   } finally {
     signal.removeEventListener("abort", cancel);
   }
+};
+
+/** The text of the picture, for the inspection panel. Read again on request: the result of an analysis never holds it. */
+const extractText: typeof desktop.extractText = async (file, script = "auto") => {
+  const { canvas } = await open(file);
+  const { lines } = await ocr.read(canvas, () => undefined, script);
+  const doc = fromOcr(lines);
+  return {
+    text: doc.text, lines: doc.rows.length,
+    items: doc.segments.map((s) => {
+      const words = lines.flatMap((l) => l.words).filter((w) => doc.text.slice(s.start, s.end).includes(w.text) && w.box[0] >= s.x0 - 1 && w.box[2] <= s.x1 + 1 && Math.abs((w.box[1] + w.box[3]) / 2 - s.y) < (s.height ?? 20));
+      const [box] = spanBoxes(doc, s.start, s.end);
+      return {
+        text: doc.text.slice(s.start, s.end), confidence: words.length ? Math.min(...words.map((w) => w.confidence)) : 0,
+        bounding_box: toBox(box ?? [0, 0, 1, 1], canvas.width, canvas.height),
+      };
+    }),
+  };
 };
 
 const encode = (canvas: HTMLCanvasElement, format: string) =>
@@ -170,7 +209,7 @@ const verifyImage: typeof desktop.verifyImage = async (file, options) => {
   const regions = options.regions ?? [];
   const style = options.style ?? "opaque";
   const results: ImageAnalysis[] = [];
-  await analyzeImage(file, options.policy_id ?? "default", options.mode ?? "intelligent", (e) => {
+  await analyzeImage(file, options.policy_id ?? "default", options.mode ?? "intelligent", options.detection ?? {}, (e) => {
     if (e.type === "result") results.push(e.result);
   }, new AbortController().signal);
   const [analysis] = results;
@@ -197,8 +236,10 @@ const verifyImage: typeof desktop.verifyImage = async (file, options) => {
       detail: kept.length ? `Metadata remains: ${kept.join(", ")}` : "No EXIF, XMP, IPTC, date or comment block in the file.",
     },
   ];
+  if (analysis.limits?.length && !(analysis.limits.length === 1 && analysis.limits[0] === "no_text"))
+    checks.push({ name: "reading", status: "warn", detail: "Part of the remaining text could not be read well: look at it yourself." });
   return {
-    checks, residual, metadata: analysis.metadata, risk: score(residual),
+    checks, residual, metadata: analysis.metadata, risk: score(residual, analysis.limits),
     disclaimer: "Automated verification is an additional control, not a guarantee. Review the file before sharing it.",
   };
 };
@@ -206,7 +247,7 @@ const verifyImage: typeof desktop.verifyImage = async (file, options) => {
 const CAPABILITIES: Capabilities = {
   version: __APP_VERSION__, platform: "web",
   capabilities: [
-    { name: "ocr", available: true, required: true, detail: "Tesseract.js, English, in this browser" },
+    { name: "ocr", available: true, required: true, detail: "Tesseract.js, Latin alphabets and Arabic, in this browser" },
     { name: "rules", available: true, required: true, detail: "Secrets, personal and financial patterns" },
   ],
   modes: { fast: true, intelligent: true, advanced: false },
@@ -216,6 +257,6 @@ const CAPABILITIES: Capabilities = {
 export const api = {
   capabilities: () => Promise.resolve(CAPABILITIES),
   policies: () => Promise.resolve(POLICIES),
-  risk: (body: Schemas["RiskRequest"]) => Promise.resolve(score(body.remaining ?? [])),
-  analyzeImage, redactImage, verifyImage,
+  risk: (body: Schemas["RiskRequest"]) => Promise.resolve(score(body.remaining ?? [], body.limits)),
+  analyzeImage, redactImage, verifyImage, extractText,
 } satisfies Partial<typeof desktop>;

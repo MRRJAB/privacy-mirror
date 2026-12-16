@@ -42,7 +42,7 @@ def test_detect_protect_verify(policy, no_network, fg, bg, size):
     assert all(d.bounding_box.y < 180 for d in analysis.detections), "the harmless last line must stay visible"
     output, regions = protect(data, analysis)
     report = verify_image(output, VerificationRequest(regions=regions), policy)
-    assert [c.status for c in report.checks] == ["pass"] * 4, report.checks
+    assert [c.status for c in report.checks] == ["pass"] * 5, report.checks
     assert report.risk.score == 0
 
 

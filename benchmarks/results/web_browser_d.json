@@ -1,24 +1,24 @@
 {
  "edition": "web",
  "set": "browser_d",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "browser": "msedge 159.0.4402.55",
  "os": "Windows-11-10.0.26300-SP0",
  "pictures": 14,
  "entities": 40,
- "detected": 33,
- "missed": 7,
+ "detected": 37,
+ "missed": 3,
  "false_positives": 0,
  "precision": 1.0,
- "recall": 0.825,
- "f1": 0.9041,
- "miss_rate": 0.175,
+ "recall": 0.925,
+ "f1": 0.961,
+ "miss_rate": 0.075,
  "critical_entities": 9,
  "critical_recall": 1.0,
  "critical_fully_hidden": 1.0,
- "mean_iou": 0.8036,
- "effective_coverage": 0.8295,
- "fully_hidden": 0.825,
+ "mean_iou": 0.8252,
+ "effective_coverage": 0.9276,
+ "fully_hidden": 0.925,
  "negative_images": 4,
  "negative_images_with_alert": 0,
  "false_positive_rate": 0.0,
@@ -73,7 +73,7 @@
   },
   "PERSON_NAME": {
    "n": 13,
-   "recall": 0.4615
+   "recall": 0.7692
   },
   "PHONE": {
    "n": 3,
@@ -91,14 +91,14 @@
  "recall_by_difficulty": {
   "browser": {
    "n": 40,
-   "recall": 0.825
+   "recall": 0.925
   }
  },
  "false_positives_by_category": {},
- "values_visible_after_export": 7,
+ "values_visible_after_export": 3,
  "critical_values_visible_after_export": 0,
  "latency_ms": {
-  "median": 1142,
-  "max": 2178
+  "median": 1364,
+  "max": 3906
  }
 }

@@ -6,6 +6,7 @@ import queue
 import shutil
 import sys
 from collections.abc import AsyncIterator
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -23,9 +24,12 @@ from app.core.logging import describe_exception
 from app.core.security import SESSION_TOKEN
 from app.core.tempfiles import remove_workspace
 from app.detectors.contextual import llm
+from app.detectors.ocr.arabic import arabic_reader
+from app.detectors.ocr.layout import document_from_ocr
 from app.detectors.pii import ner
 from app.detectors.vision import faces
 from app.engines.detection.image_engine import analyze_image, ocr_engine
+from app.engines.detection.reading import read_lines
 from app.engines.redaction.image import encode, redact_pixels
 from app.engines.risk.score import score
 from app.engines.verification.image import verify_image
@@ -33,6 +37,7 @@ from app.models.schemas import (
     Capabilities,
     Capability,
     Component,
+    DetectionOptions,
     ErrorBody,
     ExtractedText,
     Health,
@@ -43,6 +48,7 @@ from app.models.schemas import (
     Policy,
     RiskRequest,
     RiskScore,
+    Script,
     Session,
     Setup,
     StatsSummary,
@@ -96,7 +102,8 @@ def capabilities() -> Capabilities:
     face, names, video = faces.available(), ner.available(), ffmpeg.available()
     missing = "Not installed. Add it in Settings."
     items = [
-        Capability(name="ocr", available=ocr_engine.available(), required=True, detail="RapidOCR, PP-OCRv6 small, CPU"),
+        Capability(name="ocr", available=ocr_engine.available(), required=True, detail="RapidOCR, PP-OCRv6 small, CPU. Latin alphabets"),
+        Capability(name="arabic", available=arabic_reader.available(), required=False, detail="PP-OCRv5 Arabic, for lines in Arabic"),
         Capability(name="rules", available=True, required=True, detail="Secrets, personal and financial patterns"),
         Capability(name="context", available=True, required=False, detail="Labels, columns and document domain"),
         Capability(name="ner", available=names, required=False,
@@ -150,27 +157,29 @@ def quit_application(request: Request) -> Response:
 # --- images ---------------------------------------------------------------------------------------------------------
 @router.post("/images/analyze", tags=["images"])
 async def images_analyze(file: Upload, policy_id: Annotated[str, Form()] = "default",
-                         mode: Annotated[Mode, Form()] = Mode.INTELLIGENT) -> ImageAnalysis:
-    data, policy = await file.read(), get_store().policy(policy_id)
-    result, _ = await run_in_threadpool(analyze_image, data, policy, mode, CancelToken(settings.analysis_timeout_s))
+                         mode: Annotated[Mode, Form()] = Mode.INTELLIGENT,
+                         options: Annotated[str, Form(description="DetectionOptions as JSON")] = "{}") -> ImageAnalysis:
+    data, policy, extra = await file.read(), get_store().policy(policy_id), _options(DetectionOptions, options)
+    result, _ = await run_in_threadpool(partial(analyze_image, data, policy, mode, CancelToken(settings.analysis_timeout_s), options=extra))
     get_store().record_analysis("image", result.detections, result.duration_ms)
     return result
 
 
 @router.post("/images/analyze/stream", tags=["images"], response_class=StreamingResponse)
 async def images_analyze_stream(file: Upload, policy_id: Annotated[str, Form()] = "default",
-                                mode: Annotated[Mode, Form()] = Mode.INTELLIGENT) -> StreamingResponse:
+                                mode: Annotated[Mode, Form()] = Mode.INTELLIGENT,
+                                options: Annotated[str, Form(description="DetectionOptions as JSON")] = "{}") -> StreamingResponse:
     """Same analysis as /images/analyze, as newline-delimited JSON events emitted while the detectors run.
 
     Closing the connection cancels the analysis.
     """
-    data, policy = await file.read(), get_store().policy(policy_id)
+    data, policy, extra = await file.read(), get_store().policy(policy_id), _options(DetectionOptions, options)
     token = CancelToken(settings.analysis_timeout_s)
     events: queue.Queue[dict[str, Any] | None] = queue.Queue()
 
     def work() -> None:
         try:
-            result, _ = analyze_image(data, policy, mode, token, events.put)
+            result, _ = analyze_image(data, policy, mode, token, events.put, options=extra)
             get_store().record_analysis("image", result.detections, result.duration_ms)
             events.put({"type": "result", "result": result.model_dump(mode="json")})
         except PrivacyMirrorError as exc:
@@ -216,22 +225,22 @@ async def images_verify(file: Upload, options: Annotated[str, Form(description="
 
 
 @router.post("/images/extract-text", tags=["images"])
-async def images_extract_text(file: Upload) -> ExtractedText:
-    """Local OCR only: used to bring a screenshot into the AI firewall."""
+async def images_extract_text(file: Upload, script: Annotated[Script, Form()] = "auto") -> ExtractedText:
+    """Local OCR only: for the text inspection panel, and to bring a screenshot into the AI firewall. Nothing is kept."""
     data = await file.read()
 
     def work() -> ExtractedText:
-        from app.detectors.ocr.layout import document_from_ocr
-
-        doc = document_from_ocr(ocr_engine.read(load_image(data).pixels))
-        return ExtractedText(text=doc.text, lines=len(doc.rows()))
+        pixels = load_image(data).pixels
+        lines = ocr_engine.read(pixels, script)
+        doc = document_from_ocr(lines)
+        return ExtractedText(text=doc.text, lines=len(doc.rows()), items=read_lines(lines, pixels.shape[1], pixels.shape[0]))
 
     return await run_in_threadpool(work)
 
 
 @router.post("/risk", tags=["images"])
 def risk(request: RiskRequest) -> RiskScore:
-    return score(request.remaining, request.engines, request.metadata)
+    return score(request.remaining, request.engines, request.metadata, request.limits)
 
 
 # --- text -----------------------------------------------------------------------------------------------------------

@@ -80,9 +80,9 @@
       <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <h2 class="text-3xl font-semibold tracking-tight">What it looks for</h2>
         <dl class="mt-8 grid gap-x-14 gap-y-6 md:grid-cols-2">
-          <div class="border-t border-line pt-4"><dt class="font-medium">Credentials</dt><dd class="mt-1 text-muted">API keys and tokens of common services, JSON Web Tokens, private keys, connection strings, passwords next to a label or in a command.</dd></div>
-          <div class="border-t border-line pt-4"><dt class="font-medium">Money</dt><dd class="mt-1 text-muted">IBANs and payment cards, verified with their checksum. Balances and salaries when a label or a column says so.</dd></div>
-          <div class="border-t border-line pt-4"><dt class="font-medium">People</dt><dd class="mt-1 text-muted">E-mail addresses, phone numbers, postal addresses, birth dates, identity numbers, and names when something around them helps.</dd></div>
+          <div class="border-t border-line pt-4"><dt class="font-medium">Credentials</dt><dd class="mt-1 text-muted">API keys and tokens of common services, JSON Web Tokens, private keys, connection strings. Passwords, PIN and recovery codes next to a label, in English, French, German or Arabic.</dd></div>
+          <div class="border-t border-line pt-4"><dt class="font-medium">Money</dt><dd class="mt-1 text-muted">IBANs, Tunisian and French bank details and payment cards, verified with their check digits. Balances and salaries when a label or a column says so.</dd></div>
+          <div class="border-t border-line pt-4"><dt class="font-medium">People</dt><dd class="mt-1 text-muted">E-mail addresses, phone numbers, postal addresses, birth dates, names. Identity, passport, tax, health and employee numbers when a label says what they are.</dd></div>
           <div class="border-t border-line pt-4"><dt class="font-medium">Work</dt><dd class="mt-1 text-muted">Internal host names, private IP addresses, confidentiality markings, client and project names next to their label.</dd></div>
         </dl>
       </section>
@@ -96,15 +96,15 @@
               <thead><tr><th scope="col"><span class="sr-only">Function</span></th><th scope="col" class="pb-3 font-semibold">Web</th><th scope="col" class="pb-3 font-semibold">Desktop</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Runs on</th><td>A recent browser. Tested with Edge and Chrome on Windows 11</td><td>Windows 11, 64 bits</td></tr>
-                <tr><th scope="row">To start</th><td>7 MB loaded by the page</td><td>128 MB ZIP file, no installation</td></tr>
+                <tr><th scope="row">To start</th><td>10 MB loaded by the page, up to 6 more for Arabic</td><td>%PACKAGE_SIZE% ZIP file, no installation</td></tr>
                 <tr><th scope="row">Screenshots: detect, edit, mask, compare, verify</th><td>Yes</td><td>Yes</td></tr>
-                <tr><th scope="row">Text recognition</th><td>Tesseract, English model</td><td>PP-OCRv6, better on small and accented text</td></tr>
+                <tr><th scope="row">Text recognition</th><td>Tesseract. English, French, German. Arabic is partial</td><td>PP-OCR. English, French, German. Arabic is weaker</td></tr>
                 <tr><th scope="row">Names of people</th><td>Common first names, titles and labels</td><td>Also a multilingual language model (optional download)</td></tr>
                 <tr><th scope="row">Faces, QR codes and barcodes</th><td>No. Draw a mask</td><td>Yes</td></tr>
                 <tr><th scope="row">Screen recordings</th><td>No</td><td>Yes, slowly (FFmpeg, optional download)</td></tr>
                 <tr><th scope="row">AI prompts: replace values by placeholders</th><td>No</td><td>Yes</td></tr>
                 <tr><th scope="row">Protected copy of a live window</th><td>No</td><td>Experimental</td></tr>
-                <tr><th scope="row">Your own words and priorities</th><td>Six built-in policies</td><td>Six built-in policies and your own</td></tr>
+                <tr><th scope="row">Your own words and priorities</th><td>Yes, for one visit. Six built-in policies</td><td>Yes. Six built-in policies and your own</td></tr>
               </tbody>
             </table>
           </div>
@@ -120,12 +120,14 @@
             <tbody>
               <tr><th scope="row" rowspan="2" class="align-top">%T_PICTURES% generated pictures,<br />%T_VALUES% values</th><td>Desktop</td><td>%TD_PRECISION%</td><td>%TD_RECALL%</td><td>%TD_CREDENTIALS%</td><td>%TD_TIME%</td></tr>
               <tr><td>Web</td><td>%TW_PRECISION%</td><td>%TW_RECALL%</td><td>%TW_CREDENTIALS%</td><td>%TW_TIME%</td></tr>
+              <tr><th scope="row" rowspan="2" class="align-top">%F_PICTURES% screens in 4 languages,<br />%F_VALUES% values</th><td>Desktop</td><td>%FD_PRECISION%</td><td>%FD_RECALL%</td><td>%FD_CREDENTIALS%</td><td>%FD_TIME%</td></tr>
+              <tr><td>Web</td><td>%FW_PRECISION%</td><td>%FW_RECALL%</td><td>%FW_CREDENTIALS%</td><td>%FW_TIME%</td></tr>
               <tr><th scope="row" rowspan="2" class="align-top">%D_PICTURES% web pages,<br />%D_VALUES% values</th><td>Desktop</td><td>%DD_PRECISION%</td><td>%DD_RECALL%</td><td>%DD_CREDENTIALS%</td><td>not measured</td></tr>
               <tr><td>Web</td><td>%DW_PRECISION%</td><td>%DW_RECALL%</td><td>%DW_CREDENTIALS%</td><td>%DW_TIME%</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="mt-5 max-w-2xl text-sm text-muted">One laptop, Intel Core i7-13620H, no graphics card, Edge for the web edition, 16 December 2026. The pictures are clean, few, and drawn by the author of the detectors. Real screenshots are more varied: expect lower results. <a class="text-accent underline underline-offset-2" href="%REPO%/blob/main/benchmarks/BENCHMARK_REPORT.md">Method and details</a></p>
+        <p class="mt-5 max-w-2xl text-sm text-muted">One laptop, Intel Core i7-13620H, no graphics card, Edge for the web edition, version 0.2.0, December 2026. Credentials include payment cards. Arabic is the weakest language. The pictures are clean, few, and drawn by the author of the detectors. Real screenshots are more varied: expect lower results. <a class="text-accent underline underline-offset-2" href="%REPO%/blob/main/benchmarks/BENCHMARK_REPORT.md">Method and details</a></p>
       </section>
 
       <section id="privacy" class="scroll-mt-16 border-y border-line bg-surface">
@@ -144,7 +146,7 @@
             <ul class="mt-6 space-y-4 text-muted">
               <li><strong class="font-medium text-ink">It does not find everything.</strong> Look at the result before you share it. A score of 0 means that the checks found nothing, not that the file is safe.</li>
               <li><strong class="font-medium text-ink">It needs context.</strong> A name or a code word alone, without any label, is easily missed.</li>
-              <li><strong class="font-medium text-ink">It depends on reading.</strong> Tiny, blurred, handwritten or tilted text can be missed. The web edition reads Latin letters only.</li>
+              <li><strong class="font-medium text-ink">It depends on reading.</strong> Tiny, blurred, handwritten or tilted text can be missed. The web edition reads Latin letters, and Arabic only partially.</li>
               <li><strong class="font-medium text-ink">It is not a certificate.</strong> It does not make a document compliant with the GDPR or any other rule.</li>
             </ul>
           </div>
@@ -161,9 +163,9 @@
               <li>In Settings, add name recognition (136 MB) and video tools (119 MB) if you need them.</li>
               <li>To stop it, press Quit in Settings. To remove it, delete the folder.</li>
             </ol>
-            <p class="mt-5 text-muted">No administrator right, and no Python or Node.js to install.</p>
+            <p class="mt-5 text-muted">No administrator right, and no Python or Node.js to install. <strong class="font-medium text-ink">%PACKAGE_NOTE%</strong></p>
             <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href="%DOWNLOAD%" class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-medium text-on-accent hover:brightness-110">Download for Windows, 128 MB</a>
+              <a href="%DOWNLOAD%" class="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 font-medium text-on-accent hover:brightness-110">Download %PACKAGE_VERSION% for Windows, %PACKAGE_SIZE%</a>
               <a class="text-sm text-accent underline underline-offset-2" href="%CHECKSUMS%">SHA-256</a>
               <a class="text-sm text-accent underline underline-offset-2" href="%REPO%/releases">All versions</a>
             </div>

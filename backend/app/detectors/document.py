@@ -10,13 +10,13 @@ import re
 from bisect import bisect_right
 from dataclasses import dataclass, field
 
+from app.detectors.folding import fold, western_digits
 from app.models.schemas import Category, ConfidenceKind
 
 Box = tuple[float, float, float, float]  # x0, y0, x1, y1
 SEGMENT_GAP = "   "
 
-# Reading a label must survive OCR confusions: T0KEN -> TOKEN, API-KEY / API_KEY -> API KEY. Length is preserved so
-# that offsets found in the shadow text are valid in the original one.
+# For the words that tell the kind of document. Length is preserved.
 _SHADOW = str.maketrans(
     {"0": "O", "1": "I", "_": " ", "-": " ", "é": "e", "è": "e", "ê": "e", "à": "a", "ß": "s",
      "ä": "a", "ö": "o", "ü": "u", "ç": "c", "É": "E"}
@@ -31,6 +31,8 @@ class Segment:
     x1: float
     row: int
     y: float = 0.0  # vertical centre: pixels for a picture, line number for plain text
+    height: float = 0.0  # of the line, 0 for plain text
+    rtl: bool = False  # Arabic: the next cell is the one to the left
 
 
 @dataclass(frozen=True)
@@ -42,6 +44,7 @@ class Span:
     kind: ConfidenceKind
     source: str
     explanation: str
+    entity: str = ""  # title of the precise type, see spec/entities.json
 
     @property
     def length(self) -> int:
@@ -54,9 +57,12 @@ class TextDocument:
     segments: list[Segment]  # in text order
     char_boxes: list[Box | None] | None = None  # images only, one entry per character
     shadow: str = field(init=False)
+    fold: str = field(init=False)  # what labels are compared with
 
     def __post_init__(self) -> None:
+        self.text = western_digits(self.text)
         self.shadow = self.text.translate(_SHADOW)
+        self.fold = fold(self.text)
         self._starts = [s.start for s in self.segments]
         self._rows: dict[int, list[Segment]] = {}
         for seg in self.segments:
@@ -76,6 +82,15 @@ class TextDocument:
 
     def rows(self) -> list[list[Segment]]:
         return [sorted(v, key=lambda s: s.x0) for _, v in sorted(self._rows.items())]
+
+
+ARABIC = re.compile(r"[\u0600-\u06FF]")
+
+
+def right_to_left(text: str) -> bool:
+    """More Arabic letters than Latin ones."""
+    arabic = len(ARABIC.findall(text))
+    return arabic > sum(c.isalpha() for c in text) - arabic
 
 
 _CELL = re.compile(r"[^\t|]+?(?=\s{2,}|\t|\||$)")

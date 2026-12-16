@@ -26,19 +26,20 @@ await page.evaluate(async ([base, changes]) => {
 const results = [];
 for (const job of JSON.parse(readFileSync(jobsFile, "utf8"))) {
   const data = readFileSync(job.file).toString("base64");
-  results.push(await page.evaluate(async ([id, base64]) => {
+  results.push(await page.evaluate(async ([id, base64, withText]) => {
     const file = new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))]);
     let result = null;
     const t0 = performance.now();
-    await window.engine.analyzeImage(file, "default", "intelligent", (e) => { if (e.type === "result") result = e.result; }, new AbortController().signal);
+    await window.engine.analyzeImage(file, "default", "intelligent", {}, (e) => { if (e.type === "result") result = e.result; }, new AbortController().signal);
     const elapsed = performance.now() - t0;
     const regions = result.detections.map((d) => ({ bounding_box: d.bounding_box, category: d.category }));
     const blob = await window.engine.redactImage(file, { regions, style: "opaque", padding: 3, format: "png" });
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let text = "";
     for (let i = 0; i < bytes.length; i += 30000) text += String.fromCharCode(...bytes.subarray(i, i + 30000));
-    return { id, elapsed, detections: result.detections, exported: btoa(text) };
-  }, [job.id, data]));
+    const read = withText ? (await window.engine.extractText(file)).text : "";
+    return { id, elapsed, detections: result.detections, limits: result.limits, text: read, exported: btoa(text) };
+  }, [job.id, data, job.text ?? false]));
 }
 writeFileSync(outputFile, JSON.stringify({ browser: browser.version(), results }));
 await browser.close();

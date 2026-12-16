@@ -20,9 +20,9 @@ So I built Privacy Mirror: an AI-powered privacy firewall that detects and masks
 Local-first AI. Open source. Zero paid APIs.
 
 What I measured, on 68 synthetic screenshots with 261 sensitive values, on a laptop processor:
-• 92.7 % of the values found, 98.4 % precision
-• rules alone found 48.3 %: context and a small name model made the difference
-• 1.5 seconds per screenshot (median)
+• 96.2 % of the values found, 97.3 % precision
+• 94.1 % on 120 other screens in English, French, German and Arabic
+• 1.2 seconds per screenshot (median)
 
 And what I learned: it is not perfect, and it says so. Real screenshots are messier than synthetic ones. Always look before you share.
 
@@ -39,4 +39,4 @@ What was the worst thing you ever saw in a shared screenshot?
 
 - Replace both links. Put them in the first comment if you prefer.
 - Do not add "100 % secure", "GDPR compliant" or any number that is not in `benchmarks/BENCHMARK_REPORT.md`.
-- If the detectors changed, run the benchmark again and update the three numbers.
+- If the detectors changed, run the benchmark again and update the numbers.

@@ -8,7 +8,7 @@ nothing is extrapolated. Raw data: [results/benchmark_results.json](results/benc
 | | |
 |---|---|
 | Operating system | Windows 11 (10.0.26300) |
-| Processor | Intel Core i7-13620H, 16 logical cores, OCR limited to 4 threads |
+| Processor | Intel64 Family 6 Model 186 Stepping 2, GenuineIntel, 16 logical cores, OCR limited to 4 threads |
 | Memory | 32 GB |
 | GPU | not used (except by Ollama in mode D, which decides on its own) |
 | Python, ONNX Runtime, OpenCV | 3.12.10, 1.32.0, 5.1.0.95 |
@@ -17,7 +17,7 @@ nothing is extrapolated. Raw data: [results/benchmark_results.json](results/benc
 | Faces and codes | YuNet 2023mar, zxing-cpp 3.2.2 |
 | LLM (mode D) | qwen2.5:7b |
 | Dataset | synthetic, seed 2026, `test` split |
-| First analysis, extra time to load the models | 1112 ms |
+| First analysis, extra time to load the models | 1019 ms |
 
 ## Results on the test split
 
@@ -25,19 +25,19 @@ nothing is extrapolated. Raw data: [results/benchmark_results.json](results/benc
 |---|---|---|---|
 | Images | 68 | 68 | 68 |
 | Annotated entities | 261 | 261 | 261 |
-| Precision | 100.0 % | 100.0 % | 98.4 % |
-| Recall | 48.3 % | 61.7 % | 92.7 % |
-| F1 | 65.1 % | 76.3 % | 95.5 % |
-| Missed entities | 135 (51.7 %) | 100 (38.3 %) | 19 (7.3 %) |
+| Precision | 98.3 % | 98.4 % | 97.3 % |
+| Recall | 89.3 % | 95.0 % | 96.2 % |
+| F1 | 93.6 % | 96.7 % | 96.7 % |
+| Missed entities | 28 (10.7 %) | 13 (5.0 %) | 10 (3.8 %) |
 | Recall on credentials and cards | 100.0 % (n=44) | 100.0 % (n=44) | 100.0 % (n=44) |
 | Credentials and cards fully hidden | 100.0 % | 100.0 % | 100.0 % |
-| Sensitive pixels hidden | 48.6 % | 62.2 % | 93.0 % |
-| Entities hidden at 98 % or more | 48.3 % | 61.7 % | 92.7 % |
-| Mean IoU of matches | 0.5936 | 0.583 | 0.5781 |
-| False positives | 0 | 0 | 4 |
+| Sensitive pixels hidden | 89.3 % | 95.3 % | 96.4 % |
+| Entities hidden at 98 % or more | 89.3 % | 95.0 % | 96.2 % |
+| Mean IoU of matches | 0.5804 | 0.576 | 0.5757 |
+| False positives | 4 | 4 | 7 |
 | Harmless pictures with an alert | 0 / 16 | 0 / 16 | 0 / 16 |
-| Latency mean / median / p95 | 1644 ms / 1530 ms / 2988 ms | 1572 ms / 1472 ms / 2978 ms | 1626 ms / 1510 ms / 2967 ms |
-| Peak memory (RSS) | 906 MB | 995 MB | 957 MB |
+| Latency mean / median / p95 | 1408 ms / 1286 ms / 2392 ms | 1238 ms / 1178 ms / 2253 ms | 1324 ms / 1238 ms / 2469 ms |
+| Peak memory (RSS) | 869 MB | 1010 MB | 962 MB |
 
 ![Quality by mode](results/charts/quality_by_mode.png)
 ![Recall by category](results/charts/recall_by_category.png)
@@ -45,32 +45,8 @@ nothing is extrapolated. Raw data: [results/benchmark_results.json](results/benc
 
 ### Categories the full local pipeline (OCR + rules + NER + vision + context) does not fully detect
 
-- `BIC`: 0.0 % of 4
-- `ID_NUMBER`: 50.0 % of 8
-- `PERSON_NAME`: 83.0 % of 59
+- `PERSON_NAME`: 84.8 % of 59
 - `PHONE`: 95.2 % of 21
-
-## Local LLM
-
-Modes C and D measured on the same subset, because mode D is slow.
-
-| | C: OCR + rules + NER + vision + context | D: Mode C + local LLM |
-|---|---|---|
-| Images | 17 | 17 |
-| Annotated entities | 64 | 64 |
-| Precision | 98.3 % | 95.0 % |
-| Recall | 90.6 % | 89.1 % |
-| F1 | 94.3 % | 91.9 % |
-| Missed entities | 6 (9.4 %) | 7 (10.9 %) |
-| Recall on credentials and cards | 100.0 % (n=11) | 90.9 % (n=11) |
-| Credentials and cards fully hidden | 100.0 % | 100.0 % |
-| Sensitive pixels hidden | 91.7 % | 94.8 % |
-| Entities hidden at 98 % or more | 90.6 % | 93.8 % |
-| Mean IoU of matches | 0.5788 | 0.5795 |
-| False positives | 1 | 3 |
-| Harmless pictures with an alert | 0 / 4 | 0 / 4 |
-| Latency mean / median / p95 | 1510 ms / 1484 ms / 2714 ms | 3585 ms / 2765 ms / 6279 ms |
-| Peak memory (RSS) | 937 MB | 940 MB |
 
 ## Video
 
@@ -81,47 +57,109 @@ One synthetic 1280x720 recording with typing, a still part, a scene change and s
 | Frames decoded / read again / identical | 90 / 61 / 29 |
 | Frames showing the secret, not covered by a track | 0 of 60 |
 | Exported frames where OCR can still read the secret | 0 of 90 |
-| Analysis speed | 3.62 frames per second |
-| Export speed | 112.23 frames per second |
+| Analysis speed | 2.91 frames per second |
+| Export speed | 111.83 frames per second |
 
 No frame is skipped. Speed depends on how much of the picture changes: a moving picture is read again at every frame.
 
+## Labelled data in four languages
+
+Made for version 0.2.0 with `benchmarks/field_set.py`: notes, forms, cards, tables, terminals, code, chats and mails drawn by Edge in English,
+French, German and Arabic. Each template is drawn four times with other values, theme, scale, size and compression.
+Credentials and cards count as *critical*. A value is *visible after export* when more than 2 % of its glyph pixels are not replaced.
+
+| Set | Pictures / values | Precision | Recall | F1 | Critical recall | Visible after export | Harmless pictures with an alert | Mean IoU | Median / p95 |
+|---|---|---|---|---|---|---|---|---|---|
+| `eval`, first run, desktop | 204 / 716 | 98.7 % | 93.2 % | 95.8 % | 89.8 % (n=176) | 43 | 0 / 32 | 0.7964 | 915 / 1776 ms |
+| `eval`, first run, web | 204 / 716 | 98.8 % | 91.5 % | 95.0 % | 90.3 % (n=176) | 62 | 0 / 32 | 0.8044 | 1075 / 2149 ms |
+| `eval`, after corrections, desktop | 204 / 716 | 98.7 % | 97.6 % | 98.2 % | 96.0 % (n=176) | 9 | 0 / 32 | 0.7947 | 924 / 1757 ms |
+| `eval`, after corrections, web | 204 / 716 | 98.7 % | 96.0 % | 97.3 % | 93.2 % (n=176) | 26 | 0 / 32 | 0.8056 | 996 / 2137 ms |
+| `final`, first run, desktop | 120 / 408 | 99.7 % | 94.1 % | 96.9 % | 93.8 % (n=96) | 23 | 0 / 24 | 0.7926 | 966 / 1796 ms |
+| `final`, first run, web | 120 / 408 | 99.2 % | 93.4 % | 96.2 % | 87.5 % (n=96) | 27 | 1 / 24 | 0.7958 | 955 / 2507 ms |
+| **`final`, released rules, desktop** | 120 / 408 | 99.7 % | 94.1 % | 96.9 % | 93.8 % (n=96) | 23 | 0 / 24 | 0.7926 | 1012 / 1795 ms |
+| **`final`, released rules, web** | 120 / 408 | 99.2 % | 93.4 % | 96.2 % | 87.5 % (n=96) | 27 | 1 / 24 | 0.7958 | 1053 / 2331 ms |
+
+The misses of `eval` were read after its first run and the rules were corrected, so its second result is optimistic. The templates, labels
+and names of `final` were written afterwards; its misses were never read. After its first run, one rule was corrected because of another picture, a Notepad window
+(a stray mark read before a colon), so everything was measured again. The very first web run on `final` stopped on a crash
+of the browser tab and gave no result. The cause is unknown, and it did not happen again in 140 further pictures.
+
+The target of 95 % recall for clearly labelled critical values was **not reached** on `final`: 93.8 % on desktop, 87.5 % on the web.
+
+### By category, `final`: found, false alerts
+
+| Category | Desktop | Web |
+|---|---|---|
+| `ACCESS_TOKEN` | 8 of 8, 0 | 7 of 8, 0 |
+| `ADDRESS` | 12 of 12, 0 | 12 of 12, 0 |
+| `API_KEY` | 12 of 12, 0 | 12 of 12, 0 |
+| `BANK_ACCOUNT` | 18 of 20, 0 | 20 of 20, 0 |
+| `BIC` | 3 of 4, 0 | 4 of 4, 0 |
+| `CLIENT_NAME` | 4 of 4, 0 | 4 of 4, 0 |
+| `CONNECTION_STRING` | 4 of 4, 0 | 2 of 4, 0 |
+| `CREDIT_CARD` | 12 of 12, 0 | 12 of 12, 0 |
+| `DATE_OF_BIRTH` | 16 of 16, 0 | 16 of 16, 0 |
+| `EMAIL` | 12 of 12, 0 | 11 of 12, 0 |
+| `FINANCIAL_AMOUNT` | 9 of 12, 0 | 10 of 12, 0 |
+| `IBAN` | 4 of 4, 0 | 4 of 4, 0 |
+| `ID_NUMBER` | 53 of 56, 0 | 54 of 56, 0 |
+| `INTERNAL_HOST` | 4 of 4, 0 | 4 of 4, 0 |
+| `MEDICAL` | 16 of 16, 0 | 14 of 16, 1 |
+| `PASSWORD` | 54 of 60, 1 | 51 of 60, 1 |
+| `PERSONAL_DETAIL` | 4 of 4, 0 | 4 of 4, 0 |
+| `PERSON_NAME` | 90 of 92, 0 | 88 of 92, 1 |
+| `PHONE` | 21 of 28, 0 | 24 of 28, 0 |
+| `PROJECT_NAME` | 4 of 4, 0 | 4 of 4, 0 |
+| `REFERENCE` | 8 of 8, 0 | 8 of 8, 0 |
+| `SALARY` | 16 of 16, 0 | 16 of 16, 0 |
+
+### By language, `final`
+
+*Words read* is the share of the words of the picture that the text recognition returned exactly, apart from separators.
+
+| Language | Values | Recall, desktop | Words read, desktop | Recall, web | Words read, web |
+|---|---|---|---|---|---|
+| Arabic | 52 | 88.5 % | 92.5 % | 88.5 % | 88.9 % |
+| German | 60 | 93.3 % | 99.7 % | 91.7 % | 99.0 % |
+| English | 136 | 97.1 % | 98.0 % | 97.1 % | 93.5 % |
+| French | 160 | 93.8 % | 99.9 % | 92.5 % | 99.3 % |
+
 ## Pages rendered by a browser
 
-Made for the final audit with `benchmarks/browser_set.py`: web pages drawn by Edge (other fonts, layouts and wording than the
+Made for the audit of version 0.1.0 with `benchmarks/browser_set.py`, measured again with the current version: web pages drawn by Edge (other fonts, layouts and wording than the
 dataset), default mode. A value is *visible after export* when more than 2 % of its glyph pixels are not replaced in the exported file.
 
 | Set | Pictures / values | Precision | Recall | Credentials and cards | Visible after export | Harmless pages with an alert |
 |---|---|---|---|---|---|---|
-| a, before the audit | 14 / 65 | 96.7 % | 90.8 % | 84.6 % (n=13) | 6 | 0 / 3 |
-| b, before the audit | 12 / 44 | 92.5 % | 84.1 % | 54.5 % (n=11) | 3 | 1 / 3 |
-| a, after. Used for tuning | 14 / 65 | 100.0 % | 98.5 % | 100.0 % (n=13) | 1 | 0 / 3 |
-| b, after the first corrections, details not read yet | 12 / 44 | 97.6 % | 93.2 % | 90.9 % (n=11) | 3 | 1 / 3 |
-| c, new set, details not read yet | 12 / 36 | 100.0 % | 94.4 % | 88.9 % (n=9) | 3 | 0 / 3 |
-| **d, new set, final detectors, never used for tuning** | 14 / 40 | 100.0 % | 92.5 % | 100.0 % (n=9) | 3 | 0 / 4 |
+| a, version 0.1.0 before its audit | 14 / 65 | 96.7 % | 90.8 % | 84.6 % (n=13) | 6 | 0 / 3 |
+| b, version 0.1.0 before its audit | 12 / 44 | 92.5 % | 84.1 % | 54.5 % (n=11) | 3 | 1 / 3 |
+| a, after. Used for tuning | 14 / 65 | 97.0 % | 98.5 % | 100.0 % (n=13) | 1 | 0 / 3 |
+| b, after. Used for tuning | 12 / 44 | 97.8 % | 100.0 % | 100.0 % (n=11) | 0 | 0 / 3 |
+| c. Used for tuning | 12 / 36 | 100.0 % | 97.2 % | 100.0 % (n=9) | 1 | 0 / 3 |
+| **d, new set, final detectors, never used for tuning** | 14 / 40 | 100.0 % | 97.5 % | 100.0 % (n=9) | 1 | 0 / 4 |
 
-Only set d is a fair estimate: the misses of a, b and c were read and corrected after the measurements shown here. The sets are small and written
+Only set d is a fair estimate: the misses of a, b and c were read and corrected. The sets are small and written
 by the same author as the detectors. In set d, one value changes recall by 2.5 points.
 
 ## Privacy Mirror Web
 
-The browser edition has another text recognition (Tesseract.js, English model), the same rules, and no name model, face detector or code
-reader. Measured in Edge with `benchmarks/web_edition.py`, once on each set. It was adjusted on `dev` and on the sets a, b and c only.
+The browser edition has another text recognition (Tesseract.js, English, French, German and Arabic models), the same rules, and no name model, face detector or code
+reader. Measured in Edge with `benchmarks/web_edition.py`, once on each set for each version. It was adjusted on `dev`, on the sets a, b and c, and on the sets `tune` and `eval` above.
 
 | Set | Pictures / values | Precision | Recall | Credentials fully hidden | Visible after export | Harmless pictures with an alert | Median time |
 |---|---|---|---|---|---|---|---|
-| `test` split | 68 / 261 | 97.4 % | 86.6 % | 95.5 % (n=44) | 33 | 0 / 16 | 1.1 s |
-| set d, pages rendered by a browser | 14 / 40 | 100.0 % | 82.5 % | 100.0 % (n=9) | 7 | 0 / 4 | 1.1 s |
+| `test` split | 68 / 261 | 96.4 % | 92.3 % | 97.7 % (n=44) | 19 | 0 / 16 | 1.3 s |
+| set d, pages rendered by a browser | 14 / 40 | 100.0 % | 92.5 % | 100.0 % (n=9) | 3 | 0 / 4 | 1.4 s |
 
 ## Live Shield
 
 | | |
 |---|---|
 | Frames sent / refused | 51 / 0 |
-| New scene, median / maximum | 1317 ms / 2502 ms |
-| Unchanged picture, median | 12.5 ms |
-| Rate on this mix (one new scene out of three frames) | 2.08 frames per second |
-| Rate when every frame is a new scene | 0.76 frames per second |
+| New scene, median / maximum | 1515 ms / 2611 ms |
+| Unchanged picture, median | 13.0 ms |
+| Rate on this mix (one new scene out of three frames) | 1.88 frames per second |
+| Rate when every frame is a new scene | 0.66 frames per second |
 
 This is suitable for slides, documents and code, not for fluid motion. Times exclude the browser and the local socket.
 
@@ -141,7 +179,7 @@ This is suitable for slides, documents and code, not for fluid motion. Times exc
 
 ## Protocol and limits
 
-- Detectors were tuned on the `dev` split, and on the browser sets a, b and c. The `test` split has its own templates, wording, layouts, languages and
+- Detectors were tuned on the `dev` split, on the browser sets a, b and c, and on the labelled sets `tune` and `eval`. The `test` split has its own templates, wording, layouts, languages and
   value pools, and `--details` is refused on it.
 - Both splits come from the same author and the same drawing engine (one font family, clean layouts). Results on real
   screenshots will be lower. No claim is made about real-world recall.

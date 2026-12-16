@@ -1,0 +1,199 @@
+{
+ "edition": "web",
+ "set": "eval",
+ "date": "2026-12-16",
+ "os": "Windows-11-10.0.26300-SP0",
+ "pictures": 204,
+ "entities": 716,
+ "detected": 687,
+ "missed": 29,
+ "false_positives": 9,
+ "precision": 0.9871,
+ "recall": 0.9595,
+ "f1": 0.9731,
+ "miss_rate": 0.0405,
+ "critical_entities": 176,
+ "critical_recall": 0.9318,
+ "critical_fully_hidden": 0.9091,
+ "mean_iou": 0.8056,
+ "effective_coverage": 0.9662,
+ "fully_hidden": 0.8785,
+ "negative_images": 32,
+ "negative_images_with_alert": 0,
+ "false_positive_rate": 0.0,
+ "recall_by_category": {
+  "ACCESS_TOKEN": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "ADDRESS": {
+   "n": 16,
+   "recall": 1.0
+  },
+  "API_KEY": {
+   "n": 24,
+   "recall": 0.9583
+  },
+  "BANK_ACCOUNT": {
+   "n": 36,
+   "recall": 0.9167
+  },
+  "BIC": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "CLIENT_NAME": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "CONNECTION_STRING": {
+   "n": 10,
+   "recall": 0.6
+  },
+  "CREDIT_CARD": {
+   "n": 36,
+   "recall": 1.0
+  },
+  "DATE_OF_BIRTH": {
+   "n": 24,
+   "recall": 1.0
+  },
+  "EMAIL": {
+   "n": 24,
+   "recall": 1.0
+  },
+  "FINANCIAL_AMOUNT": {
+   "n": 12,
+   "recall": 0.8333
+  },
+  "IBAN": {
+   "n": 12,
+   "recall": 1.0
+  },
+  "ID_NUMBER": {
+   "n": 88,
+   "recall": 0.9886
+  },
+  "INTERNAL_HOST": {
+   "n": 8,
+   "recall": 1.0
+  },
+  "JWT": {
+   "n": 6,
+   "recall": 0.6667
+  },
+  "MEDICAL": {
+   "n": 36,
+   "recall": 0.9722
+  },
+  "PASSWORD": {
+   "n": 88,
+   "recall": 0.9432
+  },
+  "PERSONAL_DETAIL": {
+   "n": 12,
+   "recall": 0.9167
+  },
+  "PERSON_NAME": {
+   "n": 148,
+   "recall": 0.9595
+  },
+  "PHONE": {
+   "n": 36,
+   "recall": 0.9167
+  },
+  "PROJECT_NAME": {
+   "n": 4,
+   "recall": 1.0
+  },
+  "REFERENCE": {
+   "n": 36,
+   "recall": 1.0
+  },
+  "SALARY": {
+   "n": 32,
+   "recall": 1.0
+  },
+  "SESSION_ID": {
+   "n": 4,
+   "recall": 1.0
+  }
+ },
+ "recall_by_difficulty": {
+  "card": {
+   "n": 144,
+   "recall": 0.9722
+  },
+  "chat": {
+   "n": 20,
+   "recall": 0.7
+  },
+  "doc": {
+   "n": 84,
+   "recall": 1.0
+  },
+  "form": {
+   "n": 180,
+   "recall": 0.95
+  },
+  "ide": {
+   "n": 27,
+   "recall": 0.8148
+  },
+  "mail": {
+   "n": 32,
+   "recall": 1.0
+  },
+  "notepad": {
+   "n": 104,
+   "recall": 0.9712
+  },
+  "sheet": {
+   "n": 80,
+   "recall": 1.0
+  },
+  "table": {
+   "n": 24,
+   "recall": 1.0
+  },
+  "terminal": {
+   "n": 21,
+   "recall": 0.9048
+  }
+ },
+ "false_positives_by_category": {
+  "CONFIDENTIAL_MARKING": 4,
+  "CONNECTION_STRING": 1,
+  "FINANCIAL_AMOUNT": 4
+ },
+ "values_visible_after_export": 26,
+ "words_read": {
+  "ar": 0.8329,
+  "de": 0.9837,
+  "en": 0.9471,
+  "fr": 0.9792
+ },
+ "recall_by_language": {
+  "ar": {
+   "n": 64,
+   "recall": 0.6875
+  },
+  "de": {
+   "n": 140,
+   "recall": 1.0
+  },
+  "en": {
+   "n": 256,
+   "recall": 0.9648
+  },
+  "fr": {
+   "n": 256,
+   "recall": 1.0
+  }
+ },
+ "latency_ms": {
+  "median": 996,
+  "p95": 2137,
+  "max": 4510
+ }
+}

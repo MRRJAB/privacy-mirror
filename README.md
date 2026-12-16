@@ -21,7 +21,9 @@ It runs on your computer, on the processor alone, with no account, no paid servi
 | Runs on | A recent browser. Tested with Edge and Chrome on Windows 11 | Windows 11, 64 bits. No Python, Node.js or administrator right |
 | Screenshots | Yes, with fewer detectors: no faces, no QR codes, fewer names | Yes |
 | AI prompts, videos, Live Shield, own policies | No | Yes |
-| Recall on the same 68 test pictures | 86.6 % | 92.7 % |
+| Text languages | English, French, German. Arabic is partial | English, French, German. Arabic is weaker |
+| Recall on the same 68 test pictures | 92.3 % | 96.2 % |
+| Recall on 120 screens in four languages | 93.4 % | 94.1 % |
 
 Both process your files on your own device. The start file of the desktop edition is not signed: **Windows refuses it when Smart App
 Control is on.** Keep that protection, and use the web edition or the source code instead. Details:
@@ -44,13 +46,14 @@ Control is on.** Keep that protection, and use the web edition or the source cod
 
 | Analysis | Precision | Recall | F1 | Credentials fully hidden | Median time |
 |---|---|---|---|---|---|
-| OCR + rules | 100.0 % | 48.3 % | 65.1 % | 100.0 % | 1.53 s |
-| OCR + rules + name model | 100.0 % | 61.7 % | 76.3 % | 100.0 % | 1.47 s |
-| **OCR + rules + name model + vision + context** (default) | 98.4 % | 92.7 % | 95.5 % | 100.0 % | 1.51 s |
+| OCR + rules | 98.3 % | 89.3 % | 93.6 % | 100.0 % | 1.29 s |
+| OCR + rules + name model | 98.4 % | 95.0 % | 96.7 % | 100.0 % | 1.18 s |
+| **OCR + rules + name model + vision + context** (default) | 97.3 % | 96.2 % | 96.7 % | 100.0 % | 1.24 s |
 
 **Read these numbers with care.** The pictures are synthetic, clean, few, and drawn by the same author as the detectors.
-Real screenshots are more varied: expect lower results. All 44 credentials were hidden, but 7 % of the values were missed, mostly
-names and identity numbers. On a second set of 14 web pages drawn by a browser, 3 of the 40 values were missed, all of them names. Method, per-category results, video, live and LLM measurements:
+Real screenshots are more varied: expect lower results. On a second set, 120 screens in English, French, German and Arabic that were never used for
+tuning, the desktop edition found 94.1 % of the values and 93.8 % of the passwords, keys and cards. The web edition found 93.4 % and 87.5 %.
+Arabic is the weakest language (88.5 %). Our target of 95 % for clearly labelled credentials was not reached on this set. Method, per-category results, video, live and LLM measurements:
 [benchmarks/BENCHMARK_REPORT.md](benchmarks/BENCHMARK_REPORT.md).
 
 ## Run from the source code
@@ -84,8 +87,9 @@ Only during the installation:
 | Python and npm packages, pinned and checked by hash | about 700 MB on disk | pypi.org, npmjs.com | no |
 | Name recognition model | 135 MB | huggingface.co | yes, asked first |
 | Face detection model | 0.2 MB | github.com | yes, asked first |
+| Arabic text recognition model | 8 MB | modelscope.cn | yes, asked first |
 
-The text recognition models come with the Python package. The models are pinned by SHA-256 and none of them executes
+The other text recognition models come with the Python package. The models are pinned by SHA-256 and none of them executes
 remote code. After that, the application works offline.
 
 ### Optional local language model
@@ -108,14 +112,15 @@ about twice as slow, so it is not the default.
 5. Pixels are overwritten and a new file is encoded from the pixel array, so no metadata or thumbnail can follow.
 6. The exported file is analysed again from scratch.
 
-More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). What is detected, partial or unsupported: [docs/DETECTION.md](docs/DETECTION.md).
 
 ## Know the limits
 
 - **No detector finds everything.** Look at the result before you share it. A score of 0 means that the checks found nothing, not that the file is safe.
 - A value without any context, such as an unlabelled code name, cannot be recognised. Add it to a custom policy.
 - In a recording, a secret typed without a label is recognised only once it is long enough. Its first characters can appear in the frames before.
-- Bank identifier codes (BIC) were missed in the test set, and identity numbers were found half of the time.
+- Identity, passport and account numbers need a label, such as `CIN` or `Compte`. A number alone is not reported, to avoid false alerts.
+- Arabic works with standard fonts. It is weaker than the other languages, and partial in the web edition. Handwriting is not read.
 - A picture turned by 90 degrees is read. A recording or a shared window that is turned is not.
 - Vehicle plates are found only when OCR reads them as text. There is no plate detector for photographs.
 - Blur and pixelation can sometimes be reversed. Use the opaque mask.

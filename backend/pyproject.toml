@@ -1,6 +1,6 @@
 [project]
 name = "privacy-mirror"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first privacy firewall for screenshots, videos and AI prompts"
 requires-python = ">=3.12,<3.14"
 license = "Apache-2.0"
@@ -40,7 +40,7 @@ line-length = 110
 target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
-ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003", "E501"]
+ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003", "E501", "SIM905"]
 [tool.ruff.lint.isort]
 known-first-party = ["app", "tests", "datasets", "benchmarks"]
 [tool.ruff.lint.per-file-ignores]

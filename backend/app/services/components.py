@@ -66,6 +66,11 @@ COMPONENTS: dict[str, Component] = {
               {"": "ner-multilingual/model.onnx"}),
          File(f"{_NER}/vocab.txt", "fe0fda7c425b48c516fc8f160d594c8022a0808447475c1a7c6d6479763f310c",
               {"": "ner-multilingual/vocab.txt"}))),
+    "arabic": Component(
+        "Arabic text", "Reads Arabic in screenshots, videos and shared windows.", "Apache-2.0", "modelscope.cn (RapidAI)", 8,
+        (File("https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/arabic_PP-OCRv5_rec_mobile.onnx",
+              "c1192e632d0baa9146ae5b756a0e635e3dc63c1733737ebfd1629e87144e9295",
+              {"": "ocr-arabic/arabic_PP-OCRv5_rec_mobile.onnx"}),)),
     "faces": Component(
         "Face detection", "Finds faces in pictures, videos and shared windows.", "MIT", "github.com", 0.2,
         (File("https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",

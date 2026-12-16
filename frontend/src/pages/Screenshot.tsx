@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type DragEvent } from "react"
 import { ScoreRing } from "../components/ScoreRing";
 import { Button, IconButton, Notice, PageHeader, Panel, PolicyPicker, Select, SeverityMark, categoryName } from "../components/ui";
 import { CompareSlider } from "../features/studio/CompareSlider";
+import { Certainty, DetectionPanel, Limits, ReadingPanel, type Options } from "../features/studio/DetectionPanels";
 import { ImageCanvas } from "../features/studio/ImageCanvas";
 import { syntheticScreenshot } from "../features/studio/sample";
 import { useStudio, type Format } from "../features/studio/useStudio";
@@ -95,6 +96,7 @@ export function Screenshot() {
       </PageHeader>
       <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label={t("shot.choose")}
         onChange={(e) => { const f = e.target.files?.[0]; if (f) open(f, f.name); e.target.value = ""; }} />
+      <DetectionPanel options={s.options} onChange={s.setOptions} disabled={s.live !== null} />
       {s.error && <div className="mb-4"><Notice kind="error">{s.error}</Notice></div>}
 
       {!s.source || (!s.live && !s.analysis) ? (
@@ -155,9 +157,10 @@ export function Screenshot() {
                       onSelect={setSelected} onCommit={s.commit} onAdded={() => setAdding(false)} />)}
               </div>
             </Panel>
+            {s.analysis && <Limits analysis={s.analysis} />}
             {s.outdated && (
               <Notice kind="warn" action={<Button onClick={() => s.source && open(s.source.file, s.source.name)}>Analyse again</Button>}>
-                These findings come from the previous policy or analysis mode. Analysing again replaces the masks you edited.
+                These findings come from the previous settings. Analysing again replaces the masks you edited.
               </Notice>
             )}
             {s.stale && <Notice kind="warn">You changed the masks or their settings. The protected file is out of date: apply the masks again before you export.</Notice>}
@@ -182,8 +185,9 @@ export function Screenshot() {
                 {(s.live ? s.live.detections.map((d) => ({ id: `${d.category}-${d.bounding_box.x}-${d.bounding_box.y}`, detection: d, masked: true, box: d.bounding_box })) : s.regions).map((r) => (
                   <li key={r.id} data-testid="finding" className={`box-in flex items-start gap-2 py-2.5 ps-4 pe-2 ${selected === r.id ? "bg-raised" : ""}`}>
                     <button type="button" disabled={s.live !== null} className="min-w-0 flex-1 text-start" onClick={() => { setView("edit"); setSelected(r.id); }}>
-                      <span className="flex flex-wrap items-center gap-x-2.5 text-sm font-medium">{categoryName(r.detection?.category ?? "MANUAL")}{r.detection && <SeverityMark severity={r.detection.severity} />}</span>
+                      <span className="flex flex-wrap items-center gap-x-2.5 text-sm font-medium">{r.detection?.entity || categoryName(r.detection?.category ?? "MANUAL")}{r.detection && <SeverityMark severity={r.detection.severity} />}</span>
                       <span className="block text-xs text-muted">{r.detection?.explanation ?? "Area you added by hand"}</span>
+                      {r.detection && <Certainty detection={r.detection} />}
                     </button>
                     {!s.live && (
                       <IconButton label={r.masked ? "Keep this visible" : "Mask this"} onClick={() => s.commit(s.regions.map((x) => (x.id === r.id ? { ...x, masked: !x.masked } : x)))}>
@@ -209,7 +213,7 @@ export function Screenshot() {
                     <option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option>
                   </Select>
                 </Panel>
-                <Details analysis={s.analysis} />
+                <Details analysis={s.analysis} file={s.source.file} script={s.options.script} />
               </>
             )}
           </aside>
@@ -219,7 +223,7 @@ export function Screenshot() {
   );
 }
 
-function Details({ analysis }: { analysis: ImageAnalysis }) {
+function Details({ analysis, file, script }: { analysis: ImageAnalysis; file: Blob; script: Options["script"] }) {
   const { t } = useApp();
   return (
     <Panel className="divide-y divide-line text-sm">
@@ -241,13 +245,13 @@ function Details({ analysis }: { analysis: ImageAnalysis }) {
             {e.detail && <span className="w-full text-xs text-medium">{e.detail}</span>}
           </li>
         ))}</ul>
-        {analysis.warnings?.map((w) => <p key={w} className="mt-2 text-xs text-medium">{w}</p>)}
       </details>
+      <ReadingPanel key={analysis.duration_ms} file={file} analysis={analysis} script={script} />
     </Panel>
   );
 }
 
-const TITLES = { masked_regions: "Masked areas", readable_content: "Readable content", metadata: "Metadata", engines: "Detectors" };
+const TITLES = { masked_regions: "Masked areas", readable_content: "Readable content", metadata: "Metadata", engines: "Detectors", reading: "Reading of the text" };
 
 function Report({ report }: { report: VerificationReport }) {
   return (

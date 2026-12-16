@@ -15,14 +15,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "backend")]
 
-from app.detectors import document  # noqa: E402
+from app.detectors import document, fields, folding  # noqa: E402
 from app.detectors.contextual import rules as context  # noqa: E402
 from app.detectors.pii import ner, patterns, validators  # noqa: E402
 from app.detectors.secrets import patterns as secrets  # noqa: E402
 from app.engines.redaction.image import FILL, LABELS  # noqa: E402
-from app.engines.risk.score import WEIGHT  # noqa: E402
+from app.engines.risk.score import LIMITS, WEIGHT  # noqa: E402
 from app.policies.builtin import BASE_SEVERITY, BUILTIN_POLICIES  # noqa: E402
 
+_UNICODE = {r"[^\W\d_]": r"\p{L}", r"[^\W_]": r"[\p{L}\p{N}]", r"[\W_]": r"[^\p{L}\p{N}]"}
 _SYNTAX = set("^$\\.*+?()[]{}|/")
 
 
@@ -46,12 +47,20 @@ def to_js(pattern: str) -> str:
             if pattern[end] == "^":
                 body.append("^")
                 end += 1
+            # JavaScript needs its own names for the letters of every alphabet, and cannot negate them inside a set.
+            known = next((k for k in _UNICODE if pattern.startswith(k, i)), None)
+            if known:
+                out.append(_UNICODE[known])
+                i, quantified = i + len(known), False
+                continue
             first = True
             while pattern[end] != "]" or first:
                 first = False
                 c = pattern[end]
                 if c == "\\":
                     nxt = pattern[end + 1]
+                    if nxt == "W":
+                        raise ValueError(f"not translated: {pattern[i : end + 3]}")
                     body.append(r"\p{L}\p{N}_" if nxt == "w" else f"\\{nxt}" if nxt.isalnum() or nxt in _SYNTAX or nxt == "-" else nxt)
                     end += 2
                 elif pattern[end + 1] == "-" and pattern[end + 2] != "]":  # a range
@@ -95,31 +104,41 @@ def rx(compiled: re.Pattern[str]) -> list[str]:
 
 
 def build() -> dict:
-    labelled = lambda rules: [[c, rx(label), rx(value), conf, why] for c, label, value, conf, why in rules]  # noqa: E731
     return {
         "shadow": {chr(k): v for k, v in document._SHADOW.items()},
         "secrets": {
             "tokens": [[c, rx(p), conf, why] for c, p, conf, why in secrets._TOKENS],
-            "labels": [[c, rx(p), conf, why] for c, p, conf, why in secrets._LABELS],
             "commands": [[c, rx(p), why] for c, p, why in secrets._COMMANDS],
             **{name: rx(getattr(secrets, attr)) for name, attr in {
-                "shortLabel": "_SHORT_LABEL", "notAValue": "_NOT_A_VALUE", "pemBegin": "PEM_BEGIN", "pemEnd": "PEM_END",
-                "blobLine": "_BLOB_LINE", "generic": "GENERIC", "integrity": "_INTEGRITY", "version": "_VERSION",
+                "notAValue": "_NOT_A_VALUE", "pemBegin": "PEM_BEGIN", "pemEnd": "PEM_END",
+                "blobLine": "_BLOB_LINE", "rest": "_REST", "generic": "GENERIC", "integrity": "_INTEGRITY", "version": "_VERSION",
                 "ipv4": "IPV4", "internalHost": "INTERNAL_HOST", "spoken": "_SPOKEN", "hanging": "_HANGING"}.items()},
         },
         "pii": {
             **{name: rx(getattr(patterns, name.upper())) for name in
-               ("email", "email_cut", "iban", "card", "phone", "us_ssn", "nir", "plate_fr", "address_en", "address_fr", "address_de")},
-            "sep": rx(patterns._SEP), "labelled": labelled(patterns.LABELLED), "ibanLengths": validators.IBAN_LENGTHS,
+               ("email", "email_cut", "iban", "card", "phone", "us_ssn", "nir", "plate_fr", "address_en", "address_fr", "address_de", "mf_tn", "rib_tn",
+                "rvnr_de")},
+            "ibanLengths": validators.IBAN_LENGTHS,
         },
         "context": {
-            "fields": labelled(context._FIELD_RULES), "strict": labelled(context._STRICT), "columns": labelled(context._COLUMNS),
-            "otherHeader": rx(context._OTHER_HEADER), "marking": rx(context.MARKING), "roleAccount": rx(context.ROLE_ACCOUNT),
+            "marking": rx(context.MARKING), "roleAccount": rx(context.ROLE_ACCOUNT),
             "domains": {k: rx(v) for k, v in context._DOMAIN_RX.items()},
         },
+        "fields": {
+            "entities": [{"id": e.id, "category": e.category, "title": e.title, "value": e.value, "confidence": e.confidence, "bare": e.bare,
+                          "country": e.country, "check": e.check} for e in fields.ENTITIES.values()],
+            "labels": [[key, entity, fields.NAMES[key], fields.SIZES[key]] for key, entity in fields.LABELS.items()],
+            "shapes": {k: rx(v) for k, v in fields.SHAPES.items()}, "fold": folding.FOLD, "digits": folding.DIGITS,
+            "stop": sorted(fields.STOP), "links": sorted(fields._LINKS), "uses": sorted(fields._USES), "compound": list(fields.COMPOUND), "strong": sorted(fields._STRONG), "wordy": sorted(fields._WORDY), "numeric": sorted(fields.NUMERIC),
+            "maxWords": fields.MAX_WORDS, "maxValue": fields.MAX_VALUE, "countries": sorted(validators.COUNTRIES),
+            "rx": {name: rx(getattr(fields, attr)) for name, attr in {
+                "word": "WORD", "break": "_BREAK", "suffix": "SUFFIX", "tail": "TAIL", "verb": "_VERB", "edge": "_EDGE", "edgeSoft": "_EDGE_SOFT",
+                "noInk": "_NO_INK", "end": "_END", "reference": "_REFERENCE", "town": "_TOWN", "group": "_GROUP", "assignment": "_ASSIGNMENT",
+                "currency": "_CURRENCY", "broken": "_BROKEN", "uri": "_URI", "numero": "_NUMERO", "call": "_CALL", "constant": "_CONSTANT", "owner": "_OWNER", "currencyWord": "_CURRENCY_WORD", "notAnAddress": "_NOT_AN_ADDRESS"}.items()},
+        },
         "names": {"first": sorted(ner.FIRST_NAMES), "ui": sorted(ner._UI), "full": rx(ner.FULL_NAME), "titled": rx(ner.TITLED),
-                  "greeting": rx(ner.GREETING)},
-        "severity": BASE_SEVERITY, "weight": WEIGHT, "labels": LABELS, "fill": FILL,
+                  "greeting": rx(ner.GREETING), "mailbox": rx(ner.MAILBOX)},
+        "severity": BASE_SEVERITY, "weight": WEIGHT, "limits": LIMITS, "labels": LABELS, "fill": FILL,
         "policies": [p.model_dump(mode="json") for p in BUILTIN_POLICIES.values()],
     }
 
@@ -132,6 +151,7 @@ def parity() -> list[dict]:
     from app.engines.detection.fusion import merge_spans
     from datasets.generator.templates import TEMPLATES
     from datasets.generator.values import Values
+    from tests.test_fields import CASES, QUIET, TABLES
 
     texts = []
     for split in ("dev",):
@@ -148,13 +168,14 @@ def parity() -> list[dict]:
         "Strictly confidential\nProject: Bluebird\nClient: Acme Corp\nDiagnosis: asthma", "Call 0612345678 or (212) 555-0199",
         "12 rue des Lilas, 75011 Paris", "Kaiserstraße 12, 60311 Frankfurt", "né le 12/04/1985, passport 12AB34567",
     ]
+    texts += [*(c[0] for c in CASES), *QUIET, *TABLES]
     out = []
     for text in texts:
         doc = document_from_text(text)
         original = ner._entities
         ner._entities = lambda _text: []  # rules on names only
         try:
-            spans = patterns.detect(doc) + secrets.detect(doc) + ner.detect(doc) + context.detect(doc)
+            spans = patterns.detect(doc) + secrets.detect(doc) + ner.detect(doc) + fields.detect(doc) + context.detect(doc)
         finally:
             ner._entities = original
         units = lambda i, t=text: len(t[:i].encode("utf-16-le")) // 2  # noqa: E731 - JavaScript counts UTF-16 units

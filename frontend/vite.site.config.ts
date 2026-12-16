@@ -16,10 +16,14 @@ const { version } = JSON.parse(readFileSync(resolve(here, "package.json"), "utf8
 const repository = process.env.PM_REPOSITORY ?? process.env.GITHUB_REPOSITORY ?? "OWNER/privacy-mirror";
 const [owner = "", name = ""] = repository.split("/");
 const site = (process.env.PM_SITE_URL ?? `https://${owner.toLowerCase()}.github.io/${name}/`).replace(/\/?$/, "/");
-const release = `https://github.com/${repository}/releases/download/v${version}`;
+/** The Windows package that can really be downloaded. Change it when a new release is published on GitHub, not before. */
+const desktopPackage = { version: "0.1.0", size: "128 MB" };
+const release = `https://github.com/${repository}/releases/download/v${desktopPackage.version}`;
 const WORDS: Record<string, string> = {
   REPO: `https://github.com/${repository}`, SITE: site, VERSION: version,
-  DOWNLOAD: `${release}/PrivacyMirror-${version}-Windows-x64.zip`, CHECKSUMS: `${release}/SHA256SUMS.txt`,
+  DOWNLOAD: `${release}/PrivacyMirror-${desktopPackage.version}-Windows-x64.zip`, CHECKSUMS: `${release}/SHA256SUMS.txt`,
+  PACKAGE_VERSION: desktopPackage.version, PACKAGE_SIZE: desktopPackage.size,
+  PACKAGE_NOTE: desktopPackage.version === version ? "" : `The Windows package is still version ${desktopPackage.version}, without the new detection of version ${version}. Use the web edition for it.`,
 };
 
 /** The published numbers come from the measurement files, so that the page cannot drift away from them. */
@@ -41,6 +45,10 @@ publish("TD", desktop);
 publish("TW", test);
 publish("DD", result("browser_set_d.json"));
 publish("DW", pages);
+const [finalDesktop, finalWeb] = [result("fields_final_desktop.json"), result("fields_final_web.json")];
+Object.assign(WORDS, { F_PICTURES: String(finalWeb.pictures), F_VALUES: String(finalWeb.entities) });
+publish("FD", finalDesktop);
+publish("FW", finalWeb);
 
 /** Files served as they are: the OCR engine from the pinned npm packages, the recorded demo, the pictures. */
 function assets(): Plugin {
@@ -54,7 +62,8 @@ function assets(): Plugin {
       copyFileSync(resolve(packages, "tesseract.js/dist/worker.min.js"), resolve(ocr, "worker.min.js"));
       for (const variant of ["lstm", "simd-lstm", "relaxedsimd-lstm"])
         copyFileSync(resolve(packages, `tesseract.js-core/tesseract-core-${variant}.wasm.js`), resolve(ocr, `tesseract-core-${variant}.wasm.js`));
-      copyFileSync(resolve(packages, "@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz"), resolve(ocr, "eng.traineddata.gz"));
+      for (const language of ["eng", "fra", "deu", "ara"])
+        copyFileSync(resolve(packages, `@tesseract.js-data/${language}/4.0.0_best_int/${language}.traineddata.gz`), resolve(ocr, `${language}.traineddata.gz`));
       copyFileSync(resolve(packages, "tesseract.js-core/LICENSE"), resolve(ocr, "LICENSE-Apache-2.0.txt"));
       cpSync(resolve(here, "../demo"), resolve(out, "demo"), { recursive: true });
       copyFileSync(resolve(here, "public/favicon.svg"), resolve(out, "favicon.svg"));

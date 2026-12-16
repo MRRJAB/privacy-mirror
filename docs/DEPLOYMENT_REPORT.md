@@ -1,6 +1,6 @@
 # Deployment report
 
-Version 0.1.0, 2026-12-16. State: **published as a Public Beta.**
+Version 0.1.0, 2026-12-16. State: **published as a Public Beta.** This report describes that version and its measurements. Since 2026-12-17 the website and the web edition are version 0.2.0. The Windows package is still 0.1.0.
 
 - Website: <https://mrrjab.github.io/privacy-mirror/>
 - Web edition: <https://mrrjab.github.io/privacy-mirror/app/>

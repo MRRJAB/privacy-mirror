@@ -85,8 +85,8 @@ def _mode_table(modes: dict) -> str:
 def _browser_sets(folder: Path) -> str:
     """Second measure, written by benchmarks/browser_set.py. Empty when it was never run."""
     rows = []
-    for name, role in (("a_before", "a, before the audit"), ("b_before", "b, before the audit"), ("a", "a, after. Used for tuning"),
-                       ("b", "b, after the first corrections, details not read yet"), ("c", "c, new set, details not read yet"),
+    for name, role in (("a_before", "a, version 0.1.0 before its audit"), ("b_before", "b, version 0.1.0 before its audit"), ("a", "a, after. Used for tuning"),
+                       ("b", "b, after. Used for tuning"), ("c", "c. Used for tuning"),
                        ("d", "**d, new set, final detectors, never used for tuning**")):
         path = folder / "results" / f"browser_set_{name}.json"
         if path.is_file():
@@ -99,14 +99,14 @@ def _browser_sets(folder: Path) -> str:
     return """
 ## Pages rendered by a browser
 
-Made for the final audit with `benchmarks/browser_set.py`: web pages drawn by Edge (other fonts, layouts and wording than the
+Made for the audit of version 0.1.0 with `benchmarks/browser_set.py`, measured again with the current version: web pages drawn by Edge (other fonts, layouts and wording than the
 dataset), default mode. A value is *visible after export* when more than 2 % of its glyph pixels are not replaced in the exported file.
 
 | Set | Pictures / values | Precision | Recall | Credentials and cards | Visible after export | Harmless pages with an alert |
 |---|---|---|---|---|---|---|
 """ + "\n".join(rows) + """
 
-Only set d is a fair estimate: the misses of a, b and c were read and corrected after the measurements shown here. The sets are small and written
+Only set d is a fair estimate: the misses of a, b and c were read and corrected. The sets are small and written
 by the same author as the detectors. In set d, one value changes recall by 2.5 points.
 """
 
@@ -126,12 +126,72 @@ def _web_edition(folder: Path) -> str:
     return """
 ## Privacy Mirror Web
 
-The browser edition has another text recognition (Tesseract.js, English model), the same rules, and no name model, face detector or code
-reader. Measured in Edge with `benchmarks/web_edition.py`, once on each set. It was adjusted on `dev` and on the sets a, b and c only.
+The browser edition has another text recognition (Tesseract.js, English, French, German and Arabic models), the same rules, and no name model, face detector or code
+reader. Measured in Edge with `benchmarks/web_edition.py`, once on each set for each version. It was adjusted on `dev`, on the sets a, b and c, and on the sets `tune` and `eval` above.
 
 | Set | Pictures / values | Precision | Recall | Credentials fully hidden | Visible after export | Harmless pictures with an alert | Median time |
 |---|---|---|---|---|---|---|---|
 """ + "\n".join(rows) + "\n"
+
+
+def _fields(folder: Path) -> str:
+    """Labelled data in four languages, written by benchmarks/field_set.py --save. Empty when it was never run."""
+    rows, results = [], {}
+    for name, role in (("eval_desktop_first", "`eval`, first run, desktop"), ("eval_web_first", "`eval`, first run, web"),
+                       ("eval_desktop", "`eval`, after corrections, desktop"), ("eval_web", "`eval`, after corrections, web"),
+                       ("final_desktop_first", "`final`, first run, desktop"), ("final_web_first", "`final`, first run, web"),
+                       ("final_desktop", "**`final`, released rules, desktop**"), ("final_web", "**`final`, released rules, web**")):
+        path = folder / "results" / f"fields_{name}.json"
+        if path.is_file():
+            m = results[name] = json.loads(path.read_text(encoding="utf-8"))
+            rows.append(f"| {role} | {m['pictures']} / {m['entities']} | {_pct(m['precision'])} | {_pct(m['recall'])} | {_pct(m['f1'])} | "
+                        f"{_pct(m['critical_recall'])} (n={m['critical_entities']}) | {m['values_visible_after_export']} | "
+                        f"{m['negative_images_with_alert']} / {m['negative_images']} | {m['mean_iou']} | {m['latency_ms']['median']} / {m['latency_ms']['p95']} ms |")
+    if not {"final_desktop", "final_web"} <= results.keys():
+        return ""
+    desktop, web = results["final_desktop"], results["final_web"]
+
+    def cell(m: dict, key: str) -> str:
+        v = m["recall_by_category"][key]
+        return f"{round(v['recall'] * v['n'])} of {v['n']}, {m['false_positives_by_category'].get(key, 0)}"
+
+    categories = "\n".join(f"| `{c}` | {cell(desktop, c)} | {cell(web, c)} |" for c in desktop["recall_by_category"])
+    names = {"ar": "Arabic", "de": "German", "en": "English", "fr": "French"}
+    languages = "\n".join(
+        f"| {names[k]} | {v['n']} | " + " | ".join(f"{_pct(m['recall_by_language'][k]['recall'])} | {_pct(m['words_read'][k])}" for m in (desktop, web)) + " |"
+        for k, v in desktop["recall_by_language"].items())
+    return """
+## Labelled data in four languages
+
+Made for version 0.2.0 with `benchmarks/field_set.py`: notes, forms, cards, tables, terminals, code, chats and mails drawn by Edge in English,
+French, German and Arabic. Each template is drawn four times with other values, theme, scale, size and compression.
+Credentials and cards count as *critical*. A value is *visible after export* when more than 2 % of its glyph pixels are not replaced.
+
+| Set | Pictures / values | Precision | Recall | F1 | Critical recall | Visible after export | Harmless pictures with an alert | Mean IoU | Median / p95 |
+|---|---|---|---|---|---|---|---|---|---|
+""" + "\n".join(rows) + f"""
+
+The misses of `eval` were read after its first run and the rules were corrected, so its second result is optimistic. The templates, labels
+and names of `final` were written afterwards; its misses were never read. After its first run, one rule was corrected because of another picture, a Notepad window
+(a stray mark read before a colon), so everything was measured again. The very first web run on `final` stopped on a crash
+of the browser tab and gave no result. The cause is unknown, and it did not happen again in 140 further pictures.
+
+The target of 95 % recall for clearly labelled critical values was **not reached** on `final`: {_pct(desktop['critical_recall'])} on desktop, {_pct(web['critical_recall'])} on the web.
+
+### By category, `final`: found, false alerts
+
+| Category | Desktop | Web |
+|---|---|---|
+{categories}
+
+### By language, `final`
+
+*Words read* is the share of the words of the picture that the text recognition returned exactly, apart from separators.
+
+| Language | Values | Recall, desktop | Words read, desktop | Recall, web | Words read, web |
+|---|---|---|---|---|---|
+{languages}
+"""
 
 
 def write_report(data: dict, folder: Path) -> None:
@@ -189,6 +249,7 @@ One synthetic {video['resolution']} recording with typing, a still part, a scene
 
 No frame is skipped. Speed depends on how much of the picture changes: a moving picture is read again at every frame.
 """)
+    parts.append(_fields(folder))
     parts.append(_browser_sets(folder))
     parts.append(_web_edition(folder))
     parts.append(f"""
@@ -220,7 +281,7 @@ This is suitable for slides, documents and code, not for fluid motion. Times exc
 
 ## Protocol and limits
 
-- Detectors were tuned on the `dev` split, and on the browser sets a, b and c. The `test` split has its own templates, wording, layouts, languages and
+- Detectors were tuned on the `dev` split, on the browser sets a, b and c, and on the labelled sets `tune` and `eval`. The `test` split has its own templates, wording, layouts, languages and
   value pools, and `--details` is refused on it.
 - Both splits come from the same author and the same drawing engine (one font family, clean layouts). Results on real
   screenshots will be lower. No claim is made about real-world recall.

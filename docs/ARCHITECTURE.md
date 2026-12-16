@@ -26,9 +26,12 @@ One Python process serves the built interface and a versioned API on `127.0.0.1`
 2. RapidOCR returns lines with boxes. A picture whose text is turned by 90, 180 or 270 degrees is turned for reading, and the boxes are turned back. `ocr/layout.py` rebuilds lines, columns and character positions.
 3. `detectors/document.py` builds one text document in which every character knows its rectangle. An OCR-tolerant shadow of the text lets
    rules match `0` and `O` without changing offsets.
+   Lines in Arabic letters are read again by a second recognition model (`ocr/arabic.py`) and put back in reading order.
+   `detectors/fields.py` looks for the labels of `detectors/spec/entities.json` in four languages, then for a value of the right kind beside the
+   label, under it, or in its column. Labels are compared after `detectors/folding.py` removed case, accents and usual reading errors.
 4. Rules, context and names each return spans: category, range, confidence and the *kind* of that confidence.
 5. `engines/detection/fusion.py` merges overlaps. The covered range never shrinks, and a rule is always described by the strongest evidence.
-6. Faces and codes are added. The policy sets the severity. The score is computed.
+6. Faces and codes are added. The policy sets the severity. `engines/detection/reading.py` describes how well the text was read. The score is computed.
 
 The stream endpoint sends an event when each stage really starts and ends, which is what the interface animates.
 
@@ -37,6 +40,7 @@ The stream endpoint sends an event when each stage really starts and ends, which
 `frontend/vite.site.config.ts` builds the website and replaces `services/api` by `web/engine.ts`. The screenshot page does not know the
 difference. Tesseract.js reads the picture in a worker, after `web/ocr.ts` has turned it into dark text on white. `web/detect.ts` applies
 `web/rules.json`, which `scripts/export_web_rules.py` generates from the Python patterns; a test compares both editions on the same texts.
+`web/fields.ts` is the same label search as in Python. The Arabic language data is loaded only when the first reading leaves doubtful areas.
 The canvas overwrites the pixels and encodes a new PNG or JPEG. Workers, WebAssembly and language data come from the site itself, and the
 content security policy of the page refuses every other address.
 
@@ -49,7 +53,8 @@ parts go to `%LOCALAPPDATA%\PrivacyMirror`. `services/components.py` downloads a
 ## Score
 
 `100 × (1 − Π(1 − wᵢ))`, with wᵢ = severity weight (0.05, 0.15, 0.35, 0.65) × (0.6 + 0.4 × confidence), plus a fixed penalty for each detector
-that failed or is missing. One critical finding is enough for the *Critical* level. Zero is possible only when nothing was found and nothing failed.
+that failed or is missing. One critical finding is enough for the *Critical* level. Text that was hard to read, not readable or incomplete adds a
+penalty too. Zero is possible only when nothing was found and nothing failed, and it is shown in a neutral colour, with an advice to look at the picture.
 
 ## Video
 

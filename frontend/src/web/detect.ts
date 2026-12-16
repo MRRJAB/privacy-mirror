@@ -3,36 +3,18 @@
  * scripts/export_web_rules.py); the logic below follows backend/app/detectors. tests/unit/web.test.ts compares both.
  */
 import type { Category, Policy, RiskScore, Schemas, Severity } from "../types";
-import { segmentAt, type Doc, type Segment } from "./document";
+import { segmentAt, type Doc } from "./document";
+import { fields } from "./fields";
 import rules from "./rules.json";
+import { all, at, full, group, type Rx } from "./rx";
+import { germanPension, ibanLength, ibanOk, luhn, nirOk, ribOk } from "./validators";
 
 type Kind = Schemas["ConfidenceKind"];
 type Context = Schemas["DocumentContext"];
-export interface Span { start: number; end: number; category: Category; confidence: number; kind: Kind; source: string; explanation: string }
+export interface Span { start: number; end: number; category: Category; confidence: number; kind: Kind; source: string; explanation: string; entity?: string }
 export interface Judged extends Span { severity: Severity }
-type Rx = string[];
-type Rule = [Category, Rx, Rx, number, string];
 type Token = [Category, Rx, number, string];
 
-const cache = new Map<string, RegExp>();
-function compile(rx: Rx, extra: "g" | "y" | "full"): RegExp {
-  const [source = "", flags = "u"] = rx;
-  const key = `${extra}/${flags}/${source}`;
-  let found = cache.get(key);
-  if (!found) {
-    found = extra === "full" ? new RegExp(`^(?:${source})$`, flags) : new RegExp(source, flags + extra);
-    cache.set(key, found);
-  }
-  return found;
-}
-const all = (rx: Rx, text: string) => [...text.matchAll(compile(rx, "g"))];
-const at = (rx: Rx, text: string, pos = 0) => {
-  const r = compile(rx, "y");
-  r.lastIndex = pos;
-  return r.exec(text);
-};
-const full = (rx: Rx, text: string) => compile(rx, "full").test(text);
-const group = (m: RegExpMatchArray, name: string) => m.groups?.[name] ?? "";
 const digits = (s: string) => s.replace(/\D/g, "");
 const trimEnd = (s: string, chars: string) => {
   let end = s.length;
@@ -41,30 +23,6 @@ const trimEnd = (s: string, chars: string) => {
 };
 const span = (start: number, end: number, category: Category, confidence: number, kind: Kind, source: string, explanation: string): Span =>
   ({ start, end, category, confidence, kind, source, explanation });
-
-// --- checksums ------------------------------------------------------------------------------------------------------
-export function luhn(number: string): boolean {
-  const d = digits(number);
-  if (d.length < 12 || d.length > 19 || new Set(d).size === 1) return false;
-  const total = [...d].reverse().reduce((sum, c, i) => {
-    const n = Number(c);
-    return sum + (i % 2 ? (n > 4 ? n * 2 - 9 : n * 2) : n);
-  }, 0);
-  return total % 10 === 0;
-}
-const IBAN_LENGTHS = rules.pii.ibanLengths as Record<string, number>;
-export function ibanOk(value: string): boolean {
-  const iban = value.replace(/\s/g, "").toUpperCase();
-  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
-  const expected = IBAN_LENGTHS[iban.slice(0, 2)];
-  if (expected && iban.length !== expected) return false;
-  const number = [...iban.slice(4), ...iban.slice(0, 4)].map((c) => parseInt(c, 36)).join("");
-  return Number(BigInt(number) % 97n) === 1;
-}
-const nirOk = (value: string) => {
-  const d = digits(value);
-  return d.length === 15 && 97 - Number(BigInt(d.slice(0, 13)) % 97n) === Number(d.slice(13));
-};
 
 // --- credentials ----------------------------------------------------------------------------------------------------
 const S = rules.secrets;
@@ -79,44 +37,6 @@ const looksRandom = (v: string) =>
   /\p{Ll}/u.test(v) && /\p{Lu}/u.test(v) && digits(v).length >= 3 && v.split("/").length <= 3 && entropy(v) > 3.9;
 const notAValue = (v: string) => at(S.notAValue, v) !== null;
 const mixed = (v: string) => /\d/.test(v) && /\p{Ll}/u.test(v) && /\p{Lu}|[^\p{L}\p{N}]/u.test(v) && !notAValue(v);
-
-function valueEnd(d: Doc, seg: Segment, start: number): number {
-  const text = d.text.slice(start, seg.end);
-  if (text[0] && "\"'`".includes(text[0])) {
-    const close = text.indexOf(text[0], 1);
-    return start + (close > 0 ? close : text.length);
-  }
-  const stop = text.search(/\s{2,}|[;,]\s|\s#\s|\s(?=[A-Z][A-Z0-9_]{3,}=)|\s-{1,2}[a-z]/);
-  return start + (stop >= 0 ? stop : text.length);
-}
-
-function labelledSecrets(d: Doc): Span[] {
-  const out: Span[] = [];
-  for (const [category, rx, conf, why] of S.labels as Token[]) {
-    for (const m of all(rx, d.shadow)) {
-      let start = m.index + m[0].length;
-      const seg = segmentAt(d, start);
-      if (!seg) continue;
-      const end = valueEnd(d, seg, start);
-      if ("\"'`".includes(d.text[start] ?? " ")) start += 1;
-      const value = d.text.slice(start, end).trim();
-      if (value.length < 4 || notAValue(value)) continue;
-      const compact = value.replaceAll(" ", "");
-      const credentialLike = /[^\p{L}]/u.test(compact);
-      const sep = group(m, "sep");
-      const explicit = sep.trim() !== "";
-      const sepEnd = m.index + m[0].length;
-      if (!explicit && d.text.slice(sepEnd - sep.length, sepEnd).includes("-")) continue;
-      if (value.split(/\s+/).length > (category === "PASSWORD" ? 4 : 2) && !looksRandom(compact)) continue;
-      const strong = explicit && value.length >= 6 && !value.includes(" ") && /\d/.test(compact) && /\p{L}/u.test(compact);
-      if (at(S.shortLabel, d.shadow, m.index) && !strong) continue;
-      if (!explicit && !credentialLike) continue;
-      if (category !== "PASSWORD" && !(credentialLike && value.length >= 8)) continue;
-      out.push(span(start, start + value.length, category, explicit ? conf : conf - 0.2, "context", SECRET, why));
-    }
-  }
-  return out;
-}
 
 function privateKeys(d: Doc): Span[] {
   const closings = all(S.pemEnd, d.text).map((m) => m.index + m[0].length);
@@ -163,6 +83,7 @@ const WRAPPABLE = new Set<Category>(["ACCESS_TOKEN", "API_KEY", "JWT", "CONNECTI
 /** A long value that reaches the right edge goes on at the next line of the same block. */
 function followWrap(d: Doc, s: Span, starts: Set<number>): Span {
   let end = s.end;
+  const edge = Math.max(0, ...d.segments.map((x) => x.x1));
   for (;;) {
     const seg = segmentAt(d, end - 1);
     if (!seg || end < seg.end) break;
@@ -170,6 +91,11 @@ function followWrap(d: Doc, s: Span, starts: Set<number>): Span {
     const below = (d.rows[seg.row + 1] ?? []).find((b) => Math.abs(b.x0 - seg.x0) < width);
     if (!below || starts.has(below.start) || below.x1 - below.x0 > 1.05 * width) break;
     const body = d.text.slice(below.start, below.end);
+    const rest = at(S.rest, body);
+    if (rest && seg.x1 >= 0.92 * edge && below.x1 - below.x0 < 0.6 * width && rest[0].length > 1) {
+      end = below.start + rest[0].length;
+      break;
+    }
     if (!full(S.blobLine, body) || !/\d/.test(body) || trimEnd(body, "=").includes("=")) break;
     end = below.end;
   }
@@ -187,7 +113,6 @@ export function secrets(d: Doc): Span[] {
   const out = privateKeys(d);
   for (const [category, rx, conf, why] of S.tokens as Token[])
     for (const m of all(rx, d.text)) out.push(span(m.index, m.index + m[0].length, category, conf, "pattern", SECRET, why));
-  out.push(...labelledSecrets(d));
   for (const [category, rx, why] of S.commands as [Category, Rx, string][])
     for (const m of all(rx, d.text)) {
       const value = group(m, "v");
@@ -210,23 +135,13 @@ export function secrets(d: Doc): Span[] {
 // --- personal and financial data ------------------------------------------------------------------------------------
 const P = rules.pii;
 const PII = "pii_rules";
-const fixed = (s: string) => s.replaceAll("O", "0").replaceAll("I", "1");
-
-function labelled(d: Doc, list: Rule[], source: string): Span[] {
-  return list.flatMap(([category, label, value, conf, why]) =>
-    all(label, d.shadow).flatMap((m) => {
-      const after = m.index + m[0].length;
-      const pos = after + (at(P.sep, d.text, after)?.[0].length ?? 0);
-      const v = at(value, d.text, pos);
-      return v ? [span(v.index, v.index + trimEnd(v[0], " -,.").length, category, conf, "context", source, why)] : [];
-    }));
-}
+const toDigits = (s: string) => s.replaceAll("O", "0").replaceAll("I", "1");
 
 function ibans(d: Doc): Span[] {
   const out: Span[] = [];
   for (const m of all(P.iban, d.text)) {
     const raw = m[0];
-    const wanted = IBAN_LENGTHS[raw.slice(0, 2)];
+    const wanted = ibanLength(raw.slice(0, 2));
     if (!wanted) continue;
     let count = 0;
     let end = raw.length;
@@ -240,7 +155,7 @@ function ibans(d: Doc): Span[] {
     if (count < wanted - 3) continue;
     const value = raw.slice(0, end);
     const country = value.slice(0, 2);
-    const valid = [value, country + fixed(value.slice(2, 4)) + value.slice(4), country + fixed(value.slice(2))].some(ibanOk);
+    const valid = [value, country + toDigits(value.slice(2, 4)) + value.slice(4), country + toDigits(value.slice(2))].some(ibanOk);
     if (valid) out.push(span(m.index, m.index + end, "IBAN", 0.99, "checksum", PII, "IBAN with a valid mod-97 checksum"));
     else if (digits(value).length >= 10)
       out.push(span(m.index, m.index + end, "IBAN", 0.7, "pattern", PII, "IBAN format, but the checksum does not match (typo, fake or OCR error)"));
@@ -263,7 +178,10 @@ export function personal(d: Doc): Span[] {
   add(P.nir, "ID_NUMBER", 0.98, "checksum", "French social security number with a valid key", nirOk);
   add(P.plate_fr, "LICENSE_PLATE", 0.75, "pattern", "Vehicle registration format");
   for (const rx of [P.address_en, P.address_fr, P.address_de]) add(rx, "ADDRESS", 0.8, "pattern", "Postal address format");
-  return [...out, ...labelled(d, P.labelled as Rule[], PII)];
+  add(P.mf_tn, "ID_NUMBER", 0.85, "pattern", "Tunisian tax number format");
+  add(P.rib_tn, "BANK_ACCOUNT", 0.9, "checksum", "Twenty digits with the valid key of a Tunisian RIB", (v) => ribOk(v) === true);
+  add(P.rvnr_de, "ID_NUMBER", 0.9, "checksum", "German pension insurance number with a valid check digit", germanPension);
+  return out;
 }
 
 // --- names ----------------------------------------------------------------------------------------------------------
@@ -288,72 +206,15 @@ export function names(d: Doc): Span[] {
     const name = group(m, "name");
     if (plausible(name)) add(m.index + m[0].length - name.length, name, 0.75, "context", "Name after a greeting");
   }
+  for (const m of all(rules.names.mailbox, d.text)) if (plausible(group(m, "name"))) add(m.index, group(m, "name"), 0.85, "context", "Name in front of an e-mail address");
   return out;
 }
 
 // --- context --------------------------------------------------------------------------------------------------------
 const X = rules.context;
 const CONTEXT = "context_rules";
-const COLUMNS = X.columns as Rule[];
-const isHeader = (label: string) => full(X.otherHeader, label) || COLUMNS.some((r) => full(r[1], label));
-
-/** The cell that is left-, right- or centre-aligned with the header, or that clearly overlaps it. */
-function cellUnder(head: Segment, row: Segment[]): Segment | null {
-  const width = Math.max(head.x1 - head.x0, 1);
-  let best: Segment | null = null;
-  let bestGap = Infinity;
-  for (const seg of row) {
-    if (Math.min(seg.x1, head.x1) - Math.max(seg.x0, head.x0) <= 0) continue;
-    const gap = Math.min(Math.abs(seg.x0 - head.x0), Math.abs(seg.x1 - head.x1), Math.abs(seg.x0 + seg.x1 - head.x0 - head.x1) / 2);
-    if (gap < 0.8 * width && gap < bestGap) [best, bestGap] = [seg, gap];
-  }
-  return best;
-}
-
-function columns(d: Doc): Span[] {
-  const out: Span[] = [];
-  const rows = d.rows.filter((r) => r.length > 0);
-  rows.forEach((row, r) => row.forEach((head) => {
-    const label = d.shadow.slice(head.start, head.end).trim();
-    const rule = COLUMNS.find((x) => full(x[1], label));
-    if (!rule) return;
-    const [category, , value, conf, why] = rule;
-    let misses = 0;
-    let last = head;
-    let pitch = 0;
-    for (const below of rows.slice(r + 1)) {
-      const cell = cellUnder(head, below);
-      if (cell) {
-        // Rows of a table are evenly spaced. A wider gap means a form card ended and a new label follows.
-        const gap = cell.y - last.y;
-        last = cell;
-        if (pitch && gap > 1.35 * pitch) break;
-        pitch ||= gap;
-        if (isHeader(d.shadow.slice(cell.start, cell.end).trim())) break;
-        const text = d.text.slice(cell.start, cell.end);
-        const m = at(value, text);
-        if (m && m[0].trim().length >= 0.6 * text.length) {
-          out.push(span(cell.start, cell.end, category, conf, "context", CONTEXT, why));
-          misses = 0;
-          continue;
-        }
-      }
-      misses += 1;
-      if (misses > 1) break;
-    }
-  }));
-  return out;
-}
-
 export function context(d: Doc): Span[] {
-  const out = labelled(d, X.fields as Rule[], CONTEXT);
-  for (const [category, label, value, conf, why] of X.strict as Rule[])
-    for (const m of all(label, d.shadow)) {
-      const v = at(value, d.text, m.index + m[0].length);
-      if (v && !isHeader(d.shadow.slice(v.index, v.index + v[0].length).trim()))
-        out.push(span(v.index, v.index + v[0].trimEnd().length, category, conf, "context", CONTEXT, why));
-    }
-  out.push(...columns(d));
+  const out: Span[] = [];
   for (const m of all(X.marking, d.text))
     out.push(span(m.index, m.index + m[0].length, "CONFIDENTIAL_MARKING", 0.9, "pattern", CONTEXT, "The document carries a confidentiality marking"));
   return out;
@@ -417,6 +278,23 @@ function complete(d: Doc, s: Span): Span {
   return { ...s, end: s.end + rest.length };
 }
 
+/** Words, labels and identifiers that the user adds for one analysis. */
+export const extended = (p: Policy, o: Schemas["DetectionOptions"]): Policy => ({
+  ...p, countries: o.countries?.length ? o.countries : (p.countries ?? []), keywords: [...(p.keywords ?? []), ...(o.keywords ?? [])],
+  labels: [...(p.labels ?? []), ...(o.labels ?? [])], identifiers: [...(p.identifiers ?? []), ...(o.identifiers ?? [])],
+});
+const escaped = (s: string) => s.replace(/[\\^$.*+?()[\]{}|/-]/g, "\\$&");
+const MASK: Record<string, string> = { "#": "\\d", "@": "\\p{L}", "*": "[\\p{L}\\p{N}]", " ": "[ \\-]?", "-": "[ \\-]?" };
+function ownRules(d: Doc, p: Policy): Span[] {
+  const find = (source: string, category: Category, why: string, entity = "") =>
+    [...d.text.matchAll(new RegExp(source, "giu"))].map((m) => ({ ...span(m.index, m.index + m[0].length, category, 1, "user", "policy", why), entity }));
+  return [
+    ...(p.keywords ?? []).flatMap((w) => find(`(?<![\\p{L}\\p{N}_])${escaped(w)}(?![\\p{L}\\p{N}_])`, "CUSTOM_KEYWORD", "Keyword listed in the active policy")),
+    ...(p.identifiers ?? []).flatMap((m) =>
+      find(`(?<![\\p{L}\\p{N}])${[...m].map((c) => MASK[c] ?? escaped(c)).join("")}(?![\\p{L}\\p{N}])`, "REFERENCE", "Identifier of your organisation", "Your identifier")),
+  ];
+}
+
 export const POLICIES = rules.policies as unknown as Policy[];
 const PERSONAL = new Set<Category>(["PERSON_NAME", "EMAIL", "PHONE", "ADDRESS", "DATE_OF_BIRTH", "ID_NUMBER"]);
 
@@ -427,7 +305,7 @@ export function classify(d: Doc): Context {
 }
 
 export function detect(d: Doc, policy: Policy): { found: Judged[]; context: Context } {
-  const first = merge(merge([...personal(d), ...secrets(d), ...names(d), ...context(d)]).map((s) => complete(d, s)));
+  const first = merge(merge([...personal(d), ...secrets(d), ...names(d), ...fields(d, policy.countries, policy.labels), ...context(d), ...ownRules(d, policy)]).map((s) => complete(d, s)));
   const about = classify(d);
   const found = merge([...first, ...propagate(d, first)]).map((s): Judged => {
     const severity = policy.severities?.[s.category] ?? SEVERITY[s.category];
@@ -445,12 +323,15 @@ export function detect(d: Doc, policy: Policy): { found: Judged[]; context: Cont
 
 export const actionFor = (s: Severity): Schemas["Action"] => (RANK[s] >= RANK.MEDIUM ? "REDACT" : s === "LOW" ? "REVIEW" : "NONE");
 
+const LIMITS = rules.limits as unknown as Record<string, [number, string]>;
 /** Same formula as backend/app/engines/risk/score.py. */
-export function score(items: { severity: Severity; confidence: number }[]): RiskScore {
+export function score(items: { severity: Severity; confidence: number }[], limits: string[] = []): RiskScore {
   const weight = rules.weight as Record<Severity, number>;
   const exposure = 100 * (1 - items.reduce((clear, i) => clear * (1 - weight[i.severity] * (0.6 + 0.4 * i.confidence)), 1));
-  const value = Math.min(100, exposure > 0 ? Math.max(1, Math.round(exposure)) : 0);
+  const known = limits.flatMap((l) => (l in LIMITS ? [LIMITS[l] as [number, string]] : []));
+  const penalty = known.reduce((sum, [points]) => sum + points, 0);
+  const value = Math.min(100, exposure > 0 ? Math.max(1, Math.round(exposure + penalty)) : penalty);
   const critical = items.filter((i) => i.severity === "CRITICAL").length;
   const level: Severity = critical || value >= 70 ? "CRITICAL" : value >= 40 ? "HIGH" : value >= 15 ? "MEDIUM" : value >= 1 ? "LOW" : "INFO";
-  return { score: value, level, remaining: items.length, critical, coverage_penalty: 0, notes: [] };
+  return { score: value, level, remaining: items.length, critical, coverage_penalty: penalty, notes: known.map(([, note]) => note) };
 }

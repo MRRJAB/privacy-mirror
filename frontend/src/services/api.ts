@@ -72,8 +72,8 @@ function form(file: Blob, fields: Record<string, string>): FormData {
 export const api = {
   capabilities: () => json<Capabilities>("/capabilities"),
 
-  async analyzeImage(file: Blob, policy: string, mode: Mode, onEvent: (e: AnalysisEvent) => void, signal: AbortSignal) {
-    const response = await request("/images/analyze/stream", { method: "POST", body: form(file, { policy_id: policy, mode }), signal });
+  async analyzeImage(file: Blob, policy: string, mode: Mode, options: Schemas["DetectionOptions"], onEvent: (e: AnalysisEvent) => void, signal: AbortSignal) {
+    const response = await request("/images/analyze/stream", { method: "POST", body: form(file, { policy_id: policy, mode, options: JSON.stringify(options) }), signal });
     if (!response.body) throw offline();
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
@@ -98,7 +98,7 @@ export const api = {
     (await request("/images/redact", { method: "POST", body: form(file, { options: JSON.stringify(options) }) })).blob(),
   verifyImage: (file: Blob, options: VerificationRequest) =>
     json<VerificationReport>("/images/verify", { method: "POST", body: form(file, { options: JSON.stringify(options) }) }),
-  extractText: (file: Blob) => json<Schemas["ExtractedText"]>("/images/extract-text", { method: "POST", body: form(file, {}) }),
+  extractText: (file: Blob, script: Schemas["DetectionOptions"]["script"] = "auto") => json<Schemas["ExtractedText"]>("/images/extract-text", { method: "POST", body: form(file, { script }) }),
   risk: (body: Schemas["RiskRequest"], signal?: AbortSignal) => post<RiskScore>("/risk", body, signal),
 
   analyzeText: (text: string, policy_id: string, mode: Mode) => post<TextAnalysis>("/text/analyze", { text, policy_id, mode }),

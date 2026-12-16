@@ -1,18 +1,18 @@
 {
  "entities": 40,
- "detected": 37,
- "missed": 3,
+ "detected": 39,
+ "missed": 1,
  "false_positives": 0,
  "precision": 1.0,
- "recall": 0.925,
- "f1": 0.961,
- "miss_rate": 0.075,
+ "recall": 0.975,
+ "f1": 0.9873,
+ "miss_rate": 0.025,
  "critical_entities": 9,
  "critical_recall": 1.0,
  "critical_fully_hidden": 1.0,
- "mean_iou": 0.8342,
- "effective_coverage": 0.9283,
- "fully_hidden": 0.925,
+ "mean_iou": 0.8362,
+ "effective_coverage": 0.9776,
+ "fully_hidden": 0.975,
  "negative_images": 4,
  "negative_images_with_alert": 0,
  "false_positive_rate": 0.0,
@@ -67,7 +67,7 @@
   },
   "PERSON_NAME": {
    "n": 13,
-   "recall": 0.7692
+   "recall": 0.9231
   },
   "PHONE": {
    "n": 3,
@@ -85,7 +85,7 @@
  "recall_by_difficulty": {
   "browser": {
    "n": 40,
-   "recall": 0.925
+   "recall": 0.975
   }
  },
  "false_positives_by_category": {},
@@ -93,5 +93,5 @@
  "seed": 7,
  "pictures": 14,
  "values": 40,
- "values_visible_after_export": 3
+ "values_visible_after_export": 1
 }

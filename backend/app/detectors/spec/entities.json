@@ -1,0 +1,179 @@
+{
+  "about": "Registry of the sensitive entity types, shared by the desktop and browser editions. category: family shown to the user and used by the policies. value: shape of the value, see values.json. country: format of one country, can be switched off. check: validator in validators.py and detect.ts. bare: the value is accepted right after its label without any separator. Labels are compared without accents, case, punctuation and the usual OCR confusions.",
+  "entities": {
+    "password": {"category": "PASSWORD", "group": "credentials", "title": "Password", "value": "secret", "confidence": 0.92, "bare": true, "labels": {
+      "en": ["password", "passwd", "pwd", "passcode", "login password", "wifi password", "wi-fi password", "wpa key", "wpa2 key", "network security key", "passwort", "admin pass", "wifi pass", "user pass", "db pass", "root pass", "login pass"],
+      "fr": ["mot de passe", "mots de passe", "motdepasse", "mdp", "m.d.p", "code d'accès", "code accès", "clé wifi", "clé wi-fi", "clé de sécurité"],
+      "de": ["passwort", "kennwort", "zugangscode", "wlan schlüssel", "wlan-schlüssel", "netzwerkschlüssel"],
+      "ar": ["كلمة المرور", "كلمة السر", "كلمة سر", "كلمة العبور", "الرقم السري"]}},
+    "password_short": {"category": "PASSWORD", "group": "credentials", "title": "Password", "value": "secret_strict", "confidence": 0.85, "labels": {"en": ["pass", "pw", "psw"]}},
+    "passphrase": {"category": "PASSWORD", "group": "credentials", "title": "Passphrase", "value": "words", "confidence": 0.92, "labels": {
+      "en": ["passphrase", "pass phrase", "seed phrase", "recovery phrase", "secret phrase", "mnemonic", "mnemonic phrase"],
+      "fr": ["phrase de passe", "phrase secrète", "phrase de récupération"],
+      "de": ["passphrase", "wiederherstellungsphrase", "geheimphrase"],
+      "ar": ["عبارة المرور", "عبارة الاسترداد"]}},
+    "pin": {"category": "PASSWORD", "group": "credentials", "title": "PIN code", "value": "code", "confidence": 0.9, "bare": true, "labels": {
+      "en": ["pin", "pin code", "pin number", "puk", "puk code"], "fr": ["code pin", "code secret", "code confidentiel", "code puk"],
+      "de": ["pin nummer", "pin-code", "geheimzahl", "puk"], "ar": ["رمز pin", "الرمز السري", "رقم التعريف الشخصي"]}},
+    "door_code": {"category": "PASSWORD", "group": "credentials", "title": "Access code", "value": "code", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["door code", "gate code", "alarm code", "entry code", "safe code", "unlock code", "access code"], "fr": ["code porte", "code de la porte", "code d'entrée", "code immeuble", "code alarme", "code de l'alarme", "digicode", "code coffre"],
+      "de": ["türcode", "alarmcode", "zutrittscode", "zugangscode tür", "entsperrcode"], "ar": ["رمز الباب", "رمز الإنذار"]}},
+    "lone_code": {"category": "PASSWORD", "group": "credentials", "title": "Code", "value": "lone", "confidence": 0.75, "labels": {
+      "en": ["code", "your code"], "fr": ["votre code", "mon code"], "de": ["ihr code", "dein code"], "ar": ["الرمز", "الكود"]}},
+    "otp": {"category": "PASSWORD", "group": "credentials", "title": "One-time code", "value": "code", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["otp", "otp code", "one-time code", "one time code", "one-time password", "one time password", "verification code", "security code is", "authentication code", "2fa code", "sms code", "login code", "confirmation code"],
+      "fr": ["code de vérification", "code de validation", "code à usage unique", "code de confirmation", "code sms", "code d'authentification", "code reçu par sms"],
+      "de": ["einmalcode", "einmalpasswort", "bestätigungscode", "verifizierungscode", "sicherheitscode", "tan", "sms-code"],
+      "ar": ["رمز التحقق", "رمز التأكيد", "الرمز المؤقت"]}},
+    "recovery_code": {"category": "PASSWORD", "group": "credentials", "title": "Recovery code", "value": "codes", "confidence": 0.88, "labels": {
+      "en": ["recovery code", "recovery codes", "backup code", "backup codes", "recovery key"], "fr": ["code de récupération", "codes de récupération", "codes de secours", "code de secours", "clé de récupération"],
+      "de": ["wiederherstellungscode", "wiederherstellungscodes", "backup-codes", "wiederherstellungsschlüssel"], "ar": ["رمز الاسترداد", "رموز الاسترداد"]}},
+    "api_key": {"category": "API_KEY", "group": "credentials", "title": "API key", "value": "key", "confidence": 0.9, "labels": {
+      "en": ["api key", "api ke", "api keys", "apikey", "app key", "application key", "access key", "access key id", "secret access key", "license key", "licence key", "product key", "subscription key", "x api key", "account key", "storage key"],
+      "fr": ["clé api", "clés api", "clé d'api", "cle api", "clé d'accès", "clé de licence", "clé d'application", "clé produit"],
+      "de": ["api schlüssel", "api-schlüssel", "zugriffsschlüssel", "lizenzschlüssel", "zugangsschlüssel"],
+      "ar": ["مفتاح api", "مفتاح الواجهة", "مفتاح الوصول", "مفتاح الترخيص"]}},
+    "client_secret": {"category": "API_KEY", "group": "credentials", "title": "Secret", "value": "key", "confidence": 0.9, "labels": {
+      "en": ["client secret", "secret key", "secret", "app secret", "consumer secret", "webhook secret", "signing key", "signing secret", "encryption key", "shared secret", "jwt secret", "master key"],
+      "fr": ["clé secrète", "secret client", "clé de chiffrement", "clé de signature", "secret partagé"],
+      "de": ["geheimer schlüssel", "geheimschlüssel", "client-geheimnis", "verschlüsselungsschlüssel"], "ar": ["المفتاح السري", "مفتاح التشفير", "المفتاح الخاص"]}},
+    "private_key": {"category": "PRIVATE_KEY", "group": "credentials", "title": "Private key", "value": "key", "confidence": 0.9, "labels": {
+      "en": ["private key", "ssh key", "ssh private key"], "fr": ["clé privée", "clé ssh"], "de": ["privater schlüssel", "ssh-schlüssel"]}},
+    "token": {"category": "ACCESS_TOKEN", "group": "credentials", "title": "Access token", "value": "key", "confidence": 0.88, "labels": {
+      "en": ["token", "access token", "api token", "auth token", "bearer token", "auth key", "personal access token", "deploy token", "id token", "csrf token", "credentials", "credential"],
+      "fr": ["jeton", "jeton d'accès", "jeton d'authentification", "identifiants de connexion"], "de": ["zugriffstoken", "zugangstoken", "zugangsdaten"], "ar": ["رمز الوصول", "رمز الدخول"]}},
+    "refresh_token": {"category": "ACCESS_TOKEN", "group": "credentials", "title": "Refresh token", "value": "key", "confidence": 0.88, "labels": {"en": ["refresh token"], "fr": ["jeton d'actualisation", "jeton de rafraîchissement"], "de": ["aktualisierungstoken"]}},
+    "session": {"category": "SESSION_ID", "group": "credentials", "title": "Session identifier", "value": "key", "confidence": 0.85, "labels": {
+      "en": ["session id", "sess id", "session", "session token", "session key", "session cookie", "auth cookie", "jsessionid", "phpsessid", "connect.sid", "sessionid"], "fr": ["identifiant de session", "id de session", "cookie de session"], "de": ["sitzungs-id", "sitzungsschlüssel"], "ar": ["معرف الجلسة"]}},
+    "connection_string": {"category": "CONNECTION_STRING", "group": "credentials", "title": "Connection string", "value": "key", "confidence": 0.85, "labels": {"en": ["connection string", "connection url", "connection uri", "database url", "database uri", "db url", "db uri", "mongo url", "mongodb uri", "redis url", "jdbc url"], "fr": ["chaîne de connexion"], "de": ["verbindungszeichenfolge"]}},
+
+    "first_name": {"category": "PERSON_NAME", "group": "identity", "title": "First name", "value": "given", "confidence": 0.88, "labels": {
+      "en": ["first name", "given name", "given names", "forename", "middle name"], "fr": ["prénom", "prénoms", "prénom(s)", "premier prénom"], "de": ["vorname", "vornamen", "rufname"], "ar": ["الاسم", "الاسم الأول", "الاسم الشخصي"]}},
+    "last_name": {"category": "PERSON_NAME", "group": "identity", "title": "Last name", "value": "given", "confidence": 0.88, "labels": {
+      "en": ["last name", "surname", "family name", "maiden name"], "fr": ["nom", "nom de famille", "nom de naissance", "nom de jeune fille", "nom d'usage"], "de": ["nachname", "familienname", "geburtsname", "zuname"], "ar": ["اللقب", "الاسم العائلي", "اسم العائلة"]}},
+    "full_name": {"category": "PERSON_NAME", "group": "identity", "title": "Full name", "value": "name", "confidence": 0.88, "labels": {
+      "en": ["full name", "customer name", "employee name", "patient name", "account name", "contact name", "beneficiary name", "name on card", "name on the card", "cardholder", "cardholder name", "card holder", "account holder", "holder", "beneficiary", "signed by", "emergency contact", "next of kin", "applicant", "tenant", "legal representative", "name of employee", "name of patient", "student name"],
+      "fr": ["nom et prénom", "nom et prénoms", "nom & prénom", "nom prénom", "nom, prénom", "prénom et nom", "nom complet", "nom du patient", "nom du salarié", "nom du client", "nom du titulaire", "nom de l'employé", "titulaire", "titulaire du compte", "titulaire de la carte", "bénéficiaire", "signataire", "signé par", "contact d'urgence", "personne à contacter", "personne à contacter en cas d'urgence", "salarié", "employé", "demandeur", "locataire", "nom du père", "nom de la mère", "représentant légal", "assuré", "nom de l'assuré", "nom de l'élève"],
+      "de": ["vor- und nachname", "name, vorname", "vollständiger name", "kontoinhaber", "karteninhaber", "inhaber", "begünstigter", "empfänger", "mitarbeiter", "mitarbeitername", "patientenname", "antragsteller", "versicherter", "notfallkontakt", "ansprechpartner", "unterzeichner", "sachbearbeiter", "mieter"],
+      "ar": ["الاسم واللقب", "الاسم الكامل", "الاسم واللقب الكامل", "اسم المريض", "اسم الموظف", "اسم الحريف", "اسم العميل", "اسم صاحب الحساب", "صاحب الحساب", "صاحب البطاقة", "المستفيد", "اسم المستفيد", "اسم الأب", "اسم الأم"]}},
+    "person": {"category": "PERSON_NAME", "group": "identity", "title": "Name", "value": "name", "confidence": 0.85, "labels": {
+      "en": ["name", "names", "employee", "patient", "contact", "manager", "assignee", "reporter", "attendee", "attendees", "owner", "doctor", "physician", "prepared by", "requester", "requested by", "approved by", "created by"],
+      "fr": ["responsable", "demandeur", "demandé par", "médecin", "médecin traitant", "collaborateur", "interlocuteur", "gestionnaire", "établi par", "chef de projet"], "de": ["patient", "anforderer", "arzt", "behandelnder arzt", "vorgesetzter", "bearbeiter", "erstellt von"], "ar": ["المريض", "الموظف", "الطبيب", "المسؤول", "مقدم الطلب", "اسمي"]}},
+    "birth_date": {"category": "DATE_OF_BIRTH", "group": "identity", "title": "Date of birth", "value": "date", "confidence": 0.95, "bare": true, "labels": {
+      "en": ["date of birth", "birth date", "birthdate", "dob", "d.o.b", "born", "born on", "birthday"], "fr": ["date de naissance", "né le", "née le", "né(e) le", "date naissance", "ddn"],
+      "de": ["geburtsdatum", "geboren am", "geb. am", "geb.-datum", "geburtstag"], "ar": ["تاريخ الولادة", "تاريخ الميلاد"]}},
+    "birth_place": {"category": "PERSONAL_DETAIL", "group": "identity", "title": "Place of birth", "value": "place", "confidence": 0.85, "labels": {
+      "en": ["place of birth", "birthplace", "birth place", "city of birth"], "fr": ["lieu de naissance", "ville de naissance", "né à", "née à"], "de": ["geburtsort", "ort der geburt"], "ar": ["مكان الولادة", "مكان الميلاد", "محل الولادة"]}},
+    "signature": {"category": "PERSONAL_DETAIL", "group": "identity", "title": "Signature", "value": "name", "confidence": 0.7, "labels": {"en": ["signature of", "electronic signature", "digitally signed by"], "fr": ["signature électronique", "signé électroniquement par"], "de": ["elektronisch signiert von"]}},
+    "national_id": {"category": "ID_NUMBER", "group": "identity", "title": "Identity number", "value": "id", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["national id", "national id number", "national identity number", "id card", "id card number", "identity card", "identity card number", "identity number", "identification number", "personal id number", "government id"],
+      "fr": ["carte d'identité", "carte d'identité nationale", "carte nationale d'identité", "cni", "numéro de carte d'identité", "numéro d'identité", "pièce d'identité", "identifiant national"],
+      "de": ["personalausweis", "personalausweisnummer", "personalausweis-nr", "ausweisnummer", "ausweis-nr", "ausweisnr", "identitätsnummer"],
+      "ar": ["رقم الهوية", "رقم الهوية الوطنية", "الهوية الوطنية", "الرقم الوطني"]}},
+    "tn_cin": {"category": "ID_NUMBER", "group": "identity", "title": "Tunisian identity card (CIN)", "value": "cin", "confidence": 0.93, "bare": true, "country": "TN", "labels": {
+      "en": ["cin", "cin number"], "fr": ["cin", "c.i.n", "numéro cin", "numéro de cin", "n° cin", "carte cin", "cin n°"],
+      "ar": ["رقم بطاقة التعريف", "رقم بطاقة التعريف الوطنية", "بطاقة التعريف الوطنية", "بطاقة التعريف", "رقم ب ت و", "ب.ت.و", "ب ت و"]}},
+    "passport": {"category": "ID_NUMBER", "group": "identity", "title": "Passport number", "value": "id", "confidence": 0.9, "bare": true, "labels": {
+      "en": ["passport", "passport number", "passport no"], "fr": ["passeport", "numéro de passeport", "n° passeport"], "de": ["reisepass", "reisepassnummer", "passnummer", "pass-nr"], "ar": ["جواز السفر", "رقم جواز السفر", "رقم الجواز"]}},
+    "driving_licence": {"category": "ID_NUMBER", "group": "identity", "title": "Driving licence number", "value": "id", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["driver license", "driver licence", "driver's license", "driver's licence", "drivers license", "driving licence", "driving license", "licence number", "dl number"],
+      "fr": ["permis de conduire", "numéro de permis de conduire", "numéro de permis", "n° permis", "permis"], "de": ["führerschein", "führerscheinnummer", "führerschein-nr"], "ar": ["رخصة السياقة", "رقم رخصة السياقة", "رخصة القيادة"]}},
+    "residence_permit": {"category": "ID_NUMBER", "group": "identity", "title": "Residence permit number", "value": "id", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["residence permit", "residence card", "permit number", "green card", "visa number"], "fr": ["titre de séjour", "numéro de titre de séjour", "carte de séjour", "permis de séjour", "numéro étranger", "numéro de visa"],
+      "de": ["aufenthaltstitel", "aufenthaltserlaubnis", "aufenthaltstitel-nr", "visumnummer"], "ar": ["بطاقة الإقامة", "رقم بطاقة الإقامة", "رخصة الإقامة"]}},
+    "social_security": {"category": "ID_NUMBER", "group": "identity", "title": "Social security number", "value": "id", "check": "social", "confidence": 0.92, "bare": true, "labels": {
+      "en": ["social security", "social security number", "ssn", "national insurance number", "ni number"],
+      "fr": ["sécurité sociale", "numéro de sécurité sociale", "n° sécurité sociale", "numéro sécu", "n° sécu", "nir", "cnss", "numéro cnss", "n° cnss", "matricule cnss", "cnrps", "numéro d'affiliation"],
+      "de": ["sozialversicherungsnummer", "sozialversicherungs-nr", "sv-nummer", "sv nummer", "rentenversicherungsnummer", "versicherungsnummer rv"],
+      "ar": ["رقم الضمان الاجتماعي", "الضمان الاجتماعي", "رقم الانخراط", "رقم الانخراط بالصندوق"]}},
+    "tax_id": {"category": "ID_NUMBER", "group": "identity", "title": "Tax identification number", "value": "id", "check": "tax", "confidence": 0.9, "bare": true, "labels": {
+      "en": ["tax id", "tax identification number", "tax number", "taxpayer id", "tin"],
+      "fr": ["numéro fiscal", "matricule fiscal", "matricule fiscale", "identifiant fiscal", "identifiant unique", "numéro spi", "nif"],
+      "de": ["steuer-id", "steueridentifikationsnummer", "steuerliche identifikationsnummer", "steuer-identifikationsnummer", "steuernummer", "steuer-nr", "idnr"], "ar": ["المعرف الجبائي", "الرقم الجبائي", "المعرف الوحيد"]}},
+
+    "email": {"category": "EMAIL", "group": "contact", "title": "E-mail address", "value": "email", "confidence": 0.9, "labels": {
+      "en": ["email", "e-mail", "mail", "email address", "e-mail address", "work email", "personal email"], "fr": ["courriel", "adresse électronique", "adresse email", "adresse e-mail", "adresse mail", "mél"], "de": ["e-mail-adresse", "mailadresse", "e-mail adresse"], "ar": ["البريد الإلكتروني", "البريد الالكتروني", "العنوان الإلكتروني", "الإيميل"]}},
+    "phone": {"category": "PHONE", "group": "contact", "title": "Phone number", "value": "phone", "confidence": 0.9, "bare": true, "labels": {
+      "en": ["phone", "phone number", "tel", "telephone", "telephone number", "mobile", "mobile number", "mobile phone", "cell", "cell phone", "fax", "whatsapp", "contact number", "emergency number", "emergency phone", "home phone", "work phone"],
+      "fr": ["téléphone", "tél", "n° de téléphone", "numéro de téléphone", "téléphone portable", "portable", "gsm", "numéro de portable", "numéro mobile", "téléphone fixe", "tél. mobile"],
+      "de": ["telefon", "telefonnummer", "tel.-nr", "handy", "handynummer", "mobilnummer", "mobil", "rufnummer", "mobiltelefon"], "ar": ["الهاتف", "هاتفي", "رقم هاتفي", "رقمي", "جوالي", "رقم جوالي", "رقم الهاتف", "هاتف", "الهاتف الجوال", "رقم الجوال", "الجوال", "الهاتف المحمول", "رقم الموبايل"]}},
+    "address": {"category": "ADDRESS", "group": "contact", "title": "Postal address", "value": "address", "confidence": 0.85, "labels": {
+      "en": ["address", "home address", "postal address", "billing address", "shipping address", "street address", "mailing address", "delivery address", "residential address", "street"],
+      "fr": ["adresse", "adresse postale", "adresse du domicile", "adresse de facturation", "adresse de livraison", "adresse personnelle", "adresse complète", "domicile", "rue", "domicilié à", "demeurant à", "demeurant au"],
+      "de": ["adresse", "anschrift", "wohnanschrift", "postanschrift", "lieferadresse", "rechnungsadresse", "wohnadresse", "straße", "strasse", "straße und hausnummer", "wohnhaft in"], "ar": ["العنوان", "عنواني", "عنوان السكن", "العنوان البريدي", "محل الإقامة", "عنوان الإقامة"]}},
+    "postal_code": {"category": "ADDRESS", "group": "contact", "title": "Postal code", "value": "postcode", "confidence": 0.8, "labels": {
+      "en": ["postal code", "zip", "zip code", "postcode"], "fr": ["code postal", "cp"], "de": ["postleitzahl", "plz", "plz/ort", "plz ort"], "ar": ["الترقيم البريدي", "الرمز البريدي"]}},
+
+    "bank_account": {"category": "BANK_ACCOUNT", "group": "financial", "title": "Bank account number", "value": "account", "confidence": 0.9, "bare": true, "labels": {
+      "en": ["account number", "account no", "bank account", "bank account number", "acct", "acct no", "acct number", "account", "routing number", "routing", "sort code"],
+      "fr": ["numéro de compte", "n° de compte", "n° compte", "compte n°", "compte bancaire", "numéro de compte bancaire", "compte", "compte courant", "compte épargne", "coordonnées bancaires", "compte à débiter", "compte à créditer"],
+      "de": ["kontonummer", "konto-nr", "konto nr", "kontonr", "konto", "bankverbindung", "bankkonto", "girokonto", "bankleitzahl", "blz"], "ar": ["رقم الحساب", "رقم الحساب البنكي", "الحساب البنكي", "رقم الحساب الجاري", "الحساب الجاري", "رقم الحساب المصرفي"]}},
+    "tn_rib": {"category": "BANK_ACCOUNT", "group": "financial", "title": "Bank details (RIB)", "value": "rib", "check": "rib", "confidence": 0.93, "bare": true, "labels": {
+      "en": ["rib"], "fr": ["rib", "r.i.b", "relevé d'identité bancaire", "numéro rib", "rib bancaire"], "ar": ["المعرف البنكي", "معرف الحساب البنكي", "الهوية البنكية", "رقم التعريف البنكي"]}},
+    "iban": {"category": "IBAN", "group": "financial", "title": "IBAN", "value": "iban", "check": "iban", "confidence": 0.9, "bare": true, "labels": {"en": ["iban", "iban number", "iban code"], "ar": ["رقم الايبان", "الايبان", "آيبان"]}},
+    "bic": {"category": "BIC", "group": "financial", "title": "Bank identifier (BIC)", "value": "bic", "check": "bic", "confidence": 0.9, "bare": true, "labels": {"en": ["bic", "swift", "bic/swift", "swift/bic", "swift code", "bic code", "bic swift", "swift bic"], "fr": ["code bic", "code swift"], "ar": ["رمز سويفت"]}},
+    "card": {"category": "CREDIT_CARD", "group": "financial", "title": "Payment card number", "value": "card", "check": "card", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["card number", "card no", "card", "credit card", "credit card number", "debit card", "debit card number", "bank card", "pan"], "fr": ["numéro de carte", "n° de carte", "n° carte", "carte bancaire", "carte bleue", "carte de crédit", "numéro de carte bancaire"],
+      "de": ["kartennummer", "kreditkarte", "kreditkartennummer", "kreditkarten-nr", "ec-karte", "debitkarte"], "ar": ["رقم البطاقة", "رقم البطاقة البنكية", "البطاقة البنكية", "بطاقة الائتمان", "رقم بطاقة الائتمان"]}},
+    "cvv": {"category": "CREDIT_CARD", "group": "financial", "title": "Card security code", "value": "cvv", "confidence": 0.92, "bare": true, "labels": {
+      "en": ["cvv", "cvv2", "cwv", "cvw", "cw", "cvc", "cvc2", "cvv/cvc", "security code", "card verification code", "card security code"], "fr": ["cryptogramme", "cryptogramme visuel", "code de sécurité"], "de": ["prüfnummer", "kartenprüfnummer", "prüfziffer"], "ar": ["رمز الأمان", "رمز التحقق من البطاقة"]}},
+    "card_expiry": {"category": "CREDIT_CARD", "group": "financial", "title": "Card expiry date", "value": "expiry", "confidence": 0.85, "bare": true, "labels": {
+      "en": ["expiry", "expiry date", "expiration", "expiration date", "expires", "exp", "exp date", "exp.", "valid thru", "valid until", "mm/yy"], "fr": ["date d'expiration", "expire fin", "expiration", "expire le", "valable jusqu'au"], "de": ["gültig bis", "ablaufdatum", "ablauf"], "ar": ["تاريخ انتهاء الصلاحية", "تاريخ الانتهاء", "صالحة إلى"]}},
+    "bank_customer": {"category": "REFERENCE", "group": "financial", "title": "Bank customer number", "value": "ref", "confidence": 0.8, "labels": {
+      "en": ["online banking id", "banking id", "customer banking id", "login id"], "fr": ["identifiant bancaire", "identifiant client bancaire", "identifiant internet"], "de": ["online-banking-id", "anmeldename", "teilnehmernummer"]}},
+    "transaction": {"category": "REFERENCE", "group": "financial", "title": "Transaction reference", "value": "ref", "confidence": 0.8, "labels": {
+      "en": ["transaction id", "transaction number", "transaction reference", "payment id", "payment reference", "transfer id", "transfer reference", "authorization code", "authorisation code"],
+      "fr": ["numéro de transaction", "n° de transaction", "référence de transaction", "référence du virement", "référence virement", "référence de paiement", "id transaction", "identifiant de transaction", "numéro d'autorisation"],
+      "de": ["transaktionsnummer", "transaktions-id", "zahlungsreferenz", "vorgangsnummer", "buchungsnummer"], "ar": ["رقم المعاملة", "رقم العملية", "مرجع التحويل"]}},
+    "salary": {"category": "SALARY", "group": "financial", "title": "Salary", "value": "money", "confidence": 0.9, "bare": true, "labels": {
+      "en": ["salary", "annual salary", "base salary", "gross salary", "net salary", "monthly salary", "current salary", "new salary", "basic salary", "compensation", "remuneration", "wage", "wages", "bonus", "pay rate", "net pay", "gross pay", "take-home pay"],
+      "fr": ["salaire", "salaire brut", "salaire net", "salaire brut annuel", "salaire brut mensuel", "salaire net mensuel", "salaire net annuel", "salaire de base", "salaire mensuel", "salaire annuel", "rémunération", "rémunération brute", "prime", "primes", "net à payer", "net a payer", "traitement mensuel"],
+      "de": ["gehalt", "bruttogehalt", "nettogehalt", "jahresgehalt", "monatsgehalt", "grundgehalt", "lohn", "bruttolohn", "nettolohn", "vergütung", "prämie", "auszahlungsbetrag"], "ar": ["الراتب", "الأجر", "المرتب", "الراتب الشهري", "الأجر الشهري", "الراتب الصافي", "الأجر الصافي", "المنحة"]}},
+    "amount": {"category": "FINANCIAL_AMOUNT", "group": "financial", "title": "Financial amount", "value": "money", "confidence": 0.75, "bare": true, "labels": {
+      "en": ["balance", "available balance", "current balance", "account balance", "closing balance", "opening balance", "net worth", "credit limit", "revenue", "turnover", "deal value", "contract value", "profit", "margin", "mrr", "arr", "amount", "loan amount", "outstanding debt"],
+      "fr": ["solde", "solde disponible", "solde actuel", "solde du compte", "nouveau solde", "ancien solde", "chiffre d'affaires", "montant", "montant du contrat", "montant du crédit", "bénéfice", "marge", "plafond", "découvert autorisé", "encours", "débit", "crédit"],
+      "de": ["kontostand", "saldo", "verfügbarer betrag", "umsatz", "gewinn", "betrag", "kreditrahmen", "vertragswert", "dispo", "dispokredit"], "ar": ["الرصيد", "الرصيد المتاح", "رصيد الحساب", "المبلغ", "رقم المعاملات", "مبلغ القرض"]}},
+
+    "employee_id": {"category": "ID_NUMBER", "group": "professional", "title": "Employee number", "value": "ref", "confidence": 0.85, "bare": true, "labels": {
+      "en": ["employee id", "employee number", "employee no", "staff id", "staff number", "badge number", "badge id", "payroll number"], "fr": ["matricule", "numéro matricule", "matricule interne", "matricule employé", "identifiant employé", "numéro d'employé", "numéro de salarié", "numéro de badge"],
+      "de": ["personalnummer", "personal-nr", "personalnr", "mitarbeiternummer", "mitarbeiter-nr", "mitarbeiter-id", "ausweisnummer mitarbeiter"], "ar": ["الرقم الوظيفي", "رقم الموظف", "المعرف الوحيد للموظف"]}},
+    "customer_id": {"category": "REFERENCE", "group": "professional", "title": "Customer number", "value": "ref", "confidence": 0.82, "bare": true, "labels": {
+      "en": ["customer id", "customer number", "customer no", "client id number", "client number", "client no", "member number", "membership number", "member id", "subscriber number", "loyalty number"],
+      "fr": ["numéro client", "n° client", "numéro de client", "code client", "identifiant client", "référence client", "numéro d'abonné", "numéro d'adhérent", "n° adhérent", "numéro de contrat", "n° de contrat"],
+      "de": ["kundennummer", "kunden-nr", "kundennr", "kunden-id", "mitgliedsnummer", "vertragsnummer"], "ar": ["رقم الحريف", "رقم العميل", "رقم المشترك", "رقم العقد"]}},
+    "supplier_id": {"category": "REFERENCE", "group": "professional", "title": "Supplier number", "value": "ref", "confidence": 0.82, "labels": {
+      "en": ["supplier id", "supplier number", "supplier no", "vendor id", "vendor number"], "fr": ["code fournisseur", "numéro fournisseur", "n° fournisseur", "référence fournisseur"], "de": ["lieferantennummer", "lieferanten-nr", "kreditorennummer"], "ar": ["رقم المزود", "رقم المورد"]}},
+    "ticket": {"category": "REFERENCE", "group": "professional", "title": "Internal reference", "value": "ref", "confidence": 0.75, "labels": {
+      "en": ["ticket id", "ticket number", "ticket no", "incident number", "incident id", "case number", "case id", "internal reference", "file number"], "fr": ["numéro de ticket", "n° de ticket", "numéro d'incident", "n° incident", "référence interne", "référence dossier", "référence du dossier", "numéro de dossier", "n° dossier", "n° de dossier", "dossier n°"],
+      "de": ["ticketnummer", "ticket-nr", "vorfallnummer", "fallnummer", "aktenzeichen", "interne referenz", "geschäftszeichen"], "ar": ["رقم الملف", "رقم التذكرة", "مرجع الملف", "رقم المطلب"]}},
+    "client": {"category": "CLIENT_NAME", "group": "professional", "title": "Client name", "value": "org", "confidence": 0.8, "labels": {
+      "en": ["client", "clients", "client name", "customer", "company", "company name", "supplier", "vendor", "employer", "partner company"], "fr": ["client", "cliente", "société", "raison sociale", "entreprise", "fournisseur", "employeur", "nom de la société"],
+      "de": ["kunde", "kundenname", "firma", "firmenname", "lieferant", "arbeitgeber", "auftraggeber"], "ar": ["الحريف", "العميل", "الشركة", "اسم الشركة", "المشغل", "المزود"]}},
+    "project": {"category": "PROJECT_NAME", "group": "professional", "title": "Project name", "value": "org", "confidence": 0.72, "labels": {
+      "en": ["project", "project name", "project codename", "confidential project", "secret project", "codename", "code name", "unreleased", "roadmap item"], "fr": ["projet", "projet confidentiel", "projet secret", "nom du projet", "nom de code"], "de": ["projekt", "vertrauliches projekt", "projektname", "codename", "deckname"], "ar": ["المشروع", "اسم المشروع", "مشروع سري"]}},
+
+    "patient_id": {"category": "MEDICAL", "group": "medical", "title": "Patient number", "value": "ref", "confidence": 0.88, "bare": true, "labels": {
+      "en": ["patient id", "patient number", "patient no", "mrn", "medical record", "medical record number", "medical record no", "hospital number", "nhs number"],
+      "fr": ["numéro de patient", "numéro patient", "n° patient", "id patient", "identifiant patient", "ipp", "dossier médical", "numéro de dossier", "numéro de dossier médical", "n° dossier médical"], "de": ["patientennummer", "patienten-nr", "patienten-id", "fallnummer patient", "krankenaktennummer"], "ar": ["رقم المريض", "رقم الملف الطبي", "الملف الطبي"]}},
+    "insurance_id": {"category": "MEDICAL", "group": "medical", "title": "Insurance number", "value": "ref", "confidence": 0.86, "bare": true, "labels": {
+      "en": ["insurance number", "insurance no", "insurance id", "policy number", "policy no", "health insurance number", "insurance policy"], "fr": ["numéro d'assuré", "numéro d'assurance", "n° assuré", "n° assurance", "numéro de police", "n° de police", "cnam", "numéro cnam", "identifiant cnam", "carte de soins", "mutuelle n°", "numéro de mutuelle"],
+      "de": ["versichertennummer", "versicherten-nr", "krankenversicherungsnummer", "krankenversichertennummer", "versicherungsnummer", "versicherungsschein-nr", "policennummer"], "ar": ["رقم التأمين", "رقم التأمين الصحي", "رقم بطاقة العلاج", "رقم المضمون"]}},
+    "diagnosis": {"category": "MEDICAL", "group": "medical", "title": "Health information", "value": "phrase", "confidence": 0.88, "labels": {
+      "en": ["diagnosis", "diagnoses", "primary diagnosis", "symptoms", "symptom", "medical history", "condition", "allergy", "allergies", "blood type", "blood group", "lab result", "lab results", "hba1c", "test result", "reason for visit"],
+      "fr": ["diagnostic", "symptômes", "symptôme", "antécédents", "antécédents médicaux", "allergie", "allergies", "groupe sanguin", "pathologie", "motif de consultation", "résultat d'analyse", "observations médicales"],
+      "de": ["diagnose", "diagnosen", "symptome", "vorerkrankungen", "krankengeschichte", "allergie", "allergien", "blutgruppe", "befund", "anamnese"], "ar": ["التشخيص", "الأعراض", "الحساسية", "فصيلة الدم", "السوابق المرضية", "نتيجة التحليل"]}},
+    "prescription": {"category": "MEDICAL", "group": "medical", "title": "Prescription", "value": "phrase", "confidence": 0.86, "labels": {
+      "en": ["prescription", "medication", "medications", "treatment", "dosage", "prescribed"], "fr": ["ordonnance", "traitement", "médicament", "médicaments", "posologie", "prescription"], "de": ["medikament", "medikamente", "medikation", "behandlung", "verordnung", "dosierung", "rezept"], "ar": ["الدواء", "الأدوية", "العلاج", "الوصفة الطبية", "الجرعة"]}},
+    "admin_reference": {"category": "REFERENCE", "group": "administrative", "title": "Administrative reference", "value": "ref", "confidence": 0.78, "labels": {
+      "en": ["application number", "application reference", "registration number", "certificate number", "student id", "student number"], "fr": ["numéro de demande", "n° de demande", "numéro d'enregistrement", "numéro allocataire", "n° allocataire", "numéro d'inscription", "numéro étudiant", "numéro de récépissé"],
+      "de": ["antragsnummer", "registriernummer", "bescheidnummer", "matrikelnummer", "registernummer"], "ar": ["رقم التسجيل", "رقم الوصل", "رقم الترسيم"]}},
+    "licence_plate": {"category": "LICENSE_PLATE", "group": "administrative", "title": "Vehicle registration", "value": "plate", "confidence": 0.85, "bare": true, "labels": {
+      "en": ["license plate", "licence plate", "plate", "plate number", "plate no", "registration plate", "vehicle registration", "registration no"], "fr": ["immatriculation", "plaque", "plaque d'immatriculation", "numéro d'immatriculation"], "de": ["kennzeichen", "kfz-kennzeichen", "amtliches kennzeichen"], "ar": ["رقم التسجيل المنجمي", "لوحة التسجيل", "رقم السيارة"]}},
+
+    "other": {"category": null, "group": "none", "title": "Not sensitive", "value": "none", "confidence": 0, "labels": {
+      "en": ["id", "date", "status", "department", "role", "title", "type", "note", "notes", "city", "country", "nationality", "category", "position", "team", "start", "end", "description", "reference", "stage", "action", "actions", "priority", "subject", "age", "gender", "sex", "order", "order number", "next step", "reason", "source", "version", "value", "domain", "path", "key", "size", "quantity", "qty", "price", "unit price", "total", "subtotal", "hours", "key name", "key id", "last used", "created", "updated", "job title", "file name", "filename", "user name", "username", "user", "login", "host name", "hostname", "host", "port", "display name", "domain name", "product name", "event name", "article", "item", "currency", "branch", "bank", "marital status", "hire date", "issue date", "invoice", "invoice number", "due date", "password policy", "password strength", "api key name", "token type", "token expires", "session timeout", "pin board", "phone model", "from", "to", "cc", "object", "website", "url", "language", "environment", "region", "comment", "comments", "remarks"],
+      "fr": ["statut", "état", "service", "département", "rôle", "fonction", "poste", "titre", "objet", "description", "désignation", "ville", "pays", "nationalité", "catégorie", "équipe", "début", "fin", "référence", "priorité", "sujet", "âge", "sexe", "commande", "numéro de commande", "quantité", "qté", "prix", "prix unitaire", "total", "sous-total", "heures", "nom du fichier", "nom de fichier", "nom d'utilisateur", "utilisateur", "identifiant", "nom de domaine", "nom du produit", "article", "devise", "agence", "banque", "situation familiale", "date d'embauche", "date de délivrance", "date d'émission", "facture", "numéro de facture", "échéance", "libellé", "commentaire", "remarque", "langue", "site web", "mois", "année", "délivrée le", "délivré le", "fait à", "nombre d'enfants"],
+      "de": ["datum", "abteilung", "rolle", "position", "titel", "typ", "art", "beschreibung", "stadt", "ort", "land", "staatsangehörigkeit", "kategorie", "mannschaft", "beginn", "ende", "referenz", "priorität", "betreff", "alter", "geschlecht", "bestellung", "bestellnummer", "menge", "preis", "einzelpreis", "summe", "gesamt", "stunden", "dateiname", "benutzername", "benutzer", "artikel", "währung", "filiale", "kreditinstitut", "familienstand", "eintrittsdatum", "ausstellungsdatum", "rechnung", "rechnungsnummer", "fällig", "bemerkung", "sprache", "monat", "jahr", "verwendungszweck"],
+      "ar": ["التاريخ", "الحالة", "القسم", "الوظيفة", "الخطة", "النوع", "المدينة", "البلد", "الجنسية", "الجنس", "السن", "الموضوع", "الكمية", "الثمن", "السعر", "المجموع", "الملاحظات", "ملاحظات", "اسم المستخدم", "البنك", "الفرع", "الحالة المدنية", "تاريخ الإصدار", "العدد", "المهنة"]}}
+  }
+}

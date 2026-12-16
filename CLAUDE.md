@@ -26,6 +26,7 @@ backend\.venv\Scripts\python scripts\run_benchmarks.py --split dev --modes C --d
 cd frontend; npm run site:build; npm run site:test       # website and web edition, production files in a subfolder
 backend\.venv\Scripts\python scripts\build_windows.py  # ZIP file and SHA-256 in release/
 backend\.venv\Scripts\python benchmarks\web_edition.py --set dev --details
+backend\.venv\Scripts\python benchmarks\field_set.py --set eval --edition desktop --details   # labelled data, 4 languages. Set final is closed
 backend\.venv\Scripts\python benchmarks\browser_set.py --set a --details   # pages drawn by Edge. Set d is the control set
 ```
 
@@ -33,6 +34,7 @@ backend\.venv\Scripts\python benchmarks\browser_set.py --set a --details   # pag
 
 - Contracts live in `backend/app/models/schemas.py`. After a change: `scripts/export_openapi.py`, then `npm run types`. Never edit `frontend/src/types/api.ts`.
 - Text offsets are Python code points. In TypeScript, slice with `Array.from(text)` (`features/codepoints.ts`).
+- Labels and entity types live in `backend/app/detectors/spec/entities.json`. `detectors/fields.py` and `frontend/src/web/fields.ts` must stay equivalent.
 - After a change of the Python rules: `scripts/export_web_rules.py`. Never edit `frontend/src/web/rules.json`.
 - Patterns need bounded or possessive quantifiers, and a negative test.
 - Interface texts use short sentences and no promise. Colours come from the tokens in `styles/index.css`. Severity is never shown by colour alone.

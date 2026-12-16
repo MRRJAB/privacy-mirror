@@ -169,3 +169,20 @@ test("an unknown address shows the not-found page", async ({ page }) => {
   expect((await page.goto("nothing/here"))?.status()).toBe(404);
   await expect(page.getByRole("heading")).toHaveText("This page does not exist.");
 });
+
+test("a Notepad window with labelled passwords and a key gives three findings", async ({ page }) => {
+  await page.goto("app/");
+  await page.locator("input[type=file]").setInputFiles("../backend/tests/data/notepad_note.png");
+  await expect(page.getByTestId("score")).toBeVisible();
+  await expect(page.getByTestId("finding").filter({ hasText: "Password" })).toHaveCount(2);
+  await expect(page.getByTestId("finding").filter({ hasText: "API key" })).toHaveCount(1);
+});
+
+test("Arabic is read, and announced as less reliable", async ({ page }) => {
+  const { outside } = await watch(page);
+  await page.goto("app/");
+  await page.locator("input[type=file]").setInputFiles("../backend/tests/data/arabic_note.png");
+  await expect(page.getByTestId("finding").filter({ hasText: "Password" })).toHaveCount(1);
+  await expect(page.getByText("Arabic is read less reliably")).toBeVisible();
+  expect(outside()).toEqual([]);
+});

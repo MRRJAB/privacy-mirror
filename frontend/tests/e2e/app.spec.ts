@@ -42,7 +42,7 @@ test("analyses, protects, verifies and exports; the exported file is clean when 
   await expect(page.getByTestId("compare")).toBeVisible();
   await expect(page.getByTestId("score")).toHaveAttribute("data-score", "0");
   await page.getByRole("button", { name: "Run verification" }).click();
-  await expect(page.getByTestId("report").locator("li")).toHaveCount(4);
+  await expect(page.getByTestId("report").locator("li")).toHaveCount(5);
   await expect(page.getByTestId("report").locator("li:not([data-status=pass])")).toHaveCount(0);
 
   const file = await exportFile(page);
@@ -242,10 +242,10 @@ test("an answer that arrives late is never attached to the next picture", async 
 test("a new policy says that the findings are out of date, and analyses again on request", async ({ page }) => {
   await analyseSample(page);
   await page.getByLabel("Policy").selectOption("banking");
-  await expect(page.getByText("come from the previous policy")).toBeVisible();
+  await expect(page.getByText("come from the previous settings")).toBeVisible();
   await page.getByRole("button", { name: "Analyse again" }).click();
   await expect(page.getByTestId("count")).toBeVisible();
-  await expect(page.getByText("come from the previous policy")).toHaveCount(0);
+  await expect(page.getByText("come from the previous settings")).toHaveCount(0);
 });
 
 test("AI firewall: the text offered for copy always matches the last choice and the current input", async ({ page }) => {
@@ -288,4 +288,38 @@ test("closing the tab deletes the original video from the temporary folder", asy
   expect(await status()).toBe(200);
   await other.close({ runBeforeUnload: false });
   await expect.poll(status, { timeout: 10_000 }).toBe(404);
+});
+
+test("the options, the text that was read and the doubts are shown", async ({ page }) => {
+  await page.goto("/#/screenshot");
+  await page.getByTestId("options").locator("summary").click();
+  await page.getByTestId("options-keywords").fill("meeting");
+  await page.getByLabel("Choose a file").setInputFiles("../backend/tests/data/arabic_note.png");
+  const findings = page.getByTestId("finding");
+  await expect(findings.filter({ hasText: "Tunisian identity card" })).toHaveCount(1);
+  await expect(findings.filter({ hasText: "Deduced from a label" }).first()).toBeVisible();
+  await page.getByTestId("reading").locator("summary").click();
+  await page.getByRole("button", { name: "Show the text" }).click();
+  await expect(page.getByTestId("reading-lines")).toContainText("09612345");
+
+  // A picture without text is not called safe.
+  await page.getByRole("button", { name: "Start over" }).click();
+  const blank = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [600, 300];
+    canvas.getContext("2d")?.fillRect(0, 0, 600, 300);
+    return canvas.toDataURL("image/png").split(",")[1] ?? "";
+  });
+  await page.getByLabel("Choose a file").setInputFiles({ name: "blank.png", mimeType: "image/png", buffer: Buffer.from(blank, "base64") });
+  await expect(page.getByTestId("limits")).toContainText("No text was read");
+});
+
+test("an identifier of the organisation is masked", async ({ page }) => {
+  await page.goto("/#/screenshot");
+  await page.getByTestId("options").locator("summary").click();
+  await page.getByTestId("options-identifiers").fill("UTF-#\nnot a format");
+  await page.getByLabel("Choose a file").setInputFiles("../backend/tests/data/notepad_note.png");
+  await expect(page.getByTestId("finding").filter({ hasText: "API key" })).toHaveCount(1);
+  await expect(page.getByTestId("finding").filter({ hasText: "Password" })).toHaveCount(2);
+  await expect(page.getByTestId("finding").filter({ hasText: "Your identifier" })).toHaveCount(1);
 });

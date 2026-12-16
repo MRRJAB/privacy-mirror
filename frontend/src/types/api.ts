@@ -202,7 +202,7 @@ export interface paths {
         put?: never;
         /**
          * Images Extract Text
-         * @description Local OCR only: used to bring a screenshot into the AI firewall.
+         * @description Local OCR only: for the text inspection panel, and to bring a screenshot into the AI firewall. Nothing is kept.
          */
         post: operations["images_extract_text_api_v1_images_extract_text_post"];
         delete?: never;
@@ -431,6 +431,12 @@ export interface components {
             policy_id: string;
             /** @default intelligent */
             mode: components["schemas"]["Mode"];
+            /**
+             * Options
+             * @description DetectionOptions as JSON
+             * @default {}
+             */
+            options: string;
         };
         /** Body_images_analyze_stream_api_v1_images_analyze_stream_post */
         Body_images_analyze_stream_api_v1_images_analyze_stream_post: {
@@ -447,6 +453,12 @@ export interface components {
             policy_id: string;
             /** @default intelligent */
             mode: components["schemas"]["Mode"];
+            /**
+             * Options
+             * @description DetectionOptions as JSON
+             * @default {}
+             */
+            options: string;
         };
         /** Body_images_extract_text_api_v1_images_extract_text_post */
         Body_images_extract_text_api_v1_images_extract_text_post: {
@@ -456,6 +468,12 @@ export interface components {
              * @description PNG, JPEG or WebP image
              */
             file: string;
+            /**
+             * Script
+             * @default auto
+             * @enum {string}
+             */
+            script: "auto" | "latin" | "arabic";
         };
         /** Body_images_redact_api_v1_images_redact_post */
         Body_images_redact_api_v1_images_redact_post: {
@@ -528,7 +546,7 @@ export interface components {
          * Category
          * @enum {string}
          */
-        Category: "PERSON_NAME" | "EMAIL" | "PHONE" | "ADDRESS" | "DATE_OF_BIRTH" | "ID_NUMBER" | "IBAN" | "BIC" | "CREDIT_CARD" | "BANK_ACCOUNT" | "SALARY" | "FINANCIAL_AMOUNT" | "API_KEY" | "ACCESS_TOKEN" | "JWT" | "PASSWORD" | "CONNECTION_STRING" | "PRIVATE_KEY" | "SESSION_ID" | "SECRET_URL" | "INTERNAL_HOST" | "FACE" | "LICENSE_PLATE" | "QR_CODE" | "BARCODE" | "MEDICAL" | "CLIENT_NAME" | "PROJECT_NAME" | "CONFIDENTIAL_MARKING" | "CUSTOM_KEYWORD" | "MANUAL";
+        Category: "PERSON_NAME" | "EMAIL" | "PHONE" | "ADDRESS" | "DATE_OF_BIRTH" | "ID_NUMBER" | "IBAN" | "BIC" | "CREDIT_CARD" | "BANK_ACCOUNT" | "SALARY" | "FINANCIAL_AMOUNT" | "API_KEY" | "ACCESS_TOKEN" | "JWT" | "PASSWORD" | "CONNECTION_STRING" | "PRIVATE_KEY" | "SESSION_ID" | "SECRET_URL" | "INTERNAL_HOST" | "FACE" | "LICENSE_PLATE" | "QR_CODE" | "BARCODE" | "MEDICAL" | "CLIENT_NAME" | "PROJECT_NAME" | "PERSONAL_DETAIL" | "REFERENCE" | "CONFIDENTIAL_MARKING" | "CUSTOM_KEYWORD" | "MANUAL";
         /**
          * Component
          * @description An optional part that the user can download.
@@ -579,6 +597,12 @@ export interface components {
             explanation: string;
             recommended_action: components["schemas"]["Action"];
             bounding_box: components["schemas"]["BoundingBox"];
+            /**
+             * Entity
+             * @description Precise type when the rules know it, such as Tunisian RIB.
+             * @default
+             */
+            entity: string;
         };
         /** DocumentContext */
         DocumentContext: {
@@ -623,6 +647,12 @@ export interface components {
             text: string;
             /** Lines */
             lines: number;
+            /**
+             * Items
+             * @description The same text line by line, with the confidence of the recognition.
+             * @default []
+             */
+            items: components["schemas"]["ReadLine"][];
         };
         /** Health */
         Health: {
@@ -665,6 +695,21 @@ export interface components {
              * @default []
              */
             warnings: string[];
+            /**
+             * @default {
+             *       "lines": 0,
+             *       "confidence": 0,
+             *       "unread": 0,
+             *       "scripts": []
+             *     }
+             */
+            reading: components["schemas"]["Reading"];
+            /**
+             * Limits
+             * @description Reasons not to trust an empty result. Shown next to the findings.
+             * @default []
+             */
+            limits: ("no_text" | "low_confidence" | "unsupported_language" | "incomplete" | "detector_unavailable")[];
         };
         /** Job */
         Job: {
@@ -747,6 +792,57 @@ export interface components {
              * @default 0.4
              */
             min_confidence: number;
+            /**
+             * Countries
+             * @description Formats of these countries only. Empty: every country.
+             * @default []
+             */
+            countries: ("TN" | "FR" | "DE" | "US")[];
+            /**
+             * Labels
+             * @default []
+             */
+            labels: string[];
+            /**
+             * Identifiers
+             * @default []
+             */
+            identifiers: string[];
+        };
+        /** ReadLine */
+        ReadLine: {
+            /** Text */
+            text: string;
+            /** Confidence */
+            confidence: number;
+            bounding_box: components["schemas"]["BoundingBox"];
+        };
+        /**
+         * Reading
+         * @description How well the text was read. The text itself is only given by /images/extract-text, when the user asks to see it.
+         */
+        Reading: {
+            /**
+             * Lines
+             * @default 0
+             */
+            lines: number;
+            /**
+             * Confidence
+             * @default 0
+             */
+            confidence: number;
+            /**
+             * Unread
+             * @description Areas that look like text and could not be read.
+             * @default 0
+             */
+            unread: number;
+            /**
+             * Scripts
+             * @default []
+             */
+            scripts: ("latin" | "arabic" | "other")[];
         };
         /**
          * RedactionStyle
@@ -773,6 +869,11 @@ export interface components {
              * @default []
              */
             metadata: components["schemas"]["Severity"][];
+            /**
+             * Limits
+             * @default []
+             */
+            limits: ("no_text" | "low_confidence" | "unsupported_language" | "incomplete" | "detector_unavailable")[];
         };
         /** RiskScore */
         RiskScore: {
@@ -925,7 +1026,7 @@ export interface components {
              * Name
              * @enum {string}
              */
-            name: "masked_regions" | "readable_content" | "metadata" | "engines";
+            name: "masked_regions" | "readable_content" | "metadata" | "engines" | "reading";
             /**
              * Status
              * @enum {string}
@@ -1114,6 +1215,42 @@ export interface components {
              */
             format: "png" | "jpeg" | "webp";
         };
+        /**
+         * DetectionOptions
+         * @description What the user adds to the policy for one analysis. Never stored.
+         */
+        DetectionOptions: {
+            /**
+             * Script
+             * @description Alphabet of the picture. auto: Latin first, then Arabic where Latin fails.
+             * @default auto
+             * @enum {string}
+             */
+            script: "auto" | "latin" | "arabic";
+            /**
+             * Countries
+             * @description Formats of these countries only. Empty: every country.
+             * @default []
+             */
+            countries: ("TN" | "FR" | "DE" | "US")[];
+            /**
+             * Keywords
+             * @default []
+             */
+            keywords: string[];
+            /**
+             * Labels
+             * @description Labels of your organisation: the value next to them is reported.
+             * @default []
+             */
+            labels: string[];
+            /**
+             * Identifiers
+             * @description Formats such as EMP-####. # is a digit, @ a letter, * either.
+             * @default []
+             */
+            identifiers: string[];
+        };
         /** VerificationRequest */
         VerificationRequest: {
             /**
@@ -1130,6 +1267,16 @@ export interface components {
             policy_id: string;
             /** @default intelligent */
             mode: components["schemas"]["Mode"];
+            /**
+             * @default {
+             *       "script": "auto",
+             *       "countries": [],
+             *       "keywords": [],
+             *       "labels": [],
+             *       "identifiers": []
+             *     }
+             */
+            detection: components["schemas"]["DetectionOptions"];
         };
     };
     responses: never;

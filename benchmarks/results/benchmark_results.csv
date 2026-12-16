@@ -1,6 +1,4 @@
 set,mode,label,images,precision,recall,f1,miss_rate,critical_recall,critical_fully_hidden,mean_iou,effective_coverage,fully_hidden,false_positive_rate,false_positives,peak_rss_mb,latency_mean_ms,latency_median_ms,latency_p95_ms
-full,A,OCR + rules,68,1.0,0.4828,0.6512,0.5172,1.0,1.0,0.5936,0.4856,0.4828,0.0,0,906,1644,1530,2988
-full,B,OCR + rules + NER,68,1.0,0.6169,0.7631,0.3831,1.0,1.0,0.583,0.6223,0.6169,0.0,0,995,1572,1472,2978
-full,C,OCR + rules + NER + vision + context,68,0.9837,0.9272,0.9546,0.0728,1.0,1.0,0.5781,0.9298,0.9272,0.0,4,957,1626,1510,2967
-llm_subset,C,OCR + rules + NER + vision + context,17,0.9831,0.9062,0.9431,0.0938,1.0,1.0,0.5788,0.9168,0.9062,0.0,1,937,1510,1484,2714
-llm_subset,D,Mode C + local LLM,17,0.95,0.8906,0.9193,0.1094,0.9091,1.0,0.5795,0.948,0.9375,0.0,3,940,3585,2765,6279
+full,A,OCR + rules,68,0.9831,0.8927,0.9357,0.1073,1.0,1.0,0.5804,0.8927,0.8927,0.0,4,869,1408,1286,2392
+full,B,OCR + rules + NER,68,0.9841,0.9502,0.9669,0.0498,1.0,1.0,0.576,0.9528,0.9502,0.0,4,1010,1238,1178,2253
+full,C,OCR + rules + NER + vision + context,68,0.9729,0.9617,0.9673,0.0383,1.0,1.0,0.5757,0.9643,0.9617,0.0,7,962,1324,1238,2469

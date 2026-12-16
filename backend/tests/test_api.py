@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from unittest.mock import ANY
 
 import pytest
 
@@ -122,7 +123,7 @@ class TestFlows:
 
     def test_extract_text(self, client):
         r = client.post(f"{API}/images/extract-text", files=upload(to_bytes(render(["Quarterly summary"]))))
-        assert r.json() == {"text": "Quarterly summary", "lines": 1}
+        assert r.json() == {"text": "Quarterly summary", "lines": 1, "items": ANY}
 
     def test_stats_hold_no_value(self, client):
         client.post(f"{API}/text/analyze", json={"text": self.TEXT})

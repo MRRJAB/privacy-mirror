@@ -86,6 +86,8 @@ def application(target: Path) -> None:
     shutil.copytree(ROOT / "backend/app", target / "backend/app", ignore=ignore)
     (target / "backend/models").mkdir()
     shutil.copy2(ROOT / "backend/models/face_detection_yunet_2023mar.onnx", target / "backend/models")  # MIT, 0.2 MB
+    (target / "backend/models/ocr-arabic").mkdir()
+    shutil.copy2(ROOT / "backend/models/ocr-arabic/arabic_PP-OCRv5_rec_mobile.onnx", target / "backend/models/ocr-arabic")  # Apache-2.0, 8 MB
     shutil.copytree(ROOT / "frontend/dist", target / "frontend/dist")
     (target / "benchmarks/results").mkdir(parents=True)
     shutil.copy2(ROOT / "benchmarks/results/benchmark_results.json", target / "benchmarks/results")

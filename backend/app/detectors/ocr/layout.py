@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import statistics
 
-from app.detectors.document import SEGMENT_GAP, Box, Segment, TextDocument
+from app.detectors.document import ARABIC, SEGMENT_GAP, Box, Segment, TextDocument, right_to_left
 from app.detectors.ocr.base import OcrLine
 
 _NARROW = frozenset("iIl1.,:;'|!()[]{}jtfr ")
@@ -16,6 +16,12 @@ def _weight(ch: str) -> float:
 
 
 def _spread(text: str, box: Box) -> list[Box]:
+    if ARABIC.search(text):  # the first letter is the rightmost one
+        return [(box[0] + box[2] - b[2], b[1], box[0] + box[2] - b[0], b[3]) for b in _spread_left_to_right(text, box)]
+    return _spread_left_to_right(text, box)
+
+
+def _spread_left_to_right(text: str, box: Box) -> list[Box]:
     """Estimate one box per character inside a word.
 
     The font is unknown: each box covers the place of the character in a proportional font and in a fixed-width one.
@@ -48,6 +54,21 @@ def char_boxes(line: OcrLine) -> list[Box | None]:
     return boxes
 
 
+def _joined(row: list[OcrLine]) -> list[OcrLine]:
+    """The detector often cuts a fixed-width line between two words: "CIN" and "papa : 0961...". A column is further away."""
+    out: list[OcrLine] = []
+    for line in sorted(row, key=lambda ln: ln.box[0]):
+        last = out[-1] if out else None
+        if last and not ARABIC.search(last.text + line.text):
+            size = min(last.box[3] - last.box[1], line.box[3] - line.box[1])
+            if line.box[0] - last.box[2] < 0.45 * size and max(last.box[3] - last.box[1], line.box[3] - line.box[1]) < 1.6 * size:
+                box = (last.box[0], min(last.box[1], line.box[1]), max(last.box[2], line.box[2]), max(last.box[3], line.box[3]))
+                out[-1] = OcrLine(f"{last.text} {line.text}", box, min(last.score, line.score), last.words + line.words)
+                continue
+        out.append(line)
+    return out
+
+
 def document_from_ocr(lines: list[OcrLine]) -> TextDocument:
     lines = [ln for ln in lines if ln.text.strip()]
     if not lines:
@@ -73,7 +94,7 @@ def document_from_ocr(lines: list[OcrLine]) -> TextDocument:
             parts.append("\n")
             chars.append(None)
             pos += 1
-        for i, line in enumerate(sorted(row, key=lambda ln: ln.box[0])):
+        for i, line in enumerate(_joined(row)):
             if i:
                 parts.append(SEGMENT_GAP)
                 chars.extend([None] * len(SEGMENT_GAP))
@@ -81,7 +102,7 @@ def document_from_ocr(lines: list[OcrLine]) -> TextDocument:
             parts.append(line.text)
             chars.extend(char_boxes(line))
             segments.append(Segment(pos, pos + len(line.text), line.box[0], line.box[2], r,
-                                    (line.box[1] + line.box[3]) / 2))
+                                    (line.box[1] + line.box[3]) / 2, line.box[3] - line.box[1], right_to_left(line.text)))
             pos += len(line.text)
     return TextDocument("".join(parts), segments, chars)
 

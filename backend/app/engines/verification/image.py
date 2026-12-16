@@ -57,7 +57,7 @@ def covered(d: Detection, regions: list[RedactionRegion]) -> bool:
 
 def verify_image(data: bytes, request: VerificationRequest, policy: Policy,
                  token: CancelToken | None = None) -> VerificationReport:
-    analysis, _ = analyze_image(data, policy, request.mode, token)
+    analysis, _ = analyze_image(data, policy, request.mode, token, options=request.detection)
     pixels = load_image(data).pixels
     checks: list[VerificationCheck] = []
 
@@ -88,6 +88,9 @@ def verify_image(data: bytes, request: VerificationRequest, policy: Policy,
     broken = [e for e in analysis.engines if e.status in ("failed", "unavailable")]
     check("engines", not broken, "Every requested detector ran.",
           "Did not run: " + ", ".join(e.name for e in broken), "warn")
+    hard = [x for x in analysis.limits if x in ("low_confidence", "unsupported_language", "incomplete")]
+    check("reading", not hard, "The remaining text was read without difficulty.",
+          "Part of the remaining text could not be read well: look at it yourself.", "warn")
     risk = score([RiskItem(severity=d.severity, confidence=d.confidence) for d in residual], analysis.engines,
-                 [m.severity for m in analysis.metadata])
+                 [m.severity for m in analysis.metadata], analysis.limits)
     return VerificationReport(checks=checks, residual=residual, metadata=analysis.metadata, risk=risk)

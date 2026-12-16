@@ -1,24 +1,24 @@
 {
  "edition": "web",
  "set": "test",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "browser": "msedge 159.0.4402.55",
  "os": "Windows-11-10.0.26300-SP0",
  "pictures": 68,
  "entities": 261,
- "detected": 226,
- "missed": 35,
- "false_positives": 6,
- "precision": 0.9741,
- "recall": 0.8659,
- "f1": 0.9168,
- "miss_rate": 0.1341,
+ "detected": 241,
+ "missed": 20,
+ "false_positives": 9,
+ "precision": 0.964,
+ "recall": 0.9234,
+ "f1": 0.9433,
+ "miss_rate": 0.0766,
  "critical_entities": 44,
- "critical_recall": 0.9318,
- "critical_fully_hidden": 0.9545,
- "mean_iou": 0.5724,
- "effective_coverage": 0.8825,
- "fully_hidden": 0.8736,
+ "critical_recall": 0.9545,
+ "critical_fully_hidden": 0.9773,
+ "mean_iou": 0.5619,
+ "effective_coverage": 0.9329,
+ "fully_hidden": 0.9272,
  "negative_images": 16,
  "negative_images_with_alert": 0,
  "false_positive_rate": 0.0,
@@ -37,7 +37,7 @@
   },
   "BIC": {
    "n": 4,
-   "recall": 0.0
+   "recall": 1.0
   },
   "CLIENT_NAME": {
    "n": 24,
@@ -57,7 +57,7 @@
   },
   "EMAIL": {
    "n": 27,
-   "recall": 0.9259
+   "recall": 0.963
   },
   "FACE": {
    "n": 3,
@@ -73,7 +73,7 @@
   },
   "ID_NUMBER": {
    "n": 8,
-   "recall": 0.5
+   "recall": 1.0
   },
   "INTERNAL_HOST": {
    "n": 8,
@@ -89,15 +89,15 @@
   },
   "PASSWORD": {
    "n": 8,
-   "recall": 0.75
+   "recall": 0.875
   },
   "PERSON_NAME": {
    "n": 59,
-   "recall": 0.7119
+   "recall": 0.7797
   },
   "PHONE": {
    "n": 21,
-   "recall": 0.9048
+   "recall": 0.9524
   },
   "PROJECT_NAME": {
    "n": 3,
@@ -111,47 +111,47 @@
  "recall_by_difficulty": {
   "cropped": {
    "n": 26,
-   "recall": 0.9231
+   "recall": 0.9615
   },
   "dark": {
    "n": 34,
-   "recall": 0.8824
+   "recall": 0.9706
   },
   "hidpi": {
    "n": 34,
-   "recall": 0.8824
+   "recall": 0.9412
   },
   "jpeg": {
    "n": 34,
-   "recall": 0.9118
+   "recall": 0.9706
   },
   "low_contrast": {
    "n": 33,
-   "recall": 0.9091
+   "recall": 0.9394
   },
   "normal": {
    "n": 34,
-   "recall": 0.8824
+   "recall": 0.9412
   },
   "small": {
    "n": 33,
-   "recall": 0.8485
+   "recall": 0.8788
   },
   "tilted": {
    "n": 33,
-   "recall": 0.697
+   "recall": 0.7879
   }
  },
  "false_positives_by_category": {
   "CONFIDENTIAL_MARKING": 3,
   "PASSWORD": 1,
-  "PHONE": 1,
+  "PERSON_NAME": 4,
   "PROJECT_NAME": 1
  },
- "values_visible_after_export": 33,
- "critical_values_visible_after_export": 2,
+ "values_visible_after_export": 19,
+ "critical_values_visible_after_export": 1,
  "latency_ms": {
-  "median": 1115,
-  "max": 2926
+  "median": 1264,
+  "max": 4452
  }
 }

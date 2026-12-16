@@ -2,6 +2,34 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-17
+
+Published as the web edition. The Windows package online is still 0.1.0.
+
+Detection was rebuilt after a screenshot of a Notepad window, with two labelled passwords and an API key, gave no finding.
+
+### Added
+
+- One list of 56 entity types with their labels in English, French, German and Arabic, used by both editions. See [docs/DETECTION.md](docs/DETECTION.md).
+- Search of the value beside a label, under it, or in its column. Checks for Tunisian, French and German formats.
+- Arabic text recognition. Weaker than the other languages, and announced as partial in the web edition.
+- French and German text recognition in the web edition.
+- Detection options: language, countries, your own words, labels and identifier formats. The last three can be saved in a policy.
+- Messages when no text was read, when the text was hard to read, when an alphabet is not supported, or when the analysis is incomplete.
+- A panel that shows the text that was read, on request.
+- A second evaluation set: 324 pictures in four languages.
+
+### Changed
+
+- A score of 0 is neutral instead of green, and says that it is not a guarantee.
+- Each finding says if it comes from a known format, a label, a model or your own rule.
+- The web edition loads more: about 10 MB, and up to 6 MB more for Arabic, only when it is needed.
+
+### Fixed
+
+- A key or token made of letters only was ignored, even next to its label.
+- A label and its value were separated when text recognition lost the colon.
+
 ## [0.1.0] - 2026-12-16
 
 First version, Public Beta.

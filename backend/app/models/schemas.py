@@ -49,6 +49,8 @@ class Category(StrEnum):
     MEDICAL = "MEDICAL"
     CLIENT_NAME = "CLIENT_NAME"
     PROJECT_NAME = "PROJECT_NAME"
+    PERSONAL_DETAIL = "PERSONAL_DETAIL"  # place of birth, signature
+    REFERENCE = "REFERENCE"  # customer, supplier, ticket, transaction and administrative numbers
     CONFIDENTIAL_MARKING = "CONFIDENTIAL_MARKING"
     CUSTOM_KEYWORD = "CUSTOM_KEYWORD"
     MANUAL = "MANUAL"
@@ -76,6 +78,26 @@ class Mode(StrEnum):
     ADVANCED = "advanced"
 
 
+Country = Literal["TN", "FR", "DE", "US"]
+Script = Literal["auto", "latin", "arabic"]
+Limit = Literal["no_text", "low_confidence", "unsupported_language", "incomplete", "detector_unavailable"]
+ShortText = Annotated[str, Field(min_length=2, max_length=80)]
+# "EMP-####": # is a digit, @ a letter, * a letter or a digit. Anything else is itself.
+Mask = Annotated[str, Field(min_length=3, max_length=40, pattern=r"^[^\s].*[#@*]|^[#@*]")]
+
+
+class DetectionOptions(BaseModel):
+    """What the user adds to the policy for one analysis. Never stored."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    script: Script = Field("auto", description="Alphabet of the picture. auto: Latin first, then Arabic where Latin fails.")
+    countries: Annotated[list[Country], Field(max_length=10)] = Field([], description="Formats of these countries only. Empty: every country.")
+    keywords: Annotated[list[ShortText], Field(max_length=200)] = []
+    labels: Annotated[list[ShortText], Field(max_length=100)] = Field([], description="Labels of your organisation: the value next to them is reported.")
+    identifiers: Annotated[list[Mask], Field(max_length=100)] = Field([], description="Formats such as EMP-####. # is a digit, @ a letter, * either.")
+
+
 class BoundingBox(BaseModel):
     x: int
     y: int
@@ -98,6 +120,16 @@ class Finding(BaseModel):
 
 class Detection(Finding):
     bounding_box: BoundingBox
+    entity: str = Field("", description="Precise type when the rules know it, such as Tunisian RIB.")
+
+
+class Reading(BaseModel):
+    """How well the text was read. The text itself is only given by /images/extract-text, when the user asks to see it."""
+
+    lines: int = 0
+    confidence: Annotated[float, Field(ge=0, le=1)] = 0
+    unread: int = Field(0, description="Areas that look like text and could not be read.")
+    scripts: list[Literal["latin", "arabic", "other"]] = []
 
 
 class TextDetection(Finding):
@@ -148,6 +180,8 @@ class ImageAnalysis(BaseModel):
     risk: RiskScore
     duration_ms: int
     warnings: list[str] = []
+    reading: Reading = Reading()
+    limits: list[Limit] = Field([], description="Reasons not to trust an empty result. Shown next to the findings.")
 
 
 class RedactionStyle(StrEnum):
@@ -174,10 +208,11 @@ class VerificationRequest(BaseModel):
     style: RedactionStyle = RedactionStyle.OPAQUE
     policy_id: str = "default"
     mode: Mode = Mode.INTELLIGENT
+    detection: DetectionOptions = DetectionOptions()
 
 
 class VerificationCheck(BaseModel):
-    name: Literal["masked_regions", "readable_content", "metadata", "engines"]
+    name: Literal["masked_regions", "readable_content", "metadata", "engines", "reading"]
     status: Literal["pass", "warn", "fail"]
     detail: str
 
@@ -201,6 +236,7 @@ class RiskRequest(BaseModel):
     remaining: Annotated[list[RiskItem], Field(max_length=5000)]
     engines: list[EngineStatus] = []
     metadata: list[Severity] = []
+    limits: list[Limit] = []
 
 
 class TextAnalyzeRequest(BaseModel):
@@ -240,9 +276,16 @@ class TextRedaction(BaseModel):
     risk: RiskScore
 
 
+class ReadLine(BaseModel):
+    text: str
+    confidence: Annotated[float, Field(ge=0, le=1)]
+    bounding_box: BoundingBox
+
+
 class ExtractedText(BaseModel):
     text: str
     lines: int
+    items: list[ReadLine] = Field([], description="The same text line by line, with the confidence of the recognition.")
 
 
 class Policy(BaseModel):
@@ -257,6 +300,14 @@ class Policy(BaseModel):
     keywords: Annotated[list[Annotated[str, Field(min_length=2, max_length=80)]], Field(max_length=200)] = []
     internal_domains: Annotated[list[Annotated[str, Field(min_length=3, max_length=120)]], Field(max_length=100)] = []
     min_confidence: Annotated[float, Field(ge=0, le=1)] = 0.4
+    countries: Annotated[list[Country], Field(max_length=10)] = Field([], description="Formats of these countries only. Empty: every country.")
+    labels: Annotated[list[ShortText], Field(max_length=100)] = []
+    identifiers: Annotated[list[Mask], Field(max_length=100)] = []
+
+    def extended(self, options: DetectionOptions) -> Policy:
+        return self.model_copy(update={
+            "countries": options.countries or self.countries, "keywords": [*self.keywords, *options.keywords],
+            "labels": [*self.labels, *options.labels], "identifiers": [*self.identifiers, *options.identifiers]})
 
 
 class VideoTrack(Finding):

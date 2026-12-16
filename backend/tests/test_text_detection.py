@@ -6,6 +6,7 @@ import pytest
 
 from app.detectors.contextual import rules
 from app.detectors.document import document_from_text
+from app.detectors.pii import ner
 from app.detectors.pii import patterns as pii
 from app.detectors.pii.validators import iban_ok, luhn_ok, nir_ok
 from app.detectors.secrets import patterns as secrets
@@ -168,3 +169,18 @@ def test_pathological_input_is_fast():
         t0 = time.perf_counter()
         found(text)
         assert time.perf_counter() - t0 < 5, text[:8]
+
+
+def test_value_cut_at_the_edge_of_the_window():
+    """The line is full and the rest is short: "...@db.exampl" goes on below. A shorter line above, or an assignment, does not."""
+    url = "postgres" + "://app:" + "Pike52eaRJ" + "@db.exampl"
+    doc = document_from_text(f"DATABASE_URL={url}\ne.net:3306/shop\nnpm run deploy")
+    assert any(doc.text[s.start : s.end].endswith("/shop") for s in secrets.detect(doc))
+    doc = document_from_text(f"DATABASE_URL={url}\nPORT=8080")
+    assert not any("PORT" in doc.text[s.start : s.end] for s in secrets.detect(doc))
+
+
+@pytest.mark.parametrize("text", ["From: Joaquin Nakagawa <j.n@example.net>", "Kind regards,\nJoaquin Nakagawa", "Mit freundlichen Grüßen\nJoaquin Nakagawa"])
+def test_name_in_a_message(text):
+    doc = document_from_text(text)
+    assert "Joaquin Nakagawa" in [doc.text[s.start : s.end] for s in ner.detect(doc) if s.source == "name_rules"]

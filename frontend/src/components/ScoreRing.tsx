@@ -4,7 +4,7 @@ import { SEVERITY_TEXT } from "./ui";
 
 export function ScoreRing({ risk, caption }: { risk: RiskScore; caption?: string | undefined }) {
   const { t } = useApp();
-  const tone = risk.score === 0 ? "text-ok" : SEVERITY_TEXT[risk.level];
+  const tone = risk.score === 0 ? "text-muted" : SEVERITY_TEXT[risk.level];
   return (
     <div className="flex items-center gap-4" data-testid="score" data-score={risk.score}>
       <svg viewBox="0 0 80 80" className={`size-20 shrink-0 -rotate-90 ${tone}`} aria-hidden>

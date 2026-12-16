@@ -12,6 +12,7 @@ from dataclasses import dataclass, replace
 from app.core.cancel import CancelToken
 from app.core.errors import Cancelled, EngineUnavailable
 from app.core.logging import describe_exception
+from app.detectors import fields
 from app.detectors.contextual import llm
 from app.detectors.contextual import rules as context_rules
 from app.detectors.document import Span, TextDocument
@@ -87,7 +88,15 @@ def _policy_spans(doc: TextDocument, policy: Policy) -> list[Span]:
         for m in re.finditer(rx, doc.text, re.I):
             out.append(Span(m.start(), m.end(), Category.INTERNAL_HOST, 1.0, ConfidenceKind.USER, "policy",
                             "Internal domain listed in the active policy"))
+    for mask in policy.identifiers:
+        for m in re.finditer(mask_pattern(mask), doc.text, re.I):
+            out.append(Span(m.start(), m.end(), Category.REFERENCE, 1.0, ConfidenceKind.USER, "policy", "Identifier of your organisation", "Your identifier"))
     return out
+
+
+def mask_pattern(mask: str) -> str:
+    kinds = {"#": r"\d", "@": r"[^\W\d_]", "*": r"[^\W_]"}
+    return r"(?<![^\W_])" + "".join(kinds.get(c) or (r"[ \-]?" if c in " -" else re.escape(c)) for c in mask) + r"(?![^\W_])"
 
 
 _PROPAGATE = {Category.PERSON_NAME, Category.CLIENT_NAME, Category.PASSWORD, Category.API_KEY, Category.ACCESS_TOKEN,
@@ -142,7 +151,7 @@ def detect_text(
             token.check()
         return run_stage(name, fn, [], engines)
 
-    spans = step("rules", lambda: pii.detect(doc) + secrets.detect(doc) + _policy_spans(doc, policy))
+    spans = step("rules", lambda: pii.detect(doc) + secrets.detect(doc) + fields.detect(doc, policy.countries, policy.labels) + _policy_spans(doc, policy))
     if pipeline.ner:
         spans += step("ner", lambda: ner.detect(doc) if doc.text.strip() else [])
     if pipeline.context:

@@ -1,11 +1,11 @@
-"""Download the optional face and name models, on explicit request only. Standard library only.
+"""Download the optional face, name and Arabic reading models, on explicit request only. Standard library only.
 
     python scripts/download_models.py          ask before downloading
     python scripts/download_models.py --yes    do not ask
     python scripts/download_models.py --check  report what is installed, never connect
 
 The list, with the pinned SHA-256 of every file, is in backend/app/services/components.py. The settings page of the
-application offers the same downloads. The OCR models need no download: they ship inside the rapidocr Python package.
+application offers the same downloads. The other OCR models need no download: they ship inside the rapidocr Python package.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from app.services.components import COMPONENTS, ChecksumMismatch, install
 
-MODELS = [COMPONENTS["faces"], COMPONENTS["names"]]
+MODELS = [COMPONENTS["faces"], COMPONENTS["names"], COMPONENTS["arabic"]]
 
 
 def main() -> int:
@@ -32,7 +32,7 @@ def main() -> int:
     if args.check or not missing:
         return 1 if missing else 0
     if not args.yes:
-        print("\nThese files will be downloaded from github.com and huggingface.co. Nothing about you or your files is sent.")
+        print("\nThese files will be downloaded from github.com, huggingface.co and modelscope.cn. Nothing about you or your files is sent.")
         if input("Download now? [y/N] ").strip().lower() not in ("y", "yes"):
             print("Nothing downloaded. Names and faces will not be detected until the models are installed.")
             return 1

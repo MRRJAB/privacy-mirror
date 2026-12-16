@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const NONE = { script: "auto" as const, countries: [], keywords: [], labels: [], identifiers: [] };
+
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 const stream = (...chunks: string[]) =>
   new Response(new ReadableStream({ start(c) { chunks.forEach((x) => c.enqueue(new TextEncoder().encode(x))); c.close(); } }));
@@ -31,11 +33,11 @@ describe("API client", () => {
   it("reads events split across chunks", async () => {
     fetchMock.mockResolvedValueOnce(json({ token: "t" })).mockResolvedValueOnce(stream('{"type":"stage","sta', 'ge":"ocr","status":"running"}\n{"type":"result","result":{}}\n'));
     const seen: string[] = [];
-    await (await load()).analyzeImage(new Blob(["x"]), "default", "fast", (e) => seen.push(e.type), new AbortController().signal);
+    await (await load()).analyzeImage(new Blob(["x"]), "default", "fast", NONE, (e) => seen.push(e.type), new AbortController().signal);
     expect(seen).toEqual(["stage", "result"]);
   });
   it("fails when the stream ends without a result, instead of looking clean", async () => {
     fetchMock.mockResolvedValueOnce(json({ token: "t" })).mockResolvedValueOnce(stream('{"type":"stage","stage":"ocr","status":"running"}\n'));
-    await expect((await load()).analyzeImage(new Blob(["x"]), "default", "fast", () => undefined, new AbortController().signal)).rejects.toMatchObject({ code: "interrupted" });
+    await expect((await load()).analyzeImage(new Blob(["x"]), "default", "fast", NONE, () => undefined, new AbortController().signal)).rejects.toMatchObject({ code: "interrupted" });
   });
 });

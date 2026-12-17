@@ -78,6 +78,20 @@ def test_setup_lists_the_parts_without_connecting(client, no_network):
     assert client.post("/api/v1/quit").status_code == 404  # started from the source code: Ctrl+C
 
 
+def test_every_model_of_the_package_is_copied_and_an_existing_one_is_kept(tmp_path):
+    """The Arabic model is in a subfolder: it was in the package, and never used."""
+    from app.desktop import copy_models
+
+    bundled, models = tmp_path / "bundled", tmp_path / "data/models"
+    (bundled / "ocr-arabic").mkdir(parents=True)
+    (bundled / "faces.onnx").write_bytes(b"new")
+    (bundled / "ocr-arabic/arabic.onnx").write_bytes(b"arabic")
+    models.mkdir(parents=True)
+    (models / "faces.onnx").write_bytes(b"kept")
+    copy_models(bundled, models)
+    assert (models / "ocr-arabic/arabic.onnx").read_bytes() == b"arabic" and (models / "faces.onnx").read_bytes() == b"kept"
+
+
 @pytest.mark.skipif(sys.platform != "win32", reason="the package is for Windows")
 def test_the_launcher_starts_once_and_stops_cleanly(tmp_path):
     env = os.environ | {"PM_DATA_DIR": str(tmp_path / "data"), "PYTHONPATH": str(BACKEND), "PM_OLLAMA_URL": "http://127.0.0.1:9"}

@@ -74,14 +74,20 @@ def free_port() -> socket.socket:
     raise OSError(f"Ports {PORTS[0]} to {PORTS[-1]} are all in use.")
 
 
+def copy_models(bundled: Path, models: Path) -> None:
+    """The models of the package, subfolders included (ocr-arabic). A model that is already there is kept."""
+    for file in bundled.rglob("*.onnx"):
+        target = models / file.relative_to(bundled)
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(file, target)
+
+
 def prepare(data: Path, port: int) -> None:
     """The environment must be complete before the application modules are imported."""
     models = data / "models"
     models.mkdir(parents=True, exist_ok=True)
-    bundled = Path(__file__).resolve().parents[1] / "models"
-    for file in bundled.glob("*.onnx"):
-        if not (models / file.name).exists():
-            shutil.copyfile(file, models / file.name)
+    copy_models(Path(__file__).resolve().parents[1] / "models", models)
     os.environ |= {"PM_PACKAGED": "1", "PM_HOST": "127.0.0.1", "PM_PORT": str(port), "PM_DATA_DIR": str(data),
                    "PM_MODELS_DIR": str(models)}
 

@@ -41,7 +41,7 @@ The address is `https://<account>.github.io/privacy-mirror/`. The links of the p
 gh release create v0.2.0 release\PrivacyMirror-0.2.0-Windows-x64.zip release\SHA256SUMS.txt --title "Privacy Mirror 0.2.0" --notes-file docs\RELEASE_NOTES.md
 ```
 
-Then put the new version and size in `desktopPackage` (`frontend/vite.site.config.ts`) and run the Pages workflow: the download button points to that release.
+Publish the release before the website: the download button contains the version of `frontend/package.json`. The size is `PACKAGE_SIZE` in `frontend/vite.site.config.ts`.
 
 ## 5. Settings
 

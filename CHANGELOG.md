@@ -4,8 +4,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [0.2.0] - 2026-12-17
 
-Published as the web edition. The Windows package online is still 0.1.0.
-
 Detection was rebuilt after a screenshot of a Notepad window, with two labelled passwords and an API key, gave no finding.
 
 ### Added
@@ -29,6 +27,7 @@ Detection was rebuilt after a screenshot of a Notepad window, with two labelled 
 
 - A key or token made of letters only was ignored, even next to its label.
 - A label and its value were separated when text recognition lost the colon.
+- The Windows package contained the Arabic model but did not use it. Corrected before the release.
 
 ## [0.1.0] - 2026-12-16
 

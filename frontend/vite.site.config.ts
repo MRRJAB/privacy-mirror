@@ -16,14 +16,13 @@ const { version } = JSON.parse(readFileSync(resolve(here, "package.json"), "utf8
 const repository = process.env.PM_REPOSITORY ?? process.env.GITHUB_REPOSITORY ?? "OWNER/privacy-mirror";
 const [owner = "", name = ""] = repository.split("/");
 const site = (process.env.PM_SITE_URL ?? `https://${owner.toLowerCase()}.github.io/${name}/`).replace(/\/?$/, "/");
-/** The Windows package that can really be downloaded. Change it when a new release is published on GitHub, not before. */
-const desktopPackage = { version: "0.1.0", size: "128 MB" };
-const release = `https://github.com/${repository}/releases/download/v${desktopPackage.version}`;
+/** Size of the Windows package. Publish the release of this version on GitHub before the website. */
+const PACKAGE_SIZE = "135 MB";
+const release = `https://github.com/${repository}/releases/download/v${version}`;
 const WORDS: Record<string, string> = {
   REPO: `https://github.com/${repository}`, SITE: site, VERSION: version,
-  DOWNLOAD: `${release}/PrivacyMirror-${desktopPackage.version}-Windows-x64.zip`, CHECKSUMS: `${release}/SHA256SUMS.txt`,
-  PACKAGE_VERSION: desktopPackage.version, PACKAGE_SIZE: desktopPackage.size,
-  PACKAGE_NOTE: desktopPackage.version === version ? "" : `The Windows package is still version ${desktopPackage.version}, without the new detection of version ${version}. Use the web edition for it.`,
+  DOWNLOAD: `${release}/PrivacyMirror-${version}-Windows-x64.zip`, CHECKSUMS: `${release}/SHA256SUMS.txt`,
+  PACKAGE_SIZE,
 };
 
 /** The published numbers come from the measurement files, so that the page cannot drift away from them. */

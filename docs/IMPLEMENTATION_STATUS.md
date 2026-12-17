@@ -1,6 +1,6 @@
 # Implementation status
 
-Version 0.2.0, 2026-12-17. The website and the web edition are published in this version. The Windows package online is still 0.1.0. Last audit, of version 0.1.0: [../FINAL_AUDIT.md](../FINAL_AUDIT.md).
+Version 0.2.0, 2026-12-17. The website, the web edition and the Windows package are published in this version. Last audit, of version 0.1.0: [../FINAL_AUDIT.md](../FINAL_AUDIT.md).
 
 ## State of the features
 
@@ -31,7 +31,7 @@ Version 0.2.0, 2026-12-17. The website and the web edition are published in this
 | Website and web edition, production files (Playwright) | 10 | 10 | 0 | 0 |
 
 Ruff, ESLint and TypeScript: no finding. `npm audit` and `pip-audit`: no known vulnerability on that date.
-The Windows package of version 0.2.0 was started with its own Python on this computer, and found the values of two test pictures.
+The Windows package of version 0.2.0 was started with its own Python on this computer, with an empty profile, and found the values of five test pictures in four languages. This check found that the Arabic model of the package was never used: only the launcher was corrected, the rest of the package is unchanged. A test now covers it.
 For version 0.1.0, a clean copy of the project was installed with `setup.ps1`, checked with `test.ps1 -Fast` without the optional models (5 tests skipped, as intended) and started.
 
 ## Benchmark, version 0.2.0

@@ -18,7 +18,7 @@
     "types": "openapi-typescript ../docs/openapi.json -o src/types/api.ts"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@tesseract.js-data/ara": "1.0.0",
     "@tesseract.js-data/deu": "1.0.0",
